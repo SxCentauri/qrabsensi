@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presensi QR — Biro Umum Kantor Gubernur</title>
+
+  <script>
+    /* URL deployment Web App Apps Script (berakhiran /exec). Lihat PANDUAN-HOSTING.md. */
+    const API_URL = '';
+  </script>
+
+  <!-- Pustaka Frontend via CDN sesuai Architecture.md -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%237B1E2E%22%2F%3E%3Cg%20transform%3D%22rotate(0%2024%2024)%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2214%22%20rx%3D%226.2%22%20ry%3D%229.2%22%20fill%3D%22%23FBEFF0%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%229.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2221.9%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2226.1%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(72%2024%2024)%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2214%22%20rx%3D%226.2%22%20ry%3D%229.2%22%20fill%3D%22%23FBEFF0%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%229.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2221.9%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2226.1%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(144%2024%2024)%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2214%22%20rx%3D%226.2%22%20ry%3D%229.2%22%20fill%3D%22%23FBEFF0%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%229.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2221.9%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2226.1%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(216%2024%2024)%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2214%22%20rx%3D%226.2%22%20ry%3D%229.2%22%20fill%3D%22%23FBEFF0%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%229.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2221.9%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2226.1%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(288%2024%2024)%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2214%22%20rx%3D%226.2%22%20ry%3D%229.2%22%20fill%3D%22%23FBEFF0%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%229.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2221.9%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2226.1%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%224.3%22%20fill%3D%22%23E2B04A%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.2%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <style>
+    /* =====================================================================
+       TOKEN DESAIN (design-handoff/DESIGN-HANDOFF.md)
+       ===================================================================== */
+    :root {
+      --ink: #2A1A1D; --bg: #F6F3F1; --card: #FFFFFF; --line: #E4DCD9; --mut: #6E6265;
+      --pri: #7B1E2E; --pri-d: #5C1521; --pri-t: #F5E8EA;
+      --gold: #D9A441; --gold-t: #FBF1DC; --dk: #2B0F15;
+      --ok: #1F7A4D; --ok-t: #E3F3EB; --late: #B45309; --late-t: #FCEBD6;
+      --bad: #C62828; --bad-t: #FBE4E4; --neu: #6E6265; --neu-t: #EFEAE8;
+      /* turunan dari papan desain */
+      --ink-2: #4C4144; --ph: #9A8E91; --gold-ink: #6B4A0E; --gold-line: #E2B04A;
+      --on-dk: #F1DDE0; --on-dk-mut: #D9BFC4; --seg: #EBE5E2; --hover: #FBF9F8; --line-strong: #CFC3BF;
+      --ring: rgba(123, 30, 46, .2); --ring-strong: rgba(123, 30, 46, .35);
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --gutter: max(48px, calc((100% - 1264px) / 2));
+      --pat-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 2l12 12-12 12L2 14z' fill='none' stroke='%23D9A441' stroke-opacity='.26' stroke-width='1.2'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23D9A441' fill-opacity='.32'/%3E%3C/svg%3E");
+      --i-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+      --i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M8.5 12.2l2.4 2.4 4.6-4.8'/%3E%3C/svg%3E");
+      --i-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M9.5 9.5l5 5M14.5 9.5l-5 5'/%3E%3C/svg%3E");
+      --i-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4.5l8.5 15h-17z'/%3E%3Cpath d='M12 10v4M12 16.8v.2'/%3E%3C/svg%3E");
+      --i-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11v5M12 8v.2'/%3E%3C/svg%3E");
+      --i-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E6265' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      --i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E6265' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E");
+
+      /* Variabel yang dibaca JS lewat getComputedStyle (QR & grafik) */
+      --color-primary-strong: #2A1A1D; --color-qr-bg: #FFFFFF;
+      --color-success: #1F7A4D; --color-warning: #E08A2B; --color-primary: #7B1E2E;
+      --color-danger: #C62828; --color-text: #2A1A1D;
+      /* Alias untuk gaya lama yang mungkin masih dirujuk */
+      --color-text-muted: #6E6265; --color-border-subtle: #E4DCD9; --warn: #B45309;
+      --space-xs: 4px; --space-sm: 8px; --space-md: 12px; --space-lg: 16px; --space-xl: 24px; --space-xxl: 32px;
+    }
+
+    /* ===== Dasar ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg); font-family: var(--font-sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    h1, h2, h3, h4, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    ::selection { background: var(--gold-t); color: var(--ink); }
+    .hidden { display: none !important; }
+    .mono { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .logo { display: block; flex: none; }
+    .pat { background-color: var(--dk); background-image: var(--pat-img); }
+    .flower { position: absolute; pointer-events: none; display: block; }
+    .wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+    .hl { background: var(--gold-t); color: var(--gold-ink); padding: 1px 6px; border-radius: 4px; }
+
+    /* ===== Animasi (sama seperti sebelumnya, hanya warna yang berubah) ===== */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+    .page { animation: fadeInUp .35s ease both; }
+
+    /* ===== Tombol ===== */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 20px; border: 1.5px solid transparent; border-radius: 8px; background: transparent; font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; text-align: center; cursor: pointer; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s, transform .1s; }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn:focus-visible { outline: 3px solid var(--ring-strong); outline-offset: 2px; }
+    .btn-primary { background: var(--pri); border-color: var(--pri); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--pri-d); border-color: var(--pri-d); }
+    .btn-secondary, .btn-outline { background: #fff; border-color: var(--line); color: var(--ink); }
+    .btn-secondary:hover:not(:disabled), .btn-outline:hover:not(:disabled) { background: var(--hover); border-color: var(--line-strong); }
+    .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #A82020; border-color: #A82020; }
+    .btn-lg { min-height: 54px; padding: 15px 26px; font-size: 16px; }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13.5px; gap: 6px; }
+    .btn-sm.btn-danger { background: #fff; border-color: var(--line); color: var(--bad); }
+    .btn-sm.btn-danger:hover:not(:disabled) { background: var(--bad-t); border-color: #F0C4C4; color: var(--bad); }
+    .btn-block { width: 100%; }
+    .has-arrow::after { content: ""; width: 20px; height: 20px; flex: none; background: currentColor; -webkit-mask: var(--i-arrow) center / contain no-repeat; mask: var(--i-arrow) center / contain no-repeat; }
+
+    /* ===== Isian ===== */
+    .form-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .form-label { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 20px; align-items: end; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .input-inset, select, input[type="date"], input[type="time"], input[type="month"], input[type="number"], input[type="text"], input[type="search"], input[type="password"], textarea {
+      width: 100%; height: 50px; padding: 0 14px; background-color: #fff; color: var(--ink); border: 1.5px solid var(--line); border-radius: 8px; font-size: 15.5px; font-weight: 500; transition: border-color .15s, outline-color .15s;
+    }
+    textarea { height: auto; min-height: 96px; padding: 12px 14px; }
+    ::placeholder { color: var(--ph); opacity: 1; }
+    .input-inset:hover, select:hover, input:hover { border-color: var(--line-strong); }
+    .input-inset:focus, select:focus, input:focus, textarea:focus { outline: 3px solid var(--ring); outline-offset: 0; border-color: var(--pri); }
+    select, select.input-inset { -webkit-appearance: none; appearance: none; padding-right: 44px; background-image: var(--i-caret); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; cursor: pointer; text-overflow: ellipsis; }
+    select:invalid { color: var(--ph); }
+    select option { color: var(--ink); }
+    input[type="search"] { -webkit-appearance: none; appearance: none; }
+    .input-search, input.input-search { padding-left: 42px; background-image: var(--i-search); background-repeat: no-repeat; background-position: 13px center; background-size: 19px; }
+    input[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
+
+    /* ===== Tab segmen ===== */
+    .tab-track { display: flex; gap: 4px; padding: 4px; background: var(--seg); border-radius: 10px; }
+    .tab-btn { flex: 1 1 0; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 8px; background: transparent; color: var(--mut); font-size: 14.5px; font-weight: 600; line-height: 1.3; cursor: pointer; transition: background-color .15s, color .15s; }
+    .tab-btn:hover:not(.active) { color: var(--ink); }
+    .tab-btn.active { background: #fff; color: var(--pri); font-weight: 700; }
+    .tab-btn:focus-visible { outline: 3px solid var(--ring-strong); outline-offset: 0; }
+
+    /* ===== Penanda status (kelas .pill dari JS dipetakan ke tag 4 px) ===== */
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 4px; font-size: 12px; font-weight: 700; line-height: 1.3; white-space: nowrap; background: var(--neu-t); color: var(--neu); vertical-align: middle; }
+    .pill-active, .pill-success { background: var(--ok-t); color: var(--ok); }
+    .pill-warning { background: var(--late-t); color: var(--late); }
+    .pill-danger { background: var(--bad-t); color: var(--bad); }
+    .pill-holiday { background: var(--gold-t); color: var(--gold-ink); }
+    .pill-primary { background: var(--pri-t); color: var(--pri); }
+    .pill-closed, .pill-neutral { background: var(--neu-t); color: var(--neu); }
+    .pill-lg, .status-line .pill, .header-aside .pill { font-size: 13px; padding: 6px 11px; }
+
+    /* ===== Pesan (galat, info, peringatan) ===== */
+    .alert { padding: 12px 14px; border-radius: 8px; border: 1px solid transparent; font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .alert-success { background: var(--ok-t); color: var(--ok); border-color: #C5E6D3; }
+    .alert-warning { background: var(--late-t); color: var(--late); border-color: #F3D3AE; }
+    .alert-danger { background: var(--bad-t); color: var(--bad); border-color: #F3C9C9; }
+    .alert-info { background: var(--pri-t); color: var(--pri); border-color: #EBCFD4; }
+    .note-warn { padding: 12px 14px; border-radius: 8px; background: var(--late-t); color: var(--late); font-size: 14px; font-weight: 600; line-height: 1.5; }
+
+    /* ===== Sakelar ===== */
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+    .toggle-title { display: block; font-size: 15px; font-weight: 700; }
+    .toggle-desc { font-size: 13.5px; color: var(--mut); line-height: 1.5; }
+    .switch { position: relative; display: inline-block; width: 48px; height: 28px; flex: none; }
+    .switch input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .slider { position: absolute; inset: 0; background: var(--line-strong); border-radius: 8px; transition: background-color .15s; }
+    .slider::before { content: ""; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px; background: #fff; border-radius: 6px; transition: transform .15s; }
+    .switch input:checked + .slider { background: var(--pri); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+    .switch input:focus-visible + .slider { outline: 3px solid var(--ring-strong); outline-offset: 2px; }
+
+    /* ===== Kartu ===== */
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; min-width: 0; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .card-head .input-search { max-width: 280px; }
+    .card-title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); }
+    .card-desc { font-size: 14px; color: var(--mut); margin-top: 4px; line-height: 1.5; }
+    .card-stack { display: flex; flex-direction: column; gap: 18px; }
+    .row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* ===== Tabel ===== */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px; }
+    .table-wrap table { min-width: 560px; }
+    .table-wrap table.tbl-wide { min-width: 860px; }
+    .tbl-wide td:nth-child(2) { min-width: 200px; }
+    .tbl-actions td:nth-child(2) { min-width: 190px; }
+    .tbl-actions td:nth-child(3) { white-space: nowrap; }
+    .table-wrap table.tbl-riwayat { min-width: 680px; }
+    .tbl-riwayat td { white-space: nowrap; }
+    th { padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--mut); white-space: nowrap; }
+    td { height: 48px; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th:first-child, td:first-child { padding-left: 0; }
+    th:last-child, td:last-child { padding-right: 0; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td strong { font-weight: 600; }
+    td .pill { margin-left: 2px; }
+    tbody td[colspan] { height: auto; padding: 32px 16px; text-align: center; color: var(--mut); font-weight: 500; }
+    td .row-actions { flex-wrap: nowrap; justify-content: flex-end; }
+    .tbl-actions th:last-child, .tbl-actions td:last-child { text-align: right; }
+    .col-no { width: 56px; }
+
+    /* ===== Strip atas & header publik ===== */
+    .topstrip { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px var(--gutter) 11px; color: var(--on-dk); font-size: 13px; font-weight: 500; line-height: 1.4; }
+    .strip-clock { white-space: nowrap; }
+    .topstrip .pill { display: block; position: relative; min-width: 0; padding: 0 0 0 16px; background: none; color: var(--on-dk); font-size: 13px; font-weight: 500; white-space: normal; text-align: right; }
+    .topstrip .pill::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #B9A2A7; }
+    .topstrip .pill-active::before { background: #5BD08F; }
+    .topstrip .pill-holiday::before { background: var(--gold); }
+    .topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 40px; height: 76px; padding: 0 var(--gutter); background: #fff; border-bottom: 1px solid var(--line); }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; margin-right: auto; min-width: 0; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .brand-subtitle { font-size: 12.5px; color: var(--mut); }
+    .public-nav { display: flex; align-items: stretch; gap: 32px; height: 100%; }
+    .public-nav a { display: flex; align-items: center; padding-top: 3px; border-bottom: 3px solid transparent; margin-bottom: -1px; color: var(--mut); font-size: 15px; font-weight: 600; transition: color .15s, border-color .15s, background-color .15s; }
+    .public-nav a:hover { color: var(--ink); }
+    .public-nav a.active { color: var(--pri); border-bottom-color: var(--pri); }
+    .public-nav a.nav-cta { align-self: center; gap: 10px; margin: 0 0 0 8px; padding: 12px 20px; border: 0; border-radius: 8px; background: var(--pri); color: #fff; }
+    .public-nav a.nav-cta:hover { background: var(--pri-d); }
+    .public-nav a:focus-visible { outline: 3px solid var(--ring-strong); outline-offset: 2px; border-radius: 4px; }
+    .nav-toggle { display: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; transition: background-color .15s; }
+    .nav-toggle:hover { background: var(--hover); }
+    .nav-toggle svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; }
+    .nav-toggle .nt-close { display: none; }
+    .topbar.nav-open .nav-toggle .nt-open { display: none; }
+    .topbar.nav-open .nav-toggle .nt-close { display: inline; }
+    /* Strip, header, dan footer publik hanya untuk Beranda, Jadwal, Panduan */
+    body:has(#view-auth.hidden) :is(.topstrip, .topbar, .app-footer),
+    body:has([data-page="masuk"]:not(.hidden)) :is(.topstrip, .topbar, .app-footer) { display: none; }
+
+    /* ===== Beranda ===== */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
+    .hero-copy { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+    .hero-heading { font-size: 72px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); }
+    .hero-heading em { font-style: normal; color: var(--pri); }
+    .hero-subtitle { max-width: 520px; font-size: 19px; line-height: 1.6; color: var(--ink-2); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-visual { position: relative; overflow: hidden; border-radius: 20px; padding: 44px 40px; min-width: 0; }
+    .hero-visual .flower { right: -90px; bottom: -100px; width: 300px; height: 300px; opacity: .1; }
+    .mock-receipt { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 26px 28px; background: #fff; border-radius: 14px; animation: bob 6s ease-in-out infinite; }
+    .mr-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; color: var(--mut); }
+    .mr-time { font-size: 58px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    .mr-who { display: flex; flex-direction: column; gap: 2px; }
+    .mr-name { font-size: 20px; font-weight: 700; }
+    .mr-nip { font-size: 14px; color: var(--mut); }
+    .mr-sep { border-top: 1px dashed var(--line); }
+    .mr-rows { display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; }
+    .mr-row { display: flex; justify-content: space-between; gap: 12px; }
+    .mr-row > span { color: var(--mut); }
+    .mr-tag .pill { font-size: 14px; padding: 8px 14px; }
+    .band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; padding-top: 64px; padding-bottom: 72px; }
+    .band-white { background: #fff; border-top: 1px solid var(--line); }
+    .band-intro { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .section-title { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+    .section-lead { max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+    .steps { display: flex; flex-direction: column; min-width: 0; }
+    .step-card { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 6px 20px; padding: 24px 0; border-top: 1px solid var(--line); }
+    .step-card:first-child { border-top: 2px solid var(--ink); }
+    .step-card:last-child { border-bottom: 1px solid var(--line); }
+    .step-num { grid-row: 1 / span 2; font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--pri); font-variant-numeric: tabular-nums; transition: transform .2s; }
+    .step-card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; transition: color .2s; }
+    .step-card p { grid-column: 2; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+    .step-card:hover .step-num { transform: translateX(3px); }
+    .step-card:hover h3 { color: var(--pri); }
+
+    /* ===== Jadwal ===== */
+    .page-jadwal .band { min-height: calc(100vh - 230px); align-content: start; }
+    .status-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--mut); }
+    .sched { display: flex; flex-direction: column; min-width: 0; }
+    .sched-head, .sched-row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, 1.3fr); gap: 16px; align-items: center; }
+    .sched-head { padding-bottom: 12px; border-bottom: 2px solid var(--ink); font-size: 13px; font-weight: 700; color: var(--mut); }
+    .sched-row { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .sched-name { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    .sched-time { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+    .sched-note { font-size: 14px; line-height: 1.5; color: var(--mut); }
+    .sched-note strong { display: table; margin: 2px 0 4px; padding: 2px 10px; border-radius: 6px; background: var(--gold-t); color: var(--gold-ink); font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .rules { display: flex; flex-direction: column; margin-top: 10px; }
+    .rule { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
+    .rule:last-child { border-bottom: 0; }
+
+    /* ===== Panduan ===== */
+    .guide-band { padding-top: 64px; padding-bottom: 72px; }
+    .guide-head { display: flex; flex-direction: column; gap: 14px; max-width: 640px; margin-bottom: 36px; }
+    .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+    .guide-col { padding: 24px 28px 8px; }
+    .guide-col .card-title { padding-bottom: 14px; border-bottom: 2px solid var(--ink); font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .guide-list { list-style: none; margin: 0; padding: 0; counter-reset: g; }
+    .guide-list li { counter-increment: g; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+    .guide-list li:last-child { border-bottom: 0; }
+    .guide-list li::before { content: counter(g, decimal-leading-zero); font-size: 26px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; color: var(--pri); font-variant-numeric: tabular-nums; }
+    .guide-list li strong { display: block; margin-bottom: 2px; font-size: 16.5px; font-weight: 700; color: var(--ink); }
+
+    /* ===== Masuk ===== */
+    .login-screen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; }
+    .login-main { display: flex; flex-direction: column; min-width: 0; padding: 40px 64px 48px; background: var(--bg); }
+    .brand-link { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; border-radius: 8px; }
+    .brand-link strong { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-link:focus-visible { outline: 3px solid var(--ring-strong); outline-offset: 4px; }
+    .login-form-wrap { display: flex; flex-direction: column; gap: 26px; width: 100%; max-width: 440px; margin: auto 0; padding: 36px 0; }
+    .login-head { display: flex; flex-direction: column; gap: 10px; }
+    .login-title { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+    .login-lead { font-size: 16px; line-height: 1.6; color: var(--mut); }
+    .auth-form { display: flex; flex-direction: column; gap: 18px; }
+    .auth-form .btn[type="submit"] { min-height: 54px; margin-top: 6px; font-size: 16px; }
+    .auth-help-note { font-size: 14.5px; line-height: 1.6; color: var(--mut); }
+    #form-login-admin:not(.hidden) ~ .auth-help-note { display: none; }
+    .login-aside { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-width: 0; padding: 40px 64px 48px; color: #fff; }
+    .login-aside .flower { right: -160px; bottom: -170px; width: 460px; height: 460px; opacity: .09; }
+    .la-date { position: relative; display: flex; justify-content: space-between; gap: 16px; font-size: 13.5px; font-weight: 500; color: var(--on-dk-mut); }
+    .la-mid { position: relative; display: flex; flex-direction: column; gap: 20px; }
+    .la-clock { font-size: 120px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+    .la-sentence { max-width: 420px; font-size: 20px; line-height: 1.55; color: var(--on-dk); }
+    .la-sentence strong { color: #fff; }
+    .la-sentence .hl { background: rgba(217, 164, 65, .22); color: #fff; }
+    .la-accounts { position: relative; display: flex; flex-direction: column; border-top: 1px solid rgba(255, 255, 255, .18); }
+    .la-accounts > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .18); font-size: 15px; }
+    .la-accounts > div span:last-child { color: var(--gold); font-weight: 700; }
+
+    /* ===== Portal pegawai ===== */
+    .portal-header { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 20px; height: 76px; padding: 0 var(--gutter); background: #fff; border-bottom: 1px solid var(--line); }
+    .portal-brand { display: flex; align-items: center; gap: 12px; margin-right: auto; min-width: 0; }
+    .portal-brand strong { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .portal-clock { font-size: 14px; font-weight: 500; color: var(--mut); white-space: nowrap; }
+    .portal-body { display: flex; flex-direction: column; gap: 28px; padding-top: 40px; padding-bottom: 48px; }
+    .portal-grid { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 48px; align-items: start; }
+    .id-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .id-card { position: relative; overflow: hidden; border-radius: 18px; color: #fff; }
+    .id-card .flower { right: -60px; bottom: -60px; width: 280px; height: 280px; opacity: .08; }
+    .id-ribbon { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 22px; background: var(--gold); color: var(--ink); }
+    .id-ribbon strong { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .id-ribbon span { font-size: 12.5px; font-weight: 600; text-align: right; }
+    .id-body { position: relative; display: flex; flex-direction: column; gap: 20px; padding: 22px; }
+    .qr-canvas-frame { display: flex; justify-content: center; padding: 16px; background: #fff; border-radius: 12px; }
+    #user-qr-code { min-height: 196px; display: flex; align-items: center; justify-content: center; color: var(--mut); font-size: 14px; }
+    #user-qr-code img { display: block; max-width: 100%; height: auto; }
+    .id-ident { display: flex; flex-direction: column; gap: 3px; }
+    .id-card-name { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; overflow-wrap: anywhere; }
+    .id-card-nip { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--gold-line); font-variant-numeric: tabular-nums; }
+    .id-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .portal-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .greet-title { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; overflow-wrap: anywhere; }
+    .greet-sub { margin-top: 6px; font-size: 15px; color: var(--mut); }
+    .user-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+    .sum-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    .sum-label { font-size: 14px; font-weight: 600; color: var(--mut); }
+    .sum-title { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .sum-note { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+    .today-rows { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+    .today-row { display: grid; grid-template-columns: 54px 76px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .today-row > span:first-child { font-weight: 600; color: var(--mut); }
+    .today-row .pill { justify-self: start; }
+    .month-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+    .month-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .month-item .mv { font-size: 32px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .month-item .ml { font-size: 13.5px; font-weight: 600; color: var(--mut); }
+    .mv.c-ok { color: var(--ok); } .mv.c-late { color: var(--late); } .mv.c-pri { color: var(--pri); }
+    .user-history-panel { padding-bottom: 10px; }
+    .user-history-panel .card-head input { width: auto; min-width: 190px; }
+
+    /* ===== Panel admin: kerangka & sidebar ===== */
+    .admin-layout { display: grid; grid-template-columns: 268px minmax(0, 1fr); min-height: 100vh; }
+    .admin-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; padding: 22px 0 18px; background: #fff; border-right: 1px solid var(--line); animation: slideInLeft .4s ease both; scrollbar-width: thin; }
+    .side-top { display: flex; align-items: center; gap: 12px; padding: 0 24px 20px; }
+    .side-top strong { margin-right: auto; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .side-close, .admin-mobilebar, .admin-overlay { display: none; }
+    .side-profile { display: flex; align-items: center; gap: 12px; margin: 0 12px 16px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+    .side-avatar { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 8px; background: var(--pri); color: #fff; font-size: 14px; font-weight: 800; }
+    .side-name { font-size: 14px; font-weight: 700; line-height: 1.3; }
+    .side-role { font-size: 12.5px; color: var(--mut); line-height: 1.3; }
+    .side-group { display: flex; flex-direction: column; gap: 2px; }
+    .side-foot { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+    .side-link { display: flex; align-items: center; gap: 12px; width: calc(100% - 24px); min-height: 46px; margin: 0 12px; padding: 11px 14px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-2); font-size: 15px; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; animation: fadeInUp .35s ease backwards; animation-delay: calc(var(--i, 0) * 45ms); transition: background-color .15s, color .15s, transform .15s; }
+    .side-link svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .side-link:hover { background: var(--bg); color: var(--ink); transform: translateX(3px); }
+    .side-link.active { background: var(--pri-t); color: var(--pri); }
+    .side-link.active:hover { transform: none; }
+    .side-link:focus-visible { outline: 3px solid var(--ring-strong); outline-offset: 0; }
+    .side-link.danger { color: var(--bad); }
+    .side-link.danger:hover { background: var(--bad-t); color: var(--bad); }
+    .admin-main { min-width: 0; }
+    .admin-content { padding: 32px 40px 40px; }
+    .admin-panel { display: flex; flex-direction: column; gap: 24px; animation: fadeInUp .3s ease both; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+    .page-title { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .page-sub { margin-top: 4px; font-size: 15px; color: var(--mut); }
+    .header-aside { display: flex; align-items: center; gap: 14px; }
+    .big-clock { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .header-date { display: none; font-size: 13px; font-weight: 500; color: var(--mut); }
+
+    /* ===== Pemindai ===== */
+    .scanner-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .scanner-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .cam-card { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+    .qr-viewport-wrap { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 420px; overflow: hidden; background: var(--dk); border-radius: 10px; }
+    #qr-reader { width: 100%; border: 0 !important; }
+    #qr-reader:empty { display: none; }
+    #qr-reader video { display: block; width: 100% !important; height: auto; border-radius: 10px; }
+    .qr-placeholder { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 420px; margin: 0; padding: 24px 24px 56px; }
+    .qr-placeholder svg { width: 240px; height: 240px; }
+    .qr-caption { position: absolute; left: 16px; right: 16px; bottom: 14px; font-size: 13px; line-height: 1.45; color: var(--on-dk-mut); }
+    .qr-caption strong { color: #fff; font-weight: 700; }
+    .cam-btns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr); gap: 10px; }
+    .cam-btns .btn { padding-left: 10px; padding-right: 10px; }
+    #btn-cam-back.btn-primary, #btn-cam-front.btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+    #btn-cam-back.btn-primary:hover:not(:disabled), #btn-cam-front.btn-primary:hover:not(:disabled) { background: var(--dk); border-color: var(--dk); }
+    .scan-result-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid transparent; border-radius: 14px; transition: background-color .2s, border-color .2s; }
+    .srt-label { font-size: 13px; font-weight: 700; }
+    .srt-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    #scan-feedback-title { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+    #scan-feedback-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 8px; background: #fff; }
+    #scan-feedback-icon svg { width: 22px; height: 22px; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    #scan-feedback-message { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+    .scan-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 8px 0 0; padding-top: 12px; border-top: 1px solid rgba(42, 26, 29, .12); font-size: 14px; }
+    .scan-meta dt { color: var(--mut); }
+    .scan-meta dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+    .scan-result-card.is-idle { background: #fff; border-color: var(--line); }
+    .is-idle .srt-label { color: var(--mut); }
+    .is-idle #scan-feedback-icon { background: var(--bg); color: var(--mut); }
+    .scan-result-card.is-on-time { background: var(--ok-t); }
+    .is-on-time .srt-label, .is-on-time #scan-feedback-icon { color: var(--ok); }
+    .scan-result-card.is-late { background: var(--late-t); }
+    .is-late .srt-label, .is-late #scan-feedback-icon { color: var(--late); }
+    .scan-result-card.is-rejected { background: var(--bad-t); }
+    .is-rejected .srt-label, .is-rejected #scan-feedback-icon { color: var(--bad); }
+    .log-card { padding: 6px 20px 8px; }
+    .log-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0 12px; border-bottom: 1px solid var(--line); }
+    .log-head strong { font-size: 17px; }
+    .log-count { font-size: 13px; color: var(--mut); white-space: nowrap; }
+    .log-list { max-height: 432px; overflow-y: auto; scrollbar-width: thin; }
+    .log-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .log-row:last-child { border-bottom: 0; }
+    .log-time { font-size: 14px; color: var(--mut); }
+    .log-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+    .log-name strong { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+    .log-name small { font-size: 12.5px; color: var(--mut); }
+    .empty-row { margin: 0; padding: 24px 0; text-align: center; font-size: 14.5px; color: var(--mut); }
+    .info-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; }
+    .info-card .card-title { font-size: 15px; }
+    #scanner-schedule-info { font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+
+    /* ===== Dashboard ===== */
+    .dash-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .dash-actions input { width: auto; min-width: 170px; }
+    .stat-strip { display: grid; grid-template-columns: 1.1fr repeat(5, 1fr); gap: 1px; overflow: hidden; background: var(--line); border: 1px solid var(--line); border-radius: 14px; }
+    .stat-cell { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; padding: 18px 20px; background: #fff; }
+    .stat-cell.pat { background-color: var(--dk); background-image: var(--pat-img); color: #fff; }
+    .stat-label { font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--mut); }
+    .stat-value { font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .stat-cell.pat .stat-label { color: #E8D3D7; }
+    .stat-cell.pat .stat-value { color: #fff; }
+    .stat-value.c-success { color: var(--ok); }
+    .stat-value.c-warning { color: var(--late); }
+    .stat-value.c-danger { color: var(--bad); }
+    .dash-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; }
+    .chart-box { position: relative; width: 100%; height: 300px; }
+    .export-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+    .export-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+
+    /* ===== Formulir admin ===== */
+    .sched-form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+    .fieldset { display: flex; flex-direction: column; gap: 16px; min-width: 0; margin: 0; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 10px; }
+    .fieldset legend { padding: 0 6px; margin-left: -6px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .preview-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .preview-item { padding: 16px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+    .preview-item h4 { margin-bottom: 6px; font-size: 15px; font-weight: 700; }
+    .preview-item p { margin: 2px 0; font-size: 14px; color: var(--ink-2); }
+    .preview-item strong { color: var(--ink); }
+    .libur-mode { max-width: 520px; }
+    .tab-track.libur-mode .tab-btn { flex: 1 1 auto; }
+    .tab-track.libur-mode #libur-mode-single { flex-shrink: 0; }
+
+    /* ===== Footer ===== */
+    .app-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px 24px; padding: 40px var(--gutter); color: var(--on-dk); }
+    .footer-brand { display: flex; align-items: center; gap: 14px; }
+    .footer-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #fff; }
+    .footer-sub { font-size: 14px; color: var(--on-dk-mut); }
+    .footer-copy { font-size: 13px; color: var(--on-dk-mut); }
+
+    /* ===== Modal & toast ===== */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(43, 15, 21, .6); }
+    .modal-card { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 440px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 14px; animation: fadeInUp .2s ease both; }
+    .modal-card .card-title { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .modal-text { font-size: 15px; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+    .modal-hint { font-size: 13.5px; line-height: 1.55; color: var(--mut); }
+    .modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .pin-display { padding: 18px 16px 18px calc(16px + .3em); border-radius: 10px; background: var(--pri-t); color: var(--pri); font-size: 40px; font-weight: 800; letter-spacing: .3em; text-align: center; font-variant-numeric: tabular-nums; user-select: all; }
+    .toast-container { position: fixed; right: 24px; bottom: 24px; z-index: 1100; display: flex; flex-direction: column; gap: 8px; max-width: 380px; }
+    .toast { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); font-size: 14.5px; font-weight: 600; line-height: 1.45; animation: slideInRight .25s ease both; }
+    .toast::before { content: ""; width: 20px; height: 20px; flex: none; margin-top: 0; background: currentColor; -webkit-mask: var(--i-info) center / contain no-repeat; mask: var(--i-info) center / contain no-repeat; }
+    .toast.alert-success::before { -webkit-mask-image: var(--i-check); mask-image: var(--i-check); }
+    .toast.alert-danger::before { -webkit-mask-image: var(--i-x); mask-image: var(--i-x); }
+    .toast.alert-warning::before { -webkit-mask-image: var(--i-warn); mask-image: var(--i-warn); }
+    .toast.alert-success { background: var(--ok-t); color: var(--ok); border-color: #C5E6D3; }
+    .toast.alert-warning { background: var(--late-t); color: var(--late); border-color: #F3D3AE; }
+    .toast.alert-danger { background: var(--bad-t); color: var(--bad); border-color: #F3C9C9; }
+    .toast.alert-info::before { background: var(--pri); }
+
+    /* ===== Layar sedang ===== */
+    @media (max-width: 1180px) {
+      .hero-heading { font-size: 60px; }
+      .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .scanner-layout, .dash-grid { grid-template-columns: minmax(0, 1fr); }
+      .portal-grid { grid-template-columns: 340px minmax(0, 1fr); gap: 32px; }
+      .user-summary { grid-template-columns: minmax(0, 1fr); }
+      .login-main, .login-aside { padding-left: 40px; padding-right: 40px; }
+      .la-clock { font-size: 96px; }
+    }
+
+    /* ===== HP & tablet (< 900 px) ===== */
+    @media (max-width: 900px) {
+      :root { --gutter: 24px; }
+      .topbar { flex-wrap: wrap; gap: 0 12px; height: auto; min-height: 64px; padding: 10px var(--gutter); }
+      .nav-toggle { display: grid; }
+      .public-nav { order: 3; flex-direction: column; align-items: stretch; gap: 2px; width: 100%; height: auto; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .3s ease, opacity .2s ease, padding .3s ease; }
+      .topbar.nav-open .public-nav { max-height: 320px; opacity: 1; padding: 10px 0 6px; }
+      .public-nav a { margin: 0; padding: 12px 14px; border-bottom: 0; border-radius: 8px; }
+      .public-nav a.active { background: var(--pri-t); }
+      .public-nav a.nav-cta { align-self: stretch; justify-content: center; margin: 6px 0 2px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 40px; padding-bottom: 48px; }
+      .hero-heading { font-size: 46px; }
+      .band { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 44px; padding-bottom: 48px; }
+      .section-title { font-size: 34px; }
+      .guide-band { padding-top: 44px; padding-bottom: 48px; }
+      .guide-grid { grid-template-columns: minmax(0, 1fr); }
+      .login-screen { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .login-main { padding: 24px var(--gutter) 32px; }
+      .login-form-wrap { max-width: 520px; padding: 32px 0 8px; }
+      .login-aside { gap: 28px; padding: 32px var(--gutter) 36px; }
+      .la-clock { font-size: 72px; }
+      .la-sentence { font-size: 17px; }
+      .login-aside .flower { width: 320px; height: 320px; right: -120px; bottom: -130px; }
+      .portal-header { height: 64px; gap: 12px; }
+      .portal-body { padding-top: 24px; padding-bottom: 32px; gap: 20px; }
+      .portal-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .id-col { max-width: 440px; width: 100%; margin: 0 auto; }
+      .greet-title { font-size: 30px; }
+      /* Admin: sidebar jadi laci */
+      .admin-layout { grid-template-columns: minmax(0, 1fr); }
+      .admin-sidebar { position: fixed; top: 0; left: 0; bottom: 0; z-index: 900; width: min(86vw, 310px); height: auto; padding: 20px 0 16px; transform: translateX(-105%); visibility: hidden; animation: none; transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s .3s; }
+      .admin-sidebar.open { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+      .side-top { padding: 0 16px 18px; }
+      .side-top strong { font-size: 18px; }
+      .side-close { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+      .side-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+      .side-profile { margin-bottom: 14px; }
+      .side-link { padding: 13px 14px; }
+      .admin-overlay { display: block; position: fixed; inset: 0; z-index: 850; background: rgba(43, 15, 21, .6); opacity: 0; pointer-events: none; transition: opacity .25s; }
+      .admin-overlay.show { opacity: 1; pointer-events: auto; }
+      body.admin-nav-open { overflow: hidden; }
+      .admin-mobilebar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 12px; height: 66px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--line); }
+      .mb-menu { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; transition: background-color .15s, transform .1s; }
+      .mb-menu:hover { background: var(--hover); }
+      .mb-menu:active { transform: scale(.96); }
+      .mb-menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+      .mb-text { flex: 0 0 auto; min-width: 0; max-width: calc(100% - 54px); margin-right: auto; }
+      #admin-page-title { display: block; overflow-wrap: anywhere; font-size: 22px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
+      .mb-pill { display: none; flex: 0 1000 auto; min-width: 0; max-width: 60%; white-space: normal; text-align: right; }
+      body:has(#admin-panel-scanner:not(.hidden)) .mb-pill { display: inline-flex; }
+      .admin-content { padding: 16px; }
+      .admin-panel { gap: 16px; }
+      .admin-panel > .page-header .page-title, .admin-panel > .page-header.title-only { display: none; }
+      .page-sub { margin-top: 0; font-size: 14px; }
+      .scanner-head { flex-direction: column; align-items: stretch; gap: 8px; }
+      .scanner-head .header-aside { justify-content: space-between; align-items: baseline; }
+      .scanner-head #scanner-session-badge { display: none; }
+      .header-date { display: inline; }
+      .big-clock { font-size: 38px; letter-spacing: -0.04em; }
+      .card { padding: 18px; }
+      .log-card { padding: 4px 18px 6px; }
+      .info-card { padding: 16px 18px; }
+      .cam-card { padding: 14px; gap: 12px; }
+      .qr-viewport-wrap, .qr-placeholder { min-height: 260px; }
+      .qr-placeholder svg { width: 150px; height: 150px; }
+      .sched-form-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* ===== HP kecil (< 640 px) ===== */
+    @media (max-width: 640px) {
+      :root { --gutter: 16px; }
+      .topstrip { font-size: 12.5px; padding-top: 9px; padding-bottom: 10px; }
+      .topstrip .strip-date { display: none; }
+      .hero { padding-top: 32px; }
+      .hero-heading { font-size: 40px; }
+      .hero-subtitle { font-size: 17px; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .hero-visual { padding: 28px 20px; border-radius: 18px; }
+      .mock-receipt { padding: 22px 20px; }
+      .mr-time { font-size: 46px; }
+      .step-card { grid-template-columns: 56px minmax(0, 1fr); gap: 4px 14px; padding: 20px 0; }
+      .step-num { font-size: 32px; }
+      .step-card h3 { font-size: 19px; }
+      .sched-head { display: none; }
+      .sched-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 0; }
+      .sched-row:first-of-type { border-top: 2px solid var(--ink); }
+      .sched-time, .sched-note strong { font-size: 28px; }
+      .rule { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .guide-col { padding: 20px 18px 4px; }
+      .login-title { font-size: 40px; }
+      .la-clock { font-size: 64px; }
+      .la-date span:last-child { display: none; }
+      .portal-clock .pc-date { display: none; }
+      .portal-header .btn { min-height: 42px; padding: 8px 14px; }
+      .id-actions .btn { padding-left: 10px; padding-right: 10px; font-size: 14px; gap: 8px; }
+      .id-ribbon { padding: 12px 16px; }
+      .id-body { padding: 18px; }
+      .user-history-panel .card-head input { width: 100%; }
+      .month-item .mv, .sum-title { font-size: 28px; }
+      .cam-btns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .log-row { grid-template-columns: 70px minmax(0, 1fr); row-gap: 6px; }
+      .log-row > span:last-child { grid-column: 2; justify-self: start; }
+      #btn-cam-toggle { grid-column: 1 / -1; }
+      .qr-viewport-wrap, .qr-placeholder { min-height: 210px; }
+      .qr-placeholder svg { width: 130px; height: 130px; }
+      .dash-actions { width: 100%; }
+      .dash-actions input { flex: 1 1 100%; }
+      .dash-actions .btn { flex: 1 1 calc(50% - 5px); padding-left: 10px; padding-right: 10px; }
+      .dash-actions .btn:first-of-type { flex-basis: 100%; }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-cell { padding: 14px 16px; }
+      .stat-value { font-size: 40px; }
+      .export-fields { grid-template-columns: minmax(0, 1fr); }
+      .card-head .input-search { max-width: none; }
+      .form-grid { grid-template-columns: minmax(0, 1fr); }
+      .form-actions .btn { flex: 1 1 auto; }
+      .modal-card { padding: 20px; }
+      .pin-display { font-size: 34px; }
+      .toast-container { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+      .app-footer { padding-top: 28px; padding-bottom: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* ===== Cetak kartu QR (versi terang, hemat tinta) ===== */
+    @media print {
+      body { background: #fff !important; }
+      .no-print, .topstrip, .topbar, .app-footer, .portal-header, .user-history-panel, .user-action-bar, .user-summary, .toast-container, .modal-backdrop { display: none !important; }
+      .portal-body { display: block; padding: 0; }
+      .portal-grid { display: block; }
+      .id-col { max-width: none; margin: 0; }
+      #printable-id-card { width: 85.6mm; margin: 12mm auto; background: #fff !important; background-image: none !important; color: var(--ink) !important; border: 1.5px solid var(--pri) !important; border-radius: 12px; break-inside: avoid; page-break-inside: avoid; }
+      #printable-id-card .flower { display: none; }
+      #printable-id-card .id-ribbon { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: var(--gold) !important; }
+      #printable-id-card .qr-canvas-frame { border: 1px solid var(--line); }
+      #printable-id-card .id-card-name { color: var(--ink) !important; }
+      #printable-id-card .id-card-nip { color: var(--pri) !important; }
+      #printable-id-card .btn { display: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Strip atas: tanggal, jam server, dan status sesi -->
+  <div class="topstrip pat no-print">
+    <span class="strip-clock"><span class="strip-date"><span id="live-clock-date">Memuat tanggal...</span> &middot; </span><span id="live-clock-time" class="mono">--:--:--</span> WIB</span>
+    <span id="global-session-pill" class="pill pill-closed">Memuat status sesi...</span>
+  </div>
+
+  <!-- Header publik -->
+  <header class="topbar">
+    <a class="brand-wrap" href="#beranda" aria-label="Presensi QR, ke Beranda">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="42" height="42" class="logo" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#7B1E2E"/><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><circle cx="24" cy="24" r="4.3" fill="#E2B04A" stroke="#7B1E2E" stroke-width="1.2"/></svg>
+      <span class="brand-text">
+        <span class="brand-title">Presensi QR</span>
+        <span class="brand-subtitle">Biro Umum Kantor Gubernur</span>
+      </span>
+    </a>
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="public-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nt-open" d="M4 7h16M4 12h16M4 17h16"/><path class="nt-close" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav id="public-nav" class="public-nav" aria-label="Navigasi utama">
+      <a href="#beranda" data-nav="beranda">Beranda</a>
+      <a href="#jadwal" data-nav="jadwal">Jadwal</a>
+      <a href="#panduan" data-nav="panduan">Panduan</a>
+      <a href="#masuk" data-nav="masuk" class="nav-cta has-arrow">Masuk</a>
+    </nav>
+  </header>
+
+  <div class="app-shell">
+
+    <!-- =====================================================================
+         VIEW 1: HALAMAN PUBLIK & MASUK
+         ===================================================================== -->
+    <main id="view-auth">
+      <!-- Halaman: Beranda -->
+      <section class="page" data-page="beranda">
+        <div class="hero wrap">
+          <div class="hero-copy">
+            <h2 class="hero-heading">Presensi pegawai, cukup <em>sekali pindai</em>.</h2>
+            <p class="hero-subtitle">Tunjukkan kartu QR Anda, dan kehadiran pagi maupun siang langsung tercatat. Tanpa buku tamu, tanpa rekap manual.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#masuk">Masuk sekarang</a>
+              <a class="btn btn-outline btn-lg" href="#jadwal">Lihat jadwal</a>
+            </div>
+          </div>
+          <div class="hero-visual pat" aria-hidden="true">
+            <svg class="flower" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><circle cx="24" cy="24" r="4.3" fill="#FFFFFF"/></svg>
+            <div class="mock-receipt">
+              <div class="mr-top"><span>Hasil pindai</span><span>Contoh</span></div>
+              <div class="mr-time mono">07:45:12</div>
+              <div class="mr-who"><span class="mr-name">Nama Pegawai</span><span class="mr-nip mono">NIP 1990 0101 2020 01 1001</span></div>
+              <div class="mr-sep"></div>
+              <div class="mr-rows">
+                <div class="mr-row"><span>Sesi</span><strong>Pagi</strong></div>
+                <div class="mr-row"><span>Dicatat oleh</span><strong>Admin bagian</strong></div>
+              </div>
+              <div class="mr-tag"><span class="pill pill-success">Tepat waktu</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="band band-white wrap">
+          <div class="band-intro">
+            <h2 class="section-title">Sekilas cara kerjanya.</h2>
+          </div>
+          <div class="steps">
+            <article class="step-card"><span class="step-num">01</span><h3>Dua sesi sehari</h3><p>Sesi pagi dan siang dinilai otomatis: tepat waktu, terlambat, atau sudah ditutup.</p></article>
+            <article class="step-card"><span class="step-num">02</span><h3>Kartu QR pribadi</h3><p>Masukkan NIP untuk membuka kartu QR Anda, lalu cetak atau simpan di ponsel.</p></article>
+            <article class="step-card"><span class="step-num">03</span><h3>Ikut kalender kantor</h3><p>Akhir pekan dan tanggal merah otomatis ditutup, sehingga rekap tetap rapi.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Halaman: Jadwal -->
+      <section class="page page-jadwal hidden" data-page="jadwal">
+        <div class="band band-white wrap">
+          <div class="band-intro">
+            <h2 class="section-title">Jadwal presensi hari ini</h2>
+            <p id="hero-schedule-subtitle" class="section-lead">Acuan jam pemindaian kartu QR pegawai</p>
+            <div class="status-line"><span>Status saat ini</span><span id="hero-schedule-pill" class="pill pill-closed">Memuat jadwal...</span></div>
+          </div>
+          <div class="sched">
+            <div class="sched-head"><span>Sesi</span><span>Buka – tutup</span><span>Batas tepat waktu</span></div>
+            <div class="sched-row">
+              <strong class="sched-name">Pagi</strong>
+              <span id="hero-pagi-range" class="sched-time mono">07:30 – 09:30</span>
+              <span id="hero-pagi-tepat" class="sched-note">Tepat waktu s.d. <strong class="mono">08:00</strong> (30 menit)</span>
+            </div>
+            <div class="sched-row">
+              <strong class="sched-name">Siang</strong>
+              <span id="hero-siang-range" class="sched-time mono">13:00 – 15:30</span>
+              <span id="hero-siang-tepat" class="sched-note">Tepat waktu s.d. <strong class="mono">13:30</strong> (30 menit)</span>
+            </div>
+            <div class="rules">
+              <div class="rule"><span><span class="pill pill-success">Tepat waktu</span></span><span>Dipindai di dalam durasi awal sesi.</span></div>
+              <div class="rule"><span><span class="pill pill-warning">Terlambat</span></span><span>Dipindai setelah durasi awal, sebelum batas akhir.</span></div>
+              <div class="rule"><span><span class="pill pill-closed">Ditutup</span></span><span>Setelah batas akhir, atau saat hari libur.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Halaman: Panduan -->
+      <section class="page hidden" data-page="panduan">
+        <div class="guide-band wrap">
+          <div class="guide-head">
+            <h2 class="section-title">Panduan singkat</h2>
+            <p class="section-lead">Dua peran, dua alur. Pilih yang sesuai dengan Anda.</p>
+          </div>
+          <div class="guide-grid">
+            <article class="card guide-col">
+              <h3 class="card-title">Untuk pegawai</h3>
+              <ol class="guide-list">
+                <li><span><strong>Masuk dengan NIP dan PIN</strong>Buka halaman Masuk, isi NIP dan PIN 6 digit dari admin.</span></li>
+                <li><span><strong>Ambil kartu QR</strong>Cetak kartu atau simpan tampilannya di ponsel.</span></li>
+                <li><span><strong>Pindai di kantor</strong>Tunjukkan QR ke petugas pada jam sesi yang berlaku.</span></li>
+              </ol>
+            </article>
+            <article class="card guide-col">
+              <h3 class="card-title">Untuk admin</h3>
+              <ol class="guide-list">
+                <li><span><strong>Masuk sebagai Admin</strong>Setiap bagian punya akun sendiri. Ganti password awal saat pertama masuk.</span></li>
+                <li><span><strong>Buka pemindai</strong>Aktifkan kamera dan pindai kartu pegawai saat sesi berjalan.</span></li>
+                <li><span><strong>Atur dan rekap</strong>Kelola data pegawai, jadwal, hari libur, serta unduh rekap.</span></li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Halaman: Masuk -->
+      <section class="page hidden" data-page="masuk">
+        <div class="login-screen">
+          <div class="login-main">
+            <a class="brand-link" href="#beranda" aria-label="Presensi QR, kembali ke Beranda"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38" class="logo" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#7B1E2E"/><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><circle cx="24" cy="24" r="4.3" fill="#E2B04A" stroke="#7B1E2E" stroke-width="1.2"/></svg><strong>Presensi QR</strong></a>
+            <section class="login-form-wrap" aria-label="Portal Masuk Presensi">
+              <div class="login-head">
+                <h2 class="login-title">Selamat datang kembali</h2>
+                <p class="login-lead">Masuk sebagai pegawai untuk membuka kartu QR dan riwayat presensi, atau sebagai admin untuk mengelola sistem.</p>
+              </div>
+              <div class="tab-track" role="tablist" aria-label="Pilihan Peran Login">
+                <button id="auth-tab-user" class="tab-btn active" type="button" role="tab" aria-selected="true" onclick="switchAuthTab('user')">Pegawai (NIP)</button>
+                <button id="auth-tab-admin" class="tab-btn" type="button" role="tab" aria-selected="false" onclick="switchAuthTab('admin')">Admin</button>
+              </div>
+              <form id="form-login-user" class="auth-form" onsubmit="handleUserLogin(event)">
+                <div class="form-group">
+                  <label for="login-user-nip" class="form-label">Nomor Induk Pegawai (NIP)</label>
+                  <input id="login-user-nip" class="input-inset mono" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 199001012020011001" required />
+                </div>
+                <div class="form-group">
+                  <label for="login-user-pin" class="form-label">PIN</label>
+                  <input id="login-user-pin" class="input-inset mono" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="6 digit PIN dari admin" required />
+                </div>
+                <div id="user-login-error" class="alert alert-danger hidden" role="alert"></div>
+                <button id="btn-login-user" class="btn btn-primary has-arrow" type="submit">Masuk Portal Pegawai</button>
+              </form>
+              <form id="form-login-admin" class="auth-form hidden" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                  <label for="login-admin-username" class="form-label">Akun bagian</label>
+                  <select id="login-admin-username" class="input-inset" required>
+                    <option value="" disabled selected>Pilih bagian Anda</option>
+                    <option value="keuangan">Administrasi Keuangan dan Aset</option>
+                    <option value="protokol">Bagian Protokol dan Administrasi Pimpinan</option>
+                    <option value="rumahtangga">Bagian Rumah Tangga</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="login-admin-password" class="form-label">Password</label>
+                  <input id="login-admin-password" class="input-inset" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+                </div>
+                <div id="admin-login-error" class="alert alert-danger hidden" role="alert"></div>
+                <button id="btn-login-admin" class="btn btn-primary has-arrow" type="submit">Masuk Admin</button>
+              </form>
+              <p class="auth-help-note">Belum punya PIN atau lupa PIN? Hubungi admin bagian Anda untuk mendapatkan PIN baru.</p>
+            </section>
+          </div>
+          <aside class="login-aside pat" aria-label="Waktu dan status sesi">
+            <svg class="flower" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><circle cx="24" cy="24" r="4.3" fill="#FFFFFF"/></svg>
+            <div class="la-date"><span data-mirror="live-clock-date">Memuat tanggal...</span><span>WIB</span></div>
+            <div class="la-mid">
+              <div class="la-clock mono" data-mirror="live-clock-time" data-mirror-format="hm">--:--</div>
+              <p class="la-sentence" data-session-sentence>Memuat status sesi...</p>
+            </div>
+            <div class="la-accounts">
+              <div><span>Administrasi Keuangan dan Aset</span><span>Admin</span></div>
+              <div><span>Bagian Protokol dan Administrasi Pimpinan</span><span>Admin</span></div>
+              <div><span>Bagian Rumah Tangga</span><span>Admin</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         VIEW 2: PORTAL PEGAWAI
+         ===================================================================== -->
+    <main id="view-user" class="hidden">
+      <header class="portal-header no-print">
+        <div class="portal-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38" class="logo" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#7B1E2E"/><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><circle cx="24" cy="24" r="4.3" fill="#E2B04A" stroke="#7B1E2E" stroke-width="1.2"/></svg><strong>Presensi QR</strong></div>
+        <span class="portal-clock mono"><span class="pc-date"><span data-mirror="live-clock-date"></span> &middot; </span><span data-mirror="live-clock-time">--:--:--</span></span>
+        <button class="btn btn-outline" type="button" onclick="logoutUserPortal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg>Keluar</button>
+      </header>
+
+      <div class="portal-body wrap">
+        <div class="user-action-bar no-print">
+          <h1 id="user-welcome-name" class="greet-title">Portal Pegawai</h1>
+          <p class="greet-sub">NIP: <span id="user-welcome-nip" class="mono"></span> &bull; Biro Umum Kantor Gubernur</p>
+        </div>
+
+        <div class="portal-grid">
+          <section class="id-col">
+            <!-- Kartu Identitas QR Digital (Printable) -->
+            <aside id="printable-id-card" class="id-card pat" aria-label="Kartu Identitas QR Digital">
+              <svg class="flower" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><circle cx="24" cy="24" r="4.3" fill="#FFFFFF"/></svg>
+              <div class="id-ribbon"><strong>Kartu Presensi</strong><span>Biro Umum Kantor Gubernur</span></div>
+              <div class="id-body">
+                <div class="qr-canvas-frame">
+                  <div id="user-qr-code"></div>
+                </div>
+                <div class="id-ident">
+                  <p id="card-pegawai-nama" class="id-card-name">-</p>
+                  <p id="card-pegawai-nip" class="id-card-nip">-</p>
+                </div>
+              </div>
+            </aside>
+            <div class="id-actions no-print">
+              <button class="btn btn-primary" type="button" onclick="window.print()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9V4h10v5M7 17H5.5A1.5 1.5 0 0 1 4 15.5v-5A1.5 1.5 0 0 1 5.5 9h13a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H17"/><path d="M7 14h10v6H7z"/></svg>Cetak kartu QR</button>
+              <button class="btn btn-outline" type="button" onclick="refreshUserHistory()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></svg>Segarkan data</button>
+            </div>
+          </section>
+
+          <section class="portal-main">
+            <div class="user-summary no-print">
+              <div class="sum-card" aria-live="polite">
+                <span class="sum-label">Status hari ini</span>
+                <strong id="user-today-title" class="sum-title">-</strong>
+                <div id="user-today-detail" class="today-rows hidden"></div>
+                <p id="user-today-note" class="sum-note"></p>
+              </div>
+              <div class="sum-card">
+                <span class="sum-label">Kehadiran bulan ini</span>
+                <div class="month-grid">
+                  <div class="month-item"><span id="user-month-tepat" class="mv c-ok">-</span><span class="ml">Tepat waktu</span></div>
+                  <div class="month-item"><span id="user-month-terlambat" class="mv c-late">-</span><span class="ml">Terlambat</span></div>
+                  <div class="month-item"><span id="user-month-sebagian" class="mv c-pri">-</span><span class="ml">Hadir sebagian</span></div>
+                  <div class="month-item"><span id="user-month-nonhadir" class="mv">-</span><span class="ml">DL, cuti, sakit, izin</span></div>
+                </div>
+                <p id="user-month-note" class="sum-note"></p>
+              </div>
+            </div>
+
+            <!-- Riwayat Presensi Pribadi -->
+            <section class="card user-history-panel">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Riwayat presensi pribadi</h3>
+                  <p class="card-desc">Catatan jam dan status Absen Pagi, Absen Siang, serta keterangan non-hadir</p>
+                </div>
+                <input id="user-filter-month" class="input-inset" type="month" onchange="renderUserHistoryTable()" aria-label="Filter bulan riwayat" />
+              </div>
+              <div class="table-wrap">
+                <table class="tbl-riwayat">
+                  <thead>
+                    <tr>
+                      <th>Tanggal</th>
+                      <th>Jam pagi</th>
+                      <th>Status pagi</th>
+                      <th>Jam siang</th>
+                      <th>Status siang</th>
+                      <th>Keterangan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="user-history-tbody">
+                    <tr>
+                      <td colspan="6">Memuat riwayat presensi...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         VIEW 3: PANEL ADMIN
+         ===================================================================== -->
+    <main id="view-admin" class="hidden">
+      <div class="admin-layout">
+        <aside id="admin-sidebar" class="admin-sidebar" aria-label="Menu Admin">
+          <div class="side-top">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="36" height="36" class="logo" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#7B1E2E"/><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><circle cx="24" cy="24" r="4.3" fill="#E2B04A" stroke="#7B1E2E" stroke-width="1.2"/></svg><strong>Presensi QR</strong>
+            <button class="side-close" type="button" onclick="closeAdminSidebar()" aria-label="Tutup menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <div class="side-profile">
+            <span id="admin-avatar" class="side-avatar" aria-hidden="true">A</span>
+            <div>
+              <div id="admin-session-username" class="side-name">admin</div>
+              <div class="side-role">Administrator</div>
+            </div>
+          </div>
+          <nav class="side-group" aria-label="Menu admin">
+            <button class="side-link active" type="button" data-admin-tab="scanner" style="--i:1" onclick="switchAdminTab('scanner')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3M8 12h8"/></svg><span>Pemindai QR</span></button>
+            <button class="side-link" type="button" data-admin-tab="dashboard" style="--i:2" onclick="switchAdminTab('dashboard')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/></svg><span>Dashboard dan laporan</span></button>
+            <button class="side-link" type="button" data-admin-tab="pegawai" style="--i:3" onclick="switchAdminTab('pegawai')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c2 .7 3.5 2.7 3.5 5.6"/></svg><span>Data pegawai</span></button>
+            <button class="side-link" type="button" data-admin-tab="nonhadir" style="--i:4" onclick="switchAdminTab('nonhadir')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 12h6M9 16h4"/></svg><span>Status non-hadir</span></button>
+            <button class="side-link" type="button" data-admin-tab="jadwal" style="--i:5" onclick="switchAdminTab('jadwal')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Jadwal dinamis</span></button>
+            <button class="side-link" type="button" data-admin-tab="libur" style="--i:6" onclick="switchAdminTab('libur')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Hari libur</span></button>
+          </nav>
+          <div class="side-foot">
+            <button class="side-link" type="button" style="--i:7" onclick="openPasswordModal(false)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5L19 4M16 7l2.5 2.5"/></svg><span>Ganti password</span></button>
+            <button class="side-link danger" type="button" style="--i:8" onclick="handleAdminLogout()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg><span>Keluar</span></button>
+          </div>
+        </aside>
+        <div id="admin-overlay" class="admin-overlay" onclick="closeAdminSidebar()"></div>
+
+        <div class="admin-main">
+          <div class="admin-mobilebar">
+            <button id="admin-menu-btn" class="mb-menu" type="button" onclick="openAdminSidebar()" aria-label="Buka menu" aria-controls="admin-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+            <div class="mb-text"><span class="mb-sub sr-only">Panel Administrator</span><strong id="admin-page-title">Pemindai QR</strong></div>
+            <span class="pill pill-closed mb-pill" data-mirror="global-session-pill" data-mirror-class="mb-pill">Memuat status sesi...</span>
+          </div>
+
+          <div class="admin-content">
+
+            <!-- TAB 1: PEMINDAI QR CODE -->
+            <section id="admin-panel-scanner" class="admin-panel">
+              <div class="page-header scanner-head">
+                <div>
+                  <h1 class="page-title">Pemindai QR</h1>
+                  <p class="page-sub">Arahkan kartu QR pegawai ke kamera untuk mencatat kehadiran sesi berjalan</p>
+                </div>
+                <div class="header-aside">
+                  <span id="scanner-session-badge" class="pill pill-closed">Memeriksa sesi...</span>
+                  <span class="big-clock mono" data-mirror="live-clock-time">--:--:--</span>
+                  <span class="header-date" data-mirror="live-clock-date"></span>
+                </div>
+              </div>
+
+              <div id="scanner-holiday-banner" class="alert alert-danger hidden"></div>
+
+              <div id="scanner-piket-wrap" class="toggle-row hidden">
+                <div>
+                  <strong class="toggle-title">Mode petugas piket (hari libur)</strong>
+                  <div class="toggle-desc">Aktifkan agar petugas piket dapat memindai QR pada tanggal merah ini</div>
+                </div>
+                <label class="switch">
+                  <input id="toggle-mode-piket" type="checkbox" aria-label="Mode petugas piket" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="scanner-layout">
+                <section class="card cam-card" aria-label="Kamera pemindai">
+                  <div class="qr-viewport-wrap">
+                    <div id="qr-reader"></div>
+                    <p id="qr-placeholder-text" class="qr-placeholder">
+                      <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false"><path d="M14 74V28a14 14 0 0 1 14-14h46M166 14h46a14 14 0 0 1 14 14v46M226 166v46a14 14 0 0 1-14 14h-46M74 226H28a14 14 0 0 1-14-14v-46" fill="none" stroke="#E2B04A" stroke-width="6" stroke-linecap="round"/><path d="M34 120h172" stroke="#E2B04A" stroke-width="2" opacity=".55"/></svg>
+                      <span class="qr-caption">Tekan tombol <strong>Mulai Kamera</strong> untuk mengaktifkan pemindai QR Code.</span>
+                    </p>
+                  </div>
+                  <div class="cam-btns">
+                    <button id="btn-cam-back" class="btn btn-primary" type="button" onclick="selectCameraFacing('environment')" aria-label="Kamera belakang">Belakang</button>
+                    <button id="btn-cam-front" class="btn btn-secondary" type="button" onclick="selectCameraFacing('user')" aria-label="Kamera depan">Depan</button>
+                    <button id="btn-cam-toggle" class="btn btn-primary" type="button" onclick="toggleCameraScanner()">Mulai Kamera</button>
+                  </div>
+                </section>
+
+                <div class="scanner-side">
+                  <!-- Umpan Balik Hasil Scan -->
+                  <div id="scan-feedback-box" class="scan-result-card is-idle" aria-live="polite">
+                    <span class="srt-label">Hasil terakhir</span>
+                    <div class="srt-row">
+                      <strong id="scan-feedback-title">Siap Memindai</strong>
+                      <span id="scan-feedback-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3M8 12h8"/></svg></span>
+                    </div>
+                    <p id="scan-feedback-message">Belum ada kartu yang dipindai. Pastikan sesi absen aktif.</p>
+                    <dl id="scan-feedback-meta" class="scan-meta hidden">
+                      <dt>Nama</dt><dd id="scan-meta-nama">-</dd>
+                      <dt>NIP</dt><dd id="scan-meta-nip" class="mono">-</dd>
+                      <dt>Waktu dan sesi</dt><dd id="scan-meta-waktu" class="mono">-</dd>
+                      <dt>Status</dt><dd id="scan-meta-status">-</dd>
+                    </dl>
+                  </div>
+
+                  <section class="card log-card" aria-label="Log pindaian hari ini">
+                    <div class="log-head"><strong>Log hari ini</strong><span id="scan-log-count" class="log-count">0 pindai</span></div>
+                    <div id="scan-log-list" class="log-list"><p class="empty-row">Memuat log hari ini...</p></div>
+                  </section>
+
+                  <div class="card info-card">
+                    <strong class="card-title">Informasi jadwal hari ini</strong>
+                    <div id="scanner-schedule-info">Memuat jadwal sesi pagi &amp; siang...</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 2: DASHBOARD STATISTIK & EKSPOR LAPORAN -->
+            <section id="admin-panel-dashboard" class="admin-panel hidden">
+              <div class="page-header">
+                <div>
+                  <h1 class="page-title">Dashboard dan laporan</h1>
+                  <p id="dashboard-date-subtitle" class="page-sub">Statistik kehadiran harian pegawai Biro Umum Kantor Gubernur</p>
+                </div>
+                <div class="dash-actions">
+                  <input id="dashboard-date-input" class="input-inset" type="date" onchange="loadDashboardAdmin()" aria-label="Pilih tanggal dashboard" />
+                  <button class="btn btn-outline" type="button" onclick="loadDashboardAdmin()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></svg>Muat ulang</button>
+                  <button class="btn btn-outline" type="button" onclick="exportCurrentDashboardCSV()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Ekspor CSV</button>
+                  <button class="btn btn-primary" type="button" onclick="exportCurrentDashboardXLS()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Ekspor Excel</button>
+                </div>
+              </div>
+
+              <div id="dashboard-holiday-info" class="alert alert-danger hidden"></div>
+
+              <section class="stat-strip" aria-label="Ringkasan kehadiran">
+                <div class="stat-cell pat">
+                  <span class="stat-label">Total pegawai</span>
+                  <span id="stat-total-pegawai" class="stat-value c-primary">0</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-label">Hadir tepat waktu</span>
+                  <span id="stat-hadir" class="stat-value c-success">0</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-label">Terlambat</span>
+                  <span id="stat-terlambat" class="stat-value c-warning">0</span>
+                </div>
+                <div class="stat-cell" title="Hadir hanya di salah satu sesi (pagi atau siang) pada hari yang sudah selesai">
+                  <span class="stat-label">Hadir sebagian</span>
+                  <span id="stat-sebagian" class="stat-value c-primary">0</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-label">DL, cuti, sakit, izin</span>
+                  <span id="stat-nonhadir" class="stat-value c-accent">0</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-label">Tanpa keterangan</span>
+                  <span id="stat-alpa" class="stat-value c-danger">0</span>
+                </div>
+              </section>
+
+              <div class="dash-grid">
+                <section class="card">
+                  <div class="card-head"><h3 class="card-title">Grafik kehadiran harian</h3></div>
+                  <div class="chart-box">
+                    <canvas id="attendance-chart" role="img" aria-label="Grafik kehadiran harian"></canvas>
+                  </div>
+                </section>
+
+                <!-- Ekspor Rentang Tanggal / Bulanan -->
+                <section class="card">
+                  <div class="card-head"><h3 class="card-title">Ekspor rekap rentang tanggal</h3></div>
+                  <div class="export-fields">
+                    <div class="form-group">
+                      <label for="export-start-date" class="form-label">Tanggal mulai</label>
+                      <input id="export-start-date" class="input-inset" type="date" aria-label="Tanggal mulai ekspor" />
+                    </div>
+                    <div class="form-group">
+                      <label for="export-end-date" class="form-label">Tanggal selesai</label>
+                      <input id="export-end-date" class="input-inset" type="date" aria-label="Tanggal selesai ekspor" />
+                    </div>
+                  </div>
+                  <div class="export-btns">
+                    <button class="btn btn-outline" type="button" onclick="exportRangeReport('csv')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Unduh rekap CSV</button>
+                    <button class="btn btn-outline" type="button" onclick="exportRangeReport('xls')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Unduh rekap Excel</button>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Tabel Log Presensi Harian -->
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">Log presensi harian pegawai</h3>
+                    <p class="card-desc">Status sesi pagi &amp; siang seluruh pegawai pada tanggal terpilih</p>
+                  </div>
+                  <input id="dashboard-search-input" class="input-inset input-search" type="search" placeholder="Cari nama atau NIP..." oninput="renderDashboardTable()" aria-label="Cari nama atau NIP" />
+                </div>
+                <div class="table-wrap">
+                  <table class="tbl-wide">
+                    <thead>
+                      <tr>
+                        <th class="col-no">No</th>
+                        <th>Nama</th>
+                        <th>NIP</th>
+                        <th>Jam pagi</th>
+                        <th>Status pagi</th>
+                        <th>Jam siang</th>
+                        <th>Status siang</th>
+                        <th>Keterangan</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboard-tbody">
+                      <tr>
+                        <td colspan="8">Memuat data presensi...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+
+            <!-- TAB 3: CRUD DATA PEGAWAI (HANYA NAMA & NIP) -->
+            <section id="admin-panel-pegawai" class="admin-panel hidden">
+              <div class="page-header title-only">
+                <h1 class="page-title">Data pegawai</h1>
+              </div>
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 id="pegawai-form-title" class="card-title">Tambah Data Pegawai</h3>
+                    <p class="card-desc">Pegawai baru otomatis mendapat PIN 6 digit untuk login, yang hanya tampil sekali setelah disimpan</p>
+                  </div>
+                </div>
+                <form id="form-pegawai" class="form-grid" onsubmit="handleSavePegawai(event)">
+                  <input id="pegawai-old-nip" type="hidden" />
+                  <div class="form-group">
+                    <label for="pegawai-nama" class="form-label">Nama pegawai</label>
+                    <input id="pegawai-nama" class="input-inset" type="text" placeholder="Masukkan nama lengkap pegawai" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="pegawai-nip" class="form-label">NIP (18 digit angka)</label>
+                    <input id="pegawai-nip" class="input-inset mono" type="text" inputmode="numeric" placeholder="Contoh: 199001012020011001" required />
+                  </div>
+                  <div class="form-actions">
+                    <button id="btn-save-pegawai" class="btn btn-primary" type="submit">Simpan Pegawai</button>
+                    <button id="btn-cancel-pegawai" class="btn btn-outline hidden" type="button" onclick="resetPegawaiForm()">Batal edit</button>
+                  </div>
+                </form>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <h3 class="card-title">Daftar pegawai (<span id="pegawai-count">0</span>)</h3>
+                  <input id="pegawai-search" class="input-inset input-search" type="search" placeholder="Cari nama atau NIP..." oninput="renderPegawaiTable()" aria-label="Cari nama atau NIP" />
+                </div>
+                <div class="table-wrap">
+                  <table class="tbl-actions">
+                    <thead>
+                      <tr>
+                        <th class="col-no">No</th>
+                        <th>Nama</th>
+                        <th>NIP</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pegawai-tbody">
+                      <tr>
+                        <td colspan="4">Memuat daftar pegawai...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+
+            <!-- TAB 4: INPUT STATUS NON-HADIR -->
+            <section id="admin-panel-nonhadir" class="admin-panel hidden">
+              <div class="page-header">
+                <div>
+                  <h1 class="page-title">Status non-hadir</h1>
+                  <p class="page-sub">Input keterangan Dinas Luar, Cuti, Sakit, atau Izin bagi pegawai yang berhalangan</p>
+                </div>
+              </div>
+              <section class="card">
+                <div class="card-head"><h3 class="card-title">Pencatatan status non-hadir</h3></div>
+                <form class="form-grid" onsubmit="handleSaveNonHadir(event)">
+                  <div class="form-group">
+                    <label for="nonhadir-tanggal" class="form-label">Tanggal</label>
+                    <input id="nonhadir-tanggal" class="input-inset" type="date" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="nonhadir-nip" class="form-label">Pilih pegawai</label>
+                    <select id="nonhadir-nip" class="input-inset" required>
+                      <option value="">-- Memuat pegawai --</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="nonhadir-keterangan" class="form-label">Keterangan non-hadir</label>
+                    <select id="nonhadir-keterangan" class="input-inset" required>
+                      <option value="Dinas Luar">Dinas Luar</option>
+                      <option value="Cuti">Cuti</option>
+                      <option value="Sakit">Sakit</option>
+                      <option value="Izin">Izin</option>
+                    </select>
+                  </div>
+                  <div class="form-actions">
+                    <button id="btn-save-nonhadir" class="btn btn-primary" type="submit">Simpan keterangan</button>
+                  </div>
+                </form>
+              </section>
+            </section>
+
+            <!-- TAB 5: PENGATURAN JADWAL DINAMIS -->
+            <section id="admin-panel-jadwal" class="admin-panel hidden">
+              <div class="page-header">
+                <div>
+                  <h1 class="page-title">Jadwal dinamis</h1>
+                  <p class="page-sub">Atur jam mulai, durasi menit tepat waktu, dan batas akhir pemindaian secara fleksibel</p>
+                </div>
+              </div>
+              <section class="card">
+                <div class="card-head"><h3 class="card-title">Pengaturan jadwal sesi pagi dan siang</h3></div>
+                <form class="card-stack" onsubmit="handleSaveKonfigurasi(event)">
+                  <div class="sched-form-grid">
+                    <fieldset class="fieldset">
+                      <legend>Sesi pagi</legend>
+                      <div class="form-group">
+                        <label for="cfg-mulai-pagi" class="form-label">Jam mulai pagi</label>
+                        <input id="cfg-mulai-pagi" class="input-inset mono" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="HH:mm (24 jam)" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Format 24 jam, contoh 07:30 atau 13:00" data-time24 required oninput="updateSchedulePreview()" />
+                      </div>
+                      <div class="form-group">
+                        <label for="cfg-durasi-pagi" class="form-label">Durasi tepat waktu pagi (menit)</label>
+                        <input id="cfg-durasi-pagi" class="input-inset mono" type="number" min="0" max="240" required oninput="updateSchedulePreview()" />
+                      </div>
+                      <div class="form-group">
+                        <label for="cfg-akhir-pagi" class="form-label">Batas akhir pagi</label>
+                        <input id="cfg-akhir-pagi" class="input-inset mono" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="HH:mm (24 jam)" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Format 24 jam, contoh 07:30 atau 13:00" data-time24 required oninput="updateSchedulePreview()" />
+                      </div>
+                    </fieldset>
+                    <fieldset class="fieldset">
+                      <legend>Sesi siang</legend>
+                      <div class="form-group">
+                        <label for="cfg-mulai-siang" class="form-label">Jam mulai siang</label>
+                        <input id="cfg-mulai-siang" class="input-inset mono" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="HH:mm (24 jam)" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Format 24 jam, contoh 07:30 atau 13:00" data-time24 required oninput="updateSchedulePreview()" />
+                      </div>
+                      <div class="form-group">
+                        <label for="cfg-durasi-siang" class="form-label">Durasi tepat waktu siang (menit)</label>
+                        <input id="cfg-durasi-siang" class="input-inset mono" type="number" min="0" max="240" required oninput="updateSchedulePreview()" />
+                      </div>
+                      <div class="form-group">
+                        <label for="cfg-akhir-siang" class="form-label">Batas akhir siang</label>
+                        <input id="cfg-akhir-siang" class="input-inset mono" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="HH:mm (24 jam)" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Format 24 jam, contoh 07:30 atau 13:00" data-time24 required oninput="updateSchedulePreview()" />
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <!-- Kotak Pratinjau Rentang Waktu Otomatis -->
+                  <div id="schedule-preview-box" class="preview-box" aria-live="polite">
+                    <div class="preview-item">
+                      <h4>Pratinjau sesi pagi</h4>
+                      <p id="preview-pagi-tepat">Tepat Waktu: -</p>
+                      <p id="preview-pagi-telat">Terlambat: -</p>
+                      <p id="preview-pagi-tutup">Tutup: -</p>
+                    </div>
+                    <div class="preview-item">
+                      <h4>Pratinjau sesi siang</h4>
+                      <p id="preview-siang-tepat">Tepat Waktu: -</p>
+                      <p id="preview-siang-telat">Terlambat: -</p>
+                      <p id="preview-siang-tutup">Tutup: -</p>
+                    </div>
+                  </div>
+
+                  <div id="schedule-validation-warning" class="alert alert-danger hidden"></div>
+
+                  <div class="form-actions">
+                    <button id="btn-save-jadwal" class="btn btn-primary" type="submit">Simpan pengaturan jadwal</button>
+                  </div>
+                </form>
+              </section>
+            </section>
+
+            <!-- TAB 6: MANAJEMEN HARI LIBUR & TANGGAL MERAH KUSTOM -->
+            <section id="admin-panel-libur" class="admin-panel hidden">
+              <div class="page-header">
+                <div>
+                  <h1 class="page-title">Hari libur</h1>
+                  <p class="page-sub">Tambahkan tanggal merah nasional, cuti bersama, atau hari libur daerah (Sabtu &amp; Minggu otomatis libur)</p>
+                </div>
+              </div>
+              <section class="card">
+                <div class="card-head"><h3 class="card-title">Manajemen hari libur dan tanggal merah kustom</h3></div>
+                <form class="card-stack" onsubmit="handleAddHariLibur(event)">
+                  <div class="tab-track libur-mode">
+                    <button id="libur-mode-single" class="tab-btn active" type="button" onclick="setLiburMode('single')">Tanggal tunggal</button>
+                    <button id="libur-mode-range" class="tab-btn" type="button" onclick="setLiburMode('range')">Rentang tanggal (cuti bersama)</button>
+                  </div>
+
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label id="libur-start-label" for="libur-tanggal-mulai" class="form-label">Tanggal Libur</label>
+                      <input id="libur-tanggal-mulai" class="input-inset" type="date" required />
+                    </div>
+                    <div id="libur-end-group" class="form-group hidden">
+                      <label for="libur-tanggal-selesai" class="form-label">Tanggal Selesai</label>
+                      <input id="libur-tanggal-selesai" class="input-inset" type="date" />
+                    </div>
+                    <div class="form-group">
+                      <label for="libur-keterangan" class="form-label">Keterangan hari libur</label>
+                      <input id="libur-keterangan" class="input-inset" type="text" placeholder="Contoh: Cuti Bersama Idul Fitri" required />
+                    </div>
+                  </div>
+
+                  <div class="toggle-row libur-mode">
+                    <div>
+                      <strong class="toggle-title">Izinkan petugas piket</strong>
+                      <div class="toggle-desc">Izinkan scan presensi jika mode piket diaktifkan pada tanggal ini</div>
+                    </div>
+                    <label class="switch">
+                      <input id="libur-izin-piket" type="checkbox" aria-label="Izinkan petugas piket" />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="form-actions">
+                    <button id="btn-save-libur" class="btn btn-primary" type="submit">Simpan hari libur</button>
+                  </div>
+                </form>
+              </section>
+
+              <section class="card">
+                <div class="card-head"><h3 class="card-title">Daftar hari libur terdaftar</h3></div>
+                <div class="table-wrap">
+                  <table class="tbl-actions">
+                    <thead>
+                      <tr>
+                        <th>Tanggal</th>
+                        <th>Keterangan</th>
+                        <th>Izin piket</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="libur-tbody">
+                      <tr>
+                        <td colspan="4">Memuat daftar hari libur...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer no-print pat">
+      <div class="footer-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46" class="logo" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#FFFFFF"/><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#7B1E2E" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#F5E8EA"/><circle cx="21.9" cy="13.6" r="1.1" fill="#F5E8EA"/><circle cx="26.1" cy="13.6" r="1.1" fill="#F5E8EA"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#7B1E2E" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#F5E8EA"/><circle cx="21.9" cy="13.6" r="1.1" fill="#F5E8EA"/><circle cx="26.1" cy="13.6" r="1.1" fill="#F5E8EA"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#7B1E2E" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#F5E8EA"/><circle cx="21.9" cy="13.6" r="1.1" fill="#F5E8EA"/><circle cx="26.1" cy="13.6" r="1.1" fill="#F5E8EA"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#7B1E2E" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#F5E8EA"/><circle cx="21.9" cy="13.6" r="1.1" fill="#F5E8EA"/><circle cx="26.1" cy="13.6" r="1.1" fill="#F5E8EA"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#7B1E2E" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#F5E8EA"/><circle cx="21.9" cy="13.6" r="1.1" fill="#F5E8EA"/><circle cx="26.1" cy="13.6" r="1.1" fill="#F5E8EA"/></g><circle cx="24" cy="24" r="4.3" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.2"/></svg>
+        <div>
+          <div class="footer-title">Presensi QR</div>
+          <div class="footer-sub">Biro Umum Kantor Gubernur</div>
+        </div>
+      </div>
+      <span class="footer-copy">&copy; 2026 Biro Umum Kantor Gubernur &bull; Sistem Presensi Digital QR Code</span>
+    </footer>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card">
+      <h3 id="confirm-modal-title" class="card-title">Konfirmasi</h3>
+      <p id="confirm-modal-text" class="modal-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" type="button" onclick="closeConfirmModal()">Batal</button>
+        <button id="confirm-modal-ok" class="btn btn-danger" type="button">Ya, lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-card">
+      <h3 id="pin-modal-title" class="card-title">PIN Pegawai</h3>
+      <p id="pin-modal-text" class="modal-text"></p>
+      <div id="pin-modal-value" class="pin-display mono">------</div>
+      <p class="modal-hint">PIN hanya ditampilkan sekali dan tidak bisa dilihat lagi. Catat atau salin sekarang, lalu sampaikan langsung kepada pegawai yang bersangkutan.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" type="button" onclick="copyPin()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Salin PIN</button>
+        <button class="btn btn-primary" type="button" onclick="closePinModal()">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="password-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="password-modal-title">
+    <form class="modal-card" onsubmit="handleChangePassword(event)">
+      <h3 id="password-modal-title" class="card-title">Ganti password</h3>
+      <p id="password-modal-note" class="note-warn hidden">Ini login pertama dengan password awal. Demi keamanan, buat password baru sebelum melanjutkan.</p>
+      <div class="form-group"><label class="form-label" for="pw-old">Password lama</label><input id="pw-old" class="input-inset" type="password" autocomplete="current-password" required /></div>
+      <div class="form-group"><label class="form-label" for="pw-new">Password baru</label><input id="pw-new" class="input-inset" type="password" autocomplete="new-password" minlength="8" required /></div>
+      <div class="form-group"><label class="form-label" for="pw-confirm">Ulangi password baru</label><input id="pw-confirm" class="input-inset" type="password" autocomplete="new-password" minlength="8" required /></div>
+      <p class="modal-hint">Minimal 8 karakter, mengandung huruf dan angka.</p>
+      <div id="pw-error" class="alert alert-danger hidden" role="alert"></div>
+      <div class="modal-actions">
+        <button id="pw-cancel" class="btn btn-outline" type="button" onclick="closePasswordModal()">Batal</button>
+        <button id="pw-submit" class="btn btn-primary" type="submit">Simpan password</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       STATE & KOMUNIKASI GOOGLE APPS SCRIPT
+       ========================================================================= */
+    const STORAGE_KEY_ADMIN = 'biro_umum_admin_session';
+
+    const state = {
+      role: null, // 'user' | 'admin'
+      adminToken: null,
+      adminUsername: null,
+      adminBagian: null,
+      userToken: null,
+      pendingPin: '',
+      userProfile: null,
+      userRiwayat: [],
+      pegawaiList: [],
+      hariLiburList: [],
+      dashboardData: null,
+      konfigurasi: {
+        nama_instansi: 'Biro Umum Kantor Gubernur',
+        jam_mulai_pagi: '07:30',
+        durasi_pagi_menit: 30,
+        batas_akhir_pagi: '09:30',
+        jam_mulai_siang: '13:00',
+        durasi_siang_menit: 30,
+        batas_akhir_siang: '15:30'
+      },
+      todayStatus: null,
+      clockOffsetMs: 0,
+      serverTzOffsetMs: 7 * 60 * 60 * 1000, // default WIB (sesuai appsscript.json: Asia/Jakarta)
+      chartInstance: null,
+      html5Qr: null,
+      cameraActive: false,
+      cameraFacing: 'environment',
+      scanCooldown: false,
+      liburMode: 'single',
+      confirmCallback: null
+    };
+
+    // Memanggil fungsi server lewat doPost Apps Script di API_URL (lihat <head>).
+    // Content-Type text/plain tanpa header lain menjadikannya "simple request",
+    // sehingga browser tidak mengirim preflight CORS.
+    const API_TIMEOUT_MS = 60000;
+
+    async function callGas(fnName, ...args) {
+      const url = typeof API_URL === 'string' ? API_URL.trim() : '';
+      if (!url) throw new Error('Alamat server (API_URL) belum diisi.');
+
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), API_TIMEOUT_MS) : null;
+      const failTransport = (err) => {
+        console.warn('[callGas] ' + fnName + ':', err);
+        return new Error(err && err.name === 'AbortError'
+          ? 'Server tidak merespons. Coba lagi.'
+          : 'Tidak dapat terhubung ke server. Periksa koneksi internet.');
+      };
+
+      let text;
+      try {
+        let response;
+        try {
+          response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ fn: fnName, args }),
+            redirect: 'follow',
+            credentials: 'omit',
+            signal: controller ? controller.signal : undefined
+          });
+        } catch (err) {
+          throw failTransport(err);
+        }
+        if (!response.ok) throw new Error('Server mengembalikan galat (HTTP ' + response.status + ').');
+        try {
+          text = await response.text();
+        } catch (err) {
+          throw failTransport(err);
+        }
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+
+      let payload = null;
+      try { payload = JSON.parse(text); } catch (_) { payload = null; }
+      if (!payload || typeof payload !== 'object' || typeof payload.ok !== 'boolean') {
+        throw new Error('Respons server tidak valid. Pastikan deployment Apps Script terbaru sudah dipasang dengan akses \'Siapa saja\'.');
+      }
+      if (!payload.ok) throw new Error(String(payload.error || 'Terjadi kesalahan di server.'));
+      return payload.result;
+    }
+
+    function escapeHtml(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const cls = type === 'success' ? 'alert-success' : type === 'danger' ? 'alert-danger' : type === 'warning' ? 'alert-warning' : 'alert-info';
+      toast.className = 'toast ' + cls;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentNode) toast.parentNode.removeChild(toast);
+      }, 3600);
+    }
+
+    function openConfirmModal(title, text, onConfirm) {
+      document.getElementById('confirm-modal-title').textContent = title;
+      document.getElementById('confirm-modal-text').textContent = text;
+      state.confirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      state.confirmCallback = null;
+    }
+
+    document.getElementById('confirm-modal-ok').addEventListener('click', () => {
+      const cb = state.confirmCallback;
+      closeConfirmModal();
+      if (typeof cb === 'function') cb();
+    });
+
+    /* ===== Ganti password admin ===== */
+    let passwordModalForced = false;
+    function openPasswordModal(forced) {
+      passwordModalForced = !!forced;
+      ['pw-old', 'pw-new', 'pw-confirm'].forEach((id) => { document.getElementById(id).value = ''; });
+      document.getElementById('pw-error').classList.add('hidden');
+      document.getElementById('password-modal-note').classList.toggle('hidden', !passwordModalForced);
+      document.getElementById('pw-cancel').classList.toggle('hidden', passwordModalForced);
+      document.getElementById('password-modal').classList.remove('hidden');
+      document.getElementById('pw-old').focus();
+    }
+    function closePasswordModal() {
+      if (passwordModalForced) return;
+      document.getElementById('password-modal').classList.add('hidden');
+    }
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const oldP = document.getElementById('pw-old').value;
+      const newP = document.getElementById('pw-new').value;
+      const confP = document.getElementById('pw-confirm').value;
+      const err = document.getElementById('pw-error');
+      const btn = document.getElementById('pw-submit');
+      err.classList.add('hidden');
+      if (newP !== confP) {
+        err.textContent = 'Konfirmasi password baru tidak sama.';
+        err.classList.remove('hidden');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const res = await callGas('changeAdminPassword', state.adminToken, oldP, newP);
+        if (handleUnauthorized(res)) { document.getElementById('password-modal').classList.add('hidden'); return; }
+        if (!res || !res.success) {
+          err.textContent = (res && res.message) || 'Gagal mengganti password.';
+          err.classList.remove('hidden');
+          return;
+        }
+        passwordModalForced = false;
+        document.getElementById('password-modal').classList.add('hidden');
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY_ADMIN) || 'null');
+          if (saved) { saved.mustChange = false; sessionStorage.setItem(STORAGE_KEY_ADMIN, JSON.stringify(saved)); }
+        } catch (e2) { }
+        showToast('Password berhasil diganti.', 'success');
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* ===== Tampilan PIN pegawai (sekali tampil) ===== */
+    function showPinModal(nama, pin) {
+      state.pendingPin = pin;
+      document.getElementById('pin-modal-text').textContent = 'PIN untuk ' + nama + ':';
+      document.getElementById('pin-modal-value').textContent = pin;
+      document.getElementById('pin-modal').classList.remove('hidden');
+    }
+    function closePinModal() {
+      state.pendingPin = '';
+      document.getElementById('pin-modal-value').textContent = '------';
+      document.getElementById('pin-modal').classList.add('hidden');
+    }
+    function copyPin() {
+      const pin = state.pendingPin;
+      if (!pin) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pin).then(() => showToast('PIN disalin.', 'success'), () => showToast('Gagal menyalin, catat manual.', 'warning'));
+      } else {
+        showToast('Peramban tidak mendukung salin otomatis, catat manual.', 'warning');
+      }
+    }
+
+    function handleUnauthorized(res) {
+      if (res && res.unauthorized) {
+        showToast(res.message || 'Sesi Admin berakhir. Silakan login kembali.', 'warning');
+        clearAdminSession();
+        return true;
+      }
+      return false;
+    }
+
+    /* =========================================================================
+       INISIALISASI, JAM DIGITAL & STATUS SESI REAL-TIME
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      startClockTicker();
+      refreshStatusHariIni();
+      setInterval(refreshStatusHariIni, 60000);
+
+      // Pulihkan sesi Admin jika tersimpan di sessionStorage
+      try {
+        const saved = sessionStorage.getItem(STORAGE_KEY_ADMIN);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.token && parsed.expiredAt > Date.now()) {
+            enterAdminPortal(parsed.token, parsed.username, parsed.expiredAt, parsed.bagian);
+            if (parsed.mustChange) openPasswordModal(true);
+          } else {
+            sessionStorage.removeItem(STORAGE_KEY_ADMIN);
+          }
+        }
+      } catch (e) { }
+    });
+
+    /* Waktu "sekarang" menurut zona waktu server (bukan perangkat).
+       Dibaca dengan getUTC* karena nilainya sudah digeser ke waktu lokal server. */
+    function getServerNow() {
+      return new Date(Date.now() + state.clockOffsetMs + state.serverTzOffsetMs);
+    }
+
+    function syncServerClock(res) {
+      if (!res || !res.serverTimestampMs) return;
+      state.clockOffsetMs = res.serverTimestampMs - Date.now();
+      // Turunkan offset zona waktu server dari tanggal + jam lokal server yang dikirim Code.gs
+      const d = String(res.tanggal || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const t = String(res.serverTimeStr || '').match(/^(\d{2}):(\d{2}):(\d{2})$/);
+      if (d && t) {
+        const localAsUtc = Date.UTC(+d[1], +d[2] - 1, +d[3], +t[1], +t[2], +t[3]);
+        const QUARTER = 15 * 60 * 1000;
+        state.serverTzOffsetMs = Math.round((localAsUtc - res.serverTimestampMs) / QUARTER) * QUARTER;
+      }
+    }
+
+    function startClockTicker() {
+      const update = () => {
+        const now = getServerNow();
+        const pad = (n) => ('0' + n).slice(-2);
+        const timeStr = pad(now.getUTCHours()) + ':' + pad(now.getUTCMinutes()) + ':' + pad(now.getUTCSeconds());
+        const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const dateLabel = days[now.getUTCDay()] + ', ' + pad(now.getUTCDate()) + ' ' + months[now.getUTCMonth()] + ' ' + now.getUTCFullYear();
+
+        document.getElementById('live-clock-time').textContent = timeStr;
+        document.getElementById('live-clock-date').textContent = dateLabel;
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    function computeLocalStatusFallback() {
+      const now = getServerNow();
+      const dow = now.getUTCDay();
+      const isWeekend = dow === 0 || dow === 6;
+      const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const c = state.konfigurasi;
+      const toMin = (hhmm) => {
+        const p = String(hhmm || '00:00').split(':');
+        return parseInt(p[0] || 0, 10) * 60 + parseInt(p[1] || 0, 10);
+      };
+      const curMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+      const sPagi = toMin(c.jam_mulai_pagi);
+      const ePagi = toMin(c.batas_akhir_pagi);
+      const sSiang = toMin(c.jam_mulai_siang);
+      const eSiang = toMin(c.batas_akhir_siang);
+
+      let activeSession = 'TUTUP';
+      let statusLabel = 'Di Luar Jam Absen';
+      if (isWeekend) {
+        activeSession = 'LIBUR';
+        statusLabel = 'Hari Libur: Akhir Pekan (' + dayNames[dow] + ')';
+      } else if (curMin < sPagi) {
+        statusLabel = 'Sesi Pagi Belum Dibuka';
+      } else if (curMin <= ePagi) {
+        activeSession = 'PAGI';
+        statusLabel = 'Sesi Pagi Aktif';
+      } else if (curMin < sSiang) {
+        statusLabel = 'Di Luar Jam Absen';
+      } else if (curMin <= eSiang) {
+        activeSession = 'SIANG';
+        statusLabel = 'Sesi Siang Aktif';
+      } else {
+        statusLabel = 'Sesi Absen Ditutup';
+      }
+
+      return {
+        success: true,
+        isLocalFallback: true,
+        tanggal: now.toISOString().slice(0, 10),
+        hari: dayNames[dow],
+        isHoliday: isWeekend,
+        holidayReason: isWeekend ? 'Akhir Pekan (' + dayNames[dow] + ')' : '',
+        izinPiket: false,
+        activeSession: activeSession,
+        statusLabel: statusLabel,
+        konfigurasi: c
+      };
+    }
+
+    async function refreshStatusHariIni() {
+      try {
+        const res = await callGas('cekStatusHariIni');
+        if (!res || !res.success) return;
+
+        state.todayStatus = res;
+        if (res.konfigurasi) state.konfigurasi = res.konfigurasi;
+        syncServerClock(res);
+
+        renderSessionBadges(res);
+      } catch (err) {
+        // Fallback rapi ketika server (API_URL) belum diisi atau tidak terjangkau
+        if (!state.todayStatus || state.todayStatus.isLocalFallback) {
+          const fallback = computeLocalStatusFallback();
+          state.todayStatus = fallback;
+          renderSessionBadges(fallback);
+        }
+      }
+    }
+
+    function renderSessionBadges(status) {
+      const pill = document.getElementById('global-session-pill');
+      const heroPill = document.getElementById('hero-schedule-pill');
+      const heroSub = document.getElementById('hero-schedule-subtitle');
+      const heroPagiRange = document.getElementById('hero-pagi-range');
+      const heroPagiTepat = document.getElementById('hero-pagi-tepat');
+      const heroSiangRange = document.getElementById('hero-siang-range');
+      const heroSiangTepat = document.getElementById('hero-siang-tepat');
+      const scanBadge = document.getElementById('scanner-session-badge');
+      const holidayBanner = document.getElementById('scanner-holiday-banner');
+      const piketWrap = document.getElementById('scanner-piket-wrap');
+      const scheduleInfo = document.getElementById('scanner-schedule-info');
+
+      let pillClass = 'pill pill-closed';
+      if (status.isHoliday) {
+        pillClass = 'pill pill-holiday';
+      } else if (status.activeSession === 'PAGI' || status.activeSession === 'SIANG') {
+        pillClass = 'pill pill-active';
+      }
+
+      pill.className = pillClass;
+      pill.textContent = status.statusLabel;
+
+      if (heroPill) {
+        heroPill.className = pillClass;
+        heroPill.textContent = status.statusLabel;
+      }
+
+      if (scanBadge) {
+        scanBadge.className = pillClass;
+        scanBadge.textContent = status.statusLabel;
+      }
+
+      if (status.isHoliday) {
+        holidayBanner.classList.remove('hidden');
+        holidayBanner.textContent =
+          'Hari Libur: ' + status.holidayReason + '. ' +
+          (status.izinPiket ? 'Petugas piket diizinkan melakukan presensi jika mode piket diaktifkan.' : 'Pemindai QR reguler ditutup.');
+        if (status.izinPiket) {
+          piketWrap.classList.remove('hidden');
+        } else {
+          piketWrap.classList.add('hidden');
+        }
+      } else {
+        holidayBanner.classList.add('hidden');
+        piketWrap.classList.add('hidden');
+      }
+
+      const c = status.konfigurasi || state.konfigurasi;
+      const tepatPagiEnd = addMinutesToHHMM(c.jam_mulai_pagi, c.durasi_pagi_menit);
+      const tepatSiangEnd = addMinutesToHHMM(c.jam_mulai_siang, c.durasi_siang_menit);
+
+      if (heroSub) {
+        heroSub.textContent = status.isLocalFallback
+          ? 'Jadwal standar instansi (pratinjau lokal)'
+          : 'Konfigurasi aktif hari ' + (status.hari || '') + ' (' + (status.tanggal || '') + ')';
+      }
+      if (heroPagiRange) {
+        heroPagiRange.textContent = c.jam_mulai_pagi + ' – ' + c.batas_akhir_pagi;
+      }
+      if (heroPagiTepat) {
+        heroPagiTepat.innerHTML =
+          'Tepat waktu s.d. <strong class="mono">' + escapeHtml(tepatPagiEnd) + '</strong> (' + escapeHtml(c.durasi_pagi_menit) + ' menit)';
+      }
+      if (heroSiangRange) {
+        heroSiangRange.textContent = c.jam_mulai_siang + ' – ' + c.batas_akhir_siang;
+      }
+      if (heroSiangTepat) {
+        heroSiangTepat.innerHTML =
+          'Tepat waktu s.d. <strong class="mono">' + escapeHtml(tepatSiangEnd) + '</strong> (' + escapeHtml(c.durasi_siang_menit) + ' menit)';
+      }
+
+      if (scheduleInfo) {
+        scheduleInfo.innerHTML =
+          'Sesi Pagi: <span class="mono">' + escapeHtml(c.jam_mulai_pagi) + ' – ' + escapeHtml(c.batas_akhir_pagi) +
+          '</span> (Tepat waktu s.d. <span class="mono">' + escapeHtml(tepatPagiEnd) + '</span>)<br>' +
+          'Sesi Siang: <span class="mono">' + escapeHtml(c.jam_mulai_siang) + ' – ' + escapeHtml(c.batas_akhir_siang) +
+          '</span> (Tepat waktu s.d. <span class="mono">' + escapeHtml(tepatSiangEnd) + '</span>)';
+      }
+      renderSessionExtras(status);
+    }
+
+    function addMinutesToHHMM(hhmm, minutes) {
+      const parts = String(hhmm || '00:00').split(':');
+      const total = parseInt(parts[0] || 0, 10) * 60 + parseInt(parts[1] || 0, 10) + (parseInt(minutes || 0, 10) || 0);
+      const h = Math.floor(total / 60) % 24;
+      const m = total % 60;
+      return ('0' + h).slice(-2) + ':' + ('0' + m).slice(-2);
+    }
+
+    /* =========================================================================
+       GERBANG AUTENTIKASI (USER & ADMIN)
+       ========================================================================= */
+    function switchAuthTab(tab) {
+      const isUser = tab === 'user';
+      document.getElementById('auth-tab-user').classList.toggle('active', isUser);
+      document.getElementById('auth-tab-admin').classList.toggle('active', !isUser);
+      document.getElementById('auth-tab-user').setAttribute('aria-selected', String(isUser));
+      document.getElementById('auth-tab-admin').setAttribute('aria-selected', String(!isUser));
+
+      document.getElementById('form-login-user').classList.toggle('hidden', !isUser);
+      document.getElementById('form-login-admin').classList.toggle('hidden', isUser);
+      document.getElementById('user-login-error').classList.add('hidden');
+      document.getElementById('admin-login-error').classList.add('hidden');
+    }
+
+    async function handleUserLogin(e) {
+      e.preventDefault();
+      const nipInput = document.getElementById('login-user-nip').value.trim();
+      const pinInput = document.getElementById('login-user-pin').value.trim();
+      const errBox = document.getElementById('user-login-error');
+      const btn = document.getElementById('btn-login-user');
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+
+      try {
+        const res = await callGas('loginUser', nipInput, pinInput);
+        if (!res || !res.success) {
+          errBox.textContent = (res && res.message) || 'NIP atau PIN salah.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        document.getElementById('login-user-pin').value = '';
+        enterUserPortal(res.user, res.token);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk Portal Pegawai';
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-admin-username').value.trim();
+      const password = document.getElementById('login-admin-password').value;
+      const errBox = document.getElementById('admin-login-error');
+      const btn = document.getElementById('btn-login-admin');
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi...';
+
+      try {
+        const res = await callGas('loginAdmin', username, password);
+        if (!res || !res.success) {
+          errBox.textContent = (res && res.message) || 'Gagal login Admin.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        sessionStorage.setItem(
+          STORAGE_KEY_ADMIN,
+          JSON.stringify({ token: res.token, username: res.username, bagian: res.bagian, mustChange: !!res.mustChangePassword, expiredAt: res.expiredAt })
+        );
+        document.getElementById('login-admin-password').value = '';
+        enterAdminPortal(res.token, res.username, res.expiredAt, res.bagian);
+        if (res.mustChangePassword) openPasswordModal(true);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk Admin';
+      }
+    }
+
+    /* =========================================================================
+       PORTAL USER (PEGAWAI) & KARTU QR DIGITAL
+       ========================================================================= */
+    function enterUserPortal(user, token) {
+      state.role = 'user';
+      state.userProfile = user;
+      state.userToken = token || null;
+
+      document.getElementById('view-auth').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+      document.getElementById('view-user').classList.remove('hidden');
+
+      document.getElementById('user-welcome-name').textContent = 'Halo, ' + user.nama;
+      document.getElementById('user-welcome-nip').textContent = user.nip;
+      document.getElementById('card-pegawai-nama').textContent = user.nama;
+      document.getElementById('card-pegawai-nip').textContent = user.nip;
+
+      renderUserQrCode(user.nip);
+      refreshUserHistory();
+    }
+
+    function renderUserQrCode(nip) {
+      const qrBox = document.getElementById('user-qr-code');
+      qrBox.innerHTML = '';
+      if (typeof QRCode === 'undefined') {
+        qrBox.textContent = 'Pustaka QRCode gagal dimuat.';
+        return;
+      }
+      const styles = getComputedStyle(document.documentElement);
+      new QRCode(qrBox, {
+        text: String(nip),
+        width: 196,
+        height: 196,
+        colorDark: styles.getPropertyValue('--color-primary-strong').trim(),
+        colorLight: styles.getPropertyValue('--color-qr-bg').trim(),
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    async function refreshUserHistory() {
+      if (!state.userProfile) return;
+      const tbody = document.getElementById('user-history-tbody');
+      tbody.innerHTML = '<tr><td colspan="6">Memuat riwayat presensi...</td></tr>';
+
+      try {
+        const res = await callGas('getRiwayatUser', state.userToken);
+        if (res && res.unauthorized) {
+          showToast(res.message || 'Sesi berakhir. Silakan masuk kembali.', 'warning');
+          logoutUserPortal();
+          return;
+        }
+        if (!res || !res.success) {
+          showToast((res && res.message) || 'Gagal memuat riwayat.', 'danger');
+          return;
+        }
+        state.userRiwayat = res.riwayat || [];
+        renderUserHistoryTable();
+        state.userRiwayatReady = true; renderUserToday(); renderUserMonth();
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="6">Terjadi kesalahan: ' + escapeHtml(err.message) + '</td></tr>';
+      }
+    }
+
+    function renderUserHistoryTable() {
+      const tbody = document.getElementById('user-history-tbody');
+      const monthFilter = document.getElementById('user-filter-month').value;
+      const filtered = monthFilter
+        ? state.userRiwayat.filter((r) => String(r.tanggal).indexOf(monthFilter) === 0)
+        : state.userRiwayat;
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6">Belum ada catatan presensi pada periode ini.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((r) => {
+          return (
+            '<tr>' +
+            '<td class="mono">' + escapeHtml(r.tanggal) + '</td>' +
+            '<td class="mono">' + escapeHtml(r.jam_pagi) + '</td>' +
+            '<td>' + formatStatusBadgeHtml(r.status_pagi) + '</td>' +
+            '<td class="mono">' + escapeHtml(r.jam_siang) + '</td>' +
+            '<td>' + formatStatusBadgeHtml(r.status_siang) + '</td>' +
+            '<td>' + escapeHtml(r.keterangan) + '</td>' +
+            '</tr>'
+          );
+        })
+        .join('');
+    }
+
+    function logoutUserPortal() {
+      if (state.userToken) {
+        callGas('logoutAdmin', state.userToken).catch(() => { });
+      }
+      state.userToken = null;
+      document.getElementById('login-user-pin').value = '';
+      state.role = null;
+      state.userProfile = null;
+      state.userRiwayat = [];
+      state.userRiwayatReady = false; renderUserToday(); renderUserMonth();
+      document.getElementById('login-user-nip').value = '';
+      document.getElementById('view-user').classList.add('hidden');
+      document.getElementById('view-auth').classList.remove('hidden');
+    }
+
+    function formatStatusBadgeHtml(statusText) {
+      const s = String(statusText || '-').trim();
+      if (!s || s === '-') return '-';
+      if (s === 'Tepat Waktu') {
+        return '<span class="pill pill-success">Tepat Waktu</span>';
+      }
+      if (s.indexOf('Terlambat') === 0) {
+        return '<span class="pill pill-warning">' + escapeHtml(s) + '</span>';
+      }
+      if (s === 'Libur') {
+        return '<span class="pill pill-closed">Libur</span>';
+      }
+      if (s === 'Belum Absen' || s === 'Tanpa Keterangan') {
+        return '<span class="pill pill-danger">' + escapeHtml(s) + '</span>';
+      }
+      return '<span class="pill pill-neutral">' + escapeHtml(s) + '</span>';
+    }
+
+    /* =========================================================================
+       PANEL ADMIN & NAVIGASI TAB
+       ========================================================================= */
+    function enterAdminPortal(token, username, expiredAt, bagian) {
+      state.role = 'admin';
+      state.adminToken = token;
+      state.adminUsername = username;
+      state.adminBagian = bagian || username;
+
+      document.getElementById('admin-session-username').textContent = state.adminBagian || 'admin';
+      document.getElementById('admin-avatar').textContent = adminInitials(state.adminBagian);
+      document.getElementById('view-auth').classList.add('hidden');
+      document.getElementById('view-user').classList.add('hidden');
+      document.getElementById('view-admin').classList.remove('hidden');
+
+      const todayStr = (state.todayStatus && state.todayStatus.tanggal) || getServerNow().toISOString().slice(0, 10);
+      document.getElementById('dashboard-date-input').value = todayStr;
+      document.getElementById('export-start-date').value = todayStr.slice(0, 8) + '01';
+      document.getElementById('export-end-date').value = todayStr;
+      document.getElementById('nonhadir-tanggal').value = todayStr;
+      document.getElementById('libur-tanggal-mulai').value = todayStr;
+
+      switchAdminTab('scanner');
+      refreshStatusHariIni();
+      loadPegawaiList();
+      loadKonfigurasiAdmin();
+    }
+
+    async function handleAdminLogout() {
+      await stopCameraScanner();
+      const token = state.adminToken;
+      clearAdminSession();
+      if (token) {
+        callGas('logoutAdmin', token).catch(() => { });
+      }
+    }
+
+    function clearAdminSession() {
+      stopCameraScanner();
+      state.role = null;
+      state.adminToken = null;
+      state.adminUsername = null;
+      state.adminBagian = null;
+      closeAdminSidebar();
+      sessionStorage.removeItem(STORAGE_KEY_ADMIN);
+      document.getElementById('view-admin').classList.add('hidden');
+      document.getElementById('view-auth').classList.remove('hidden');
+    }
+
+    /* Inisial avatar: dua huruf dari kata penting (mis. "Bagian Rumah Tangga" -> RT) */
+    function adminInitials(name) {
+      const skip = ['bagian', 'dan', 'administrasi'];
+      const words = String(name || '').trim().split(/\s+/).filter(Boolean);
+      const key = words.filter((w) => !skip.includes(w.toLowerCase()));
+      const use = key.length ? key : words;
+      return (use.slice(0, 2).map((w) => w.charAt(0)).join('') || 'A').toUpperCase();
+    }
+
+    const ADMIN_TAB_TITLES = { scanner: 'Pemindai QR', dashboard: 'Dashboard & Laporan', pegawai: 'Data Pegawai', nonhadir: 'Status Non-Hadir', jadwal: 'Jadwal Dinamis', libur: 'Hari Libur' };
+
+    function openAdminSidebar() {
+      document.getElementById('admin-sidebar').classList.add('open');
+      document.getElementById('admin-overlay').classList.add('show');
+      document.getElementById('admin-menu-btn').setAttribute('aria-expanded', 'true');
+      document.body.classList.add('admin-nav-open');
+    }
+    function closeAdminSidebar() {
+      const sb = document.getElementById('admin-sidebar');
+      if (!sb) return;
+      sb.classList.remove('open');
+      document.getElementById('admin-overlay').classList.remove('show');
+      document.getElementById('admin-menu-btn').setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('admin-nav-open');
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAdminSidebar(); });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) closeAdminSidebar(); });
+
+    function switchAdminTab(tabKey) {
+      const pageTitle = document.getElementById('admin-page-title');
+      if (pageTitle) pageTitle.textContent = ADMIN_TAB_TITLES[tabKey] || '';
+      closeAdminSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const tabs = ['scanner', 'dashboard', 'pegawai', 'nonhadir', 'jadwal', 'libur'];
+      if (tabKey !== 'scanner' && state.cameraActive) {
+        stopCameraScanner();
+      }
+
+      tabs.forEach((k) => {
+        const panel = document.getElementById('admin-panel-' + k);
+        const btn = document.querySelector('[data-admin-tab="' + k + '"]');
+        if (panel) panel.classList.toggle('hidden', k !== tabKey);
+        if (btn) btn.classList.toggle('active', k === tabKey);
+      });
+
+      if (tabKey === 'dashboard') loadDashboardAdmin();
+      if (tabKey === 'pegawai' || tabKey === 'nonhadir') loadPegawaiList();
+      if (tabKey === 'jadwal') loadKonfigurasiAdmin();
+      if (tabKey === 'libur') loadHariLiburAdmin();
+      if (tabKey === 'scanner') loadScanLogToday();
+    }
+
+    /* =========================================================================
+       TAB 1: PEMINDAI QR CODE (HTML5-QRCODE)
+       ========================================================================= */
+    function selectCameraFacing(facing) {
+      state.cameraFacing = facing;
+      document.getElementById('btn-cam-back').classList.toggle('btn-primary', facing === 'environment');
+      document.getElementById('btn-cam-back').classList.toggle('btn-secondary', facing !== 'environment');
+      document.getElementById('btn-cam-front').classList.toggle('btn-primary', facing === 'user');
+      document.getElementById('btn-cam-front').classList.toggle('btn-secondary', facing !== 'user');
+
+      if (state.cameraActive) {
+        stopCameraScanner().then(() => startCameraScanner());
+      }
+    }
+
+    function toggleCameraScanner() {
+      if (state.cameraActive) {
+        stopCameraScanner();
+      } else {
+        startCameraScanner();
+      }
+    }
+
+    async function startCameraScanner() {
+      if (typeof Html5Qrcode === 'undefined') {
+        showToast('Pustaka Html5-QRCode tidak tersedia.', 'danger');
+        return;
+      }
+      const btn = document.getElementById('btn-cam-toggle');
+      const placeholder = document.getElementById('qr-placeholder-text');
+      btn.disabled = true;
+
+      try {
+        if (!state.html5Qr) {
+          state.html5Qr = new Html5Qrcode('qr-reader');
+        }
+        placeholder.classList.add('hidden');
+        await state.html5Qr.start(
+          { facingMode: state.cameraFacing },
+          { fps: 10, qrbox: { width: 240, height: 240 } },
+          onQrScanSuccess,
+          () => { }
+        );
+        state.cameraActive = true;
+        btn.textContent = 'Hentikan Kamera';
+      } catch (err) {
+        placeholder.classList.remove('hidden');
+        showToast('Gagal mengakses kamera: ' + (err.message || err), 'danger');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function stopCameraScanner() {
+      const btn = document.getElementById('btn-cam-toggle');
+      const placeholder = document.getElementById('qr-placeholder-text');
+      if (state.html5Qr && state.cameraActive) {
+        try {
+          await state.html5Qr.stop();
+        } catch (e) { }
+      }
+      state.cameraActive = false;
+      if (btn) btn.textContent = 'Mulai Kamera';
+      if (placeholder) placeholder.classList.remove('hidden');
+    }
+
+    function onQrScanSuccess(decodedText) {
+      if (state.scanCooldown) return;
+      state.scanCooldown = true;
+      setTimeout(() => {
+        state.scanCooldown = false;
+      }, 2800);
+      submitAttendanceScan(decodedText);
+    }
+
+    async function submitAttendanceScan(nipRaw) {
+      const modePiket = document.getElementById('toggle-mode-piket').checked;
+      const box = document.getElementById('scan-feedback-box');
+      const titleEl = document.getElementById('scan-feedback-title');
+      const msgEl = document.getElementById('scan-feedback-message');
+      const metaEl = document.getElementById('scan-feedback-meta');
+
+      box.className = 'scan-result-card is-idle';
+      titleEl.textContent = 'Memproses Presensi...';
+      msgEl.textContent = 'Memvalidasi NIP dan jadwal sesi di server...';
+      metaEl.classList.add('hidden');
+
+      try {
+        const res = await callGas('prosesScanQR', state.adminToken, nipRaw, modePiket);
+        if (handleUnauthorized(res)) return;
+        renderScanFeedback(res);
+        if (res && res.success) addScanLogEntry(res);
+      } catch (err) {
+        renderScanFeedback({
+          success: false,
+          statusType: 'REJECTED',
+          message: 'Kesalahan jaringan/server: ' + err.message
+        });
+      }
+    }
+
+    function renderScanFeedback(res) {
+      const box = document.getElementById('scan-feedback-box');
+      const titleEl = document.getElementById('scan-feedback-title');
+      const iconEl = document.getElementById('scan-feedback-icon');
+      const msgEl = document.getElementById('scan-feedback-message');
+      const metaEl = document.getElementById('scan-feedback-meta');
+
+      if (res && res.statusType === 'ON_TIME') {
+        box.className = 'scan-result-card is-on-time';
+        titleEl.textContent = 'Hadir Tepat Waktu';
+        iconEl.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
+      } else if (res && res.statusType === 'LATE') {
+        box.className = 'scan-result-card is-late';
+        titleEl.textContent = res.status || 'Terlambat';
+        iconEl.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+      } else {
+        box.className = 'scan-result-card is-rejected';
+        titleEl.textContent = 'Presensi Ditolak';
+        iconEl.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+      }
+
+      msgEl.textContent = (res && res.message) || 'Tidak ada respons.';
+
+      if (res && (res.nama || res.nip)) {
+        metaEl.classList.remove('hidden');
+        document.getElementById('scan-meta-nama').textContent = res.nama || '-';
+        document.getElementById('scan-meta-nip').textContent = res.nip || '-';
+        document.getElementById('scan-meta-waktu').textContent =
+          (res.jam || '-') + (res.session ? ' (Sesi ' + res.session + ')' : '');
+        document.getElementById('scan-meta-status').textContent = res.status || (res.success ? 'Tercatat' : 'Ditolak');
+      } else {
+        metaEl.classList.add('hidden');
+      }
+    }
+
+    /* =========================================================================
+       TAB 2: DASHBOARD STATISTIK, GRAFIK CHART.JS & EKSPOR CSV/EXCEL
+       ========================================================================= */
+    async function loadDashboardAdmin() {
+      const tanggal = document.getElementById('dashboard-date-input').value;
+      const tbody = document.getElementById('dashboard-tbody');
+      tbody.innerHTML = '<tr><td colspan="8">Memuat data dashboard...</td></tr>';
+
+      try {
+        const res = await callGas('getDashboardAdmin', state.adminToken, tanggal);
+        if (handleUnauthorized(res)) return;
+        if (!res || !res.success) {
+          showToast((res && res.message) || 'Gagal memuat dashboard.', 'danger');
+          return;
+        }
+
+        state.dashboardData = res;
+        document.getElementById('dashboard-date-subtitle').textContent =
+          'Ringkasan kehadiran hari ' + res.hari + ', ' + res.tanggal;
+
+        const holidayInfo = document.getElementById('dashboard-holiday-info');
+        if (res.isHoliday) {
+          holidayInfo.classList.remove('hidden');
+          holidayInfo.textContent =
+            'Tanggal ini adalah hari libur (' + res.holidayReason + '). Pegawai tanpa catatan presensi tidak dihitung sebagai Tanpa Keterangan.';
+        } else {
+          holidayInfo.classList.add('hidden');
+        }
+
+        const st = res.stats;
+        document.getElementById('stat-total-pegawai').textContent = st.totalPegawai;
+        document.getElementById('stat-hadir').textContent = st.hadirTepatWaktu;
+        document.getElementById('stat-sebagian').textContent = st.hadirSebagian || 0;
+        document.getElementById('stat-terlambat').textContent = st.terlambat;
+        document.getElementById('stat-nonhadir').textContent = st.nonHadirIzin;
+        document.getElementById('stat-alpa').textContent = st.tanpaKeterangan;
+
+        renderDashboardChart(st);
+        renderDashboardTable();
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="8">Gagal memuat data: ' + escapeHtml(err.message) + '</td></tr>';
+      }
+    }
+
+    function renderDashboardChart(st) {
+      if (typeof Chart === 'undefined') return;
+      const canvas = document.getElementById('attendance-chart');
+      const styles = getComputedStyle(document.documentElement);
+
+      const cSuccess = styles.getPropertyValue('--color-success').trim();
+      const cWarning = styles.getPropertyValue('--color-warning').trim();
+      const cPrimary = styles.getPropertyValue('--color-primary').trim();
+      const cDanger = styles.getPropertyValue('--color-danger').trim();
+      const cText = styles.getPropertyValue('--color-text').trim();
+
+      if (state.chartInstance) {
+        state.chartInstance.destroy();
+      }
+
+      state.chartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Hadir Tepat Waktu', 'Hadir Sebagian', 'Terlambat', 'DL / Cuti / Sakit / Izin', 'Tanpa Keterangan'],
+          datasets: [
+            {
+              label: 'Jumlah Pegawai',
+              data: [st.hadirTepatWaktu, st.hadirSebagian || 0, st.terlambat, st.nonHadirIzin, st.tanpaKeterangan],
+              backgroundColor: [cSuccess, '#D9A441', cWarning, cPrimary, cDanger],
+              borderRadius: 4,
+              maxBarThickness: 64
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { stepSize: 1, color: cText }
+            },
+            x: {
+              ticks: { color: cText }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDashboardTable() {
+      const tbody = document.getElementById('dashboard-tbody');
+      if (!state.dashboardData || !state.dashboardData.rows) {
+        tbody.innerHTML = '<tr><td colspan="8">Belum ada data.</td></tr>';
+        return;
+      }
+
+      const q = document.getElementById('dashboard-search-input').value.trim().toLowerCase();
+      const rows = state.dashboardData.rows.filter(
+        (r) => !q || r.nama.toLowerCase().includes(q) || r.nip.toLowerCase().includes(q)
+      );
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="8">Tidak ada data pegawai yang cocok.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map((r, idx) => {
+          return (
+            '<tr>' +
+            '<td class="mono">' + (idx + 1) + '</td>' +
+            '<td><strong>' + escapeHtml(r.nama) + '</strong></td>' +
+            '<td class="mono">' + escapeHtml(r.nip) + '</td>' +
+            '<td class="mono">' + escapeHtml(r.jam_pagi) + '</td>' +
+            '<td>' + formatStatusBadgeHtml(r.status_pagi) + '</td>' +
+            '<td class="mono">' + escapeHtml(r.jam_siang) + '</td>' +
+            '<td>' + formatStatusBadgeHtml(r.status_siang) + '</td>' +
+            '<td>' + escapeHtml(r.keterangan) + '</td>' +
+            '</tr>'
+          );
+        })
+        .join('');
+    }
+
+    function exportCurrentDashboardCSV() {
+      if (!state.dashboardData || !state.dashboardData.rows) {
+        showToast('Belum ada data untuk diekspor.', 'warning');
+        return;
+      }
+      downloadCSV(state.dashboardData.rows, 'Presensi_Biro_Umum_' + state.dashboardData.tanggal + '.csv');
+    }
+
+    function exportCurrentDashboardXLS() {
+      if (!state.dashboardData || !state.dashboardData.rows) {
+        showToast('Belum ada data untuk diekspor.', 'warning');
+        return;
+      }
+      downloadXLS(state.dashboardData.rows, 'Presensi_Biro_Umum_' + state.dashboardData.tanggal + '.xls');
+    }
+
+    async function exportRangeReport(format) {
+      const start = document.getElementById('export-start-date').value;
+      const end = document.getElementById('export-end-date').value;
+      if (!start || !end) {
+        showToast('Pilih tanggal mulai dan tanggal selesai ekspor.', 'warning');
+        return;
+      }
+
+      showToast('Menyiapkan file rekapitulasi...', 'info');
+      try {
+        const res = await callGas('getRekapExportAdmin', state.adminToken, start, end);
+        if (handleUnauthorized(res)) return;
+        if (!res || !res.success) {
+          showToast((res && res.message) || 'Gagal mengambil rekap.', 'danger');
+          return;
+        }
+        const filename = 'Rekap_Presensi_Biro_Umum_' + start + '_sd_' + end;
+        if (format === 'xls') {
+          downloadXLS(res.rows, filename + '.xls');
+        } else {
+          downloadCSV(res.rows, filename + '.csv');
+        }
+      } catch (err) {
+        showToast('Gagal mengekspor: ' + err.message, 'danger');
+      }
+    }
+
+    function downloadCSV(rows, filename) {
+      const headers = ['Tanggal', 'Nama', 'NIP', 'Jam Pagi', 'Status Pagi', 'Jam Siang', 'Status Siang', 'Keterangan'];
+      const escCsv = (val) => '"' + String(val === undefined || val === null ? '' : val).replace(/"/g, '""') + '"';
+
+      const lines = [headers.map(escCsv).join(',')];
+      rows.forEach((r) => {
+        lines.push(
+          [
+            escCsv(r.tanggal),
+            escCsv(r.nama),
+            '="' + String(r.nip || '').replace(/"/g, '') + '"',
+            escCsv(r.jam_pagi),
+            escCsv(r.status_pagi),
+            escCsv(r.jam_siang),
+            escCsv(r.status_siang),
+            escCsv(r.keterangan)
+          ].join(',')
+        );
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      triggerDownload(blob, filename);
+    }
+
+    function downloadXLS(rows, filename) {
+      const bodyRows = rows
+        .map(
+          (r) =>
+            '<tr>' +
+            '<td>' + escapeHtml(r.tanggal) + '</td>' +
+            '<td>' + escapeHtml(r.nama) + '</td>' +
+            '<td style="mso-number-format:\\@;">' + escapeHtml(r.nip) + '</td>' +
+            '<td>' + escapeHtml(r.jam_pagi) + '</td>' +
+            '<td>' + escapeHtml(r.status_pagi) + '</td>' +
+            '<td>' + escapeHtml(r.jam_siang) + '</td>' +
+            '<td>' + escapeHtml(r.status_siang) + '</td>' +
+            '<td>' + escapeHtml(r.keterangan) + '</td>' +
+            '</tr>'
+        )
+        .join('');
+
+      const html =
+        '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">' +
+        '<head><meta charset="UTF-8" /></head><body>' +
+        '<h3>Rekapitulasi Presensi — Biro Umum Kantor Gubernur</h3>' +
+        '<table border="1"><thead><tr>' +
+        '<th>Tanggal</th><th>Nama</th><th>NIP</th><th>Jam Pagi</th><th>Status Pagi</th><th>Jam Siang</th><th>Status Siang</th><th>Keterangan</th>' +
+        '</tr></thead><tbody>' +
+        bodyRows +
+        '</tbody></table></body></html>';
+
+      const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      triggerDownload(blob, filename);
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* =========================================================================
+       TAB 3: CRUD DATA PEGAWAI (NAMA & NIP) & TAB 4: NON-HADIR
+       ========================================================================= */
+    async function loadPegawaiList() {
+      try {
+        const res = await callGas('getPegawai', state.adminToken);
+        if (handleUnauthorized(res)) return;
+        if (!res || !res.success) return;
+
+        state.pegawaiList = res.data || [];
+        document.getElementById('pegawai-count').textContent = state.pegawaiList.length;
+        renderPegawaiTable();
+        populateNonHadirSelect();
+      } catch (err) {
+        showToast('Gagal memuat daftar pegawai: ' + err.message, 'danger');
+      }
+    }
+
+    function renderPegawaiTable() {
+      const tbody = document.getElementById('pegawai-tbody');
+      const q = document.getElementById('pegawai-search').value.trim().toLowerCase();
+      const filtered = state.pegawaiList.filter(
+        (p) => !q || p.nama.toLowerCase().includes(q) || p.nip.toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="4">Belum ada data pegawai.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((p, idx) => {
+          const safeNama = escapeHtml(p.nama);
+          const safeNip = escapeHtml(p.nip);
+          return (
+            '<tr>' +
+            '<td class="mono">' + (idx + 1) + '</td>' +
+            '<td><strong>' + safeNama + '</strong>' + (p.hasPin === false ? ' <span class="pill pill-warning">PIN belum ada</span>' : '') + '</td>' +
+            '<td class="mono">' + safeNip + '</td>' +
+            '<td><div class="row-actions">' +
+            '<button class="btn btn-secondary btn-sm" type="button" onclick="confirmResetPin(\'' + safeNip + '\')">Reset PIN</button>' +
+            '<button class="btn btn-secondary btn-sm" type="button" onclick="editPegawaiPrompt(\'' + safeNip + '\')">Edit</button>' +
+            '<button class="btn btn-danger btn-sm" type="button" onclick="confirmDeletePegawai(\'' + safeNip + '\')">Hapus</button>' +
+            '</div></td>' +
+            '</tr>'
+          );
+        })
+        .join('');
+    }
+
+    function editPegawaiPrompt(nip) {
+      const emp = state.pegawaiList.find((p) => p.nip === nip);
+      if (!emp) return;
+      document.getElementById('pegawai-old-nip').value = emp.nip;
+      document.getElementById('pegawai-nama').value = emp.nama;
+      document.getElementById('pegawai-nip').value = emp.nip;
+      document.getElementById('pegawai-form-title').textContent = 'Ubah Data Pegawai';
+      document.getElementById('btn-save-pegawai').textContent = 'Perbarui Pegawai';
+      document.getElementById('btn-cancel-pegawai').classList.remove('hidden');
+      document.getElementById('pegawai-nama').focus();
+    }
+
+    function resetPegawaiForm() {
+      document.getElementById('pegawai-old-nip').value = '';
+      document.getElementById('pegawai-nama').value = '';
+      document.getElementById('pegawai-nip').value = '';
+      document.getElementById('pegawai-form-title').textContent = 'Tambah Data Pegawai';
+      document.getElementById('btn-save-pegawai').textContent = 'Simpan Pegawai';
+      document.getElementById('btn-cancel-pegawai').classList.add('hidden');
+    }
+
+    async function handleSavePegawai(e) {
+      e.preventDefault();
+      const oldNip = document.getElementById('pegawai-old-nip').value.trim();
+      const nama = document.getElementById('pegawai-nama').value.trim();
+      const nip = document.getElementById('pegawai-nip').value.trim();
+      const btn = document.getElementById('btn-save-pegawai');
+
+      btn.disabled = true;
+      try {
+        const res = oldNip
+          ? await callGas('updatePegawai', state.adminToken, oldNip, nama, nip)
+          : await callGas('addPegawai', state.adminToken, nama, nip);
+
+        if (handleUnauthorized(res)) return;
+        if (!res || !res.success) {
+          showToast((res && res.message) || 'Gagal menyimpan data pegawai.', 'danger');
+          return;
+        }
+        showToast(res.message, 'success');
+        if (res.pin) showPinModal(res.nama || nama, res.pin);
+        resetPegawaiForm();
+        loadPegawaiList();
+      } catch (err) {
+        showToast(err.message, 'danger');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function confirmResetPin(nip) {
+      const emp = state.pegawaiList.find((p) => p.nip === nip);
+      const nama = emp ? emp.nama : nip;
+      openConfirmModal(
+        'Reset PIN',
+        'Buat PIN baru untuk "' + nama + '"? PIN lama tidak berlaku lagi.',
+        async () => {
+          try {
+            const res = await callGas('resetPinPegawai', state.adminToken, nip);
+            if (handleUnauthorized(res)) return;
+            if (!res || !res.success) {
+              showToast((res && res.message) || 'Gagal membuat PIN.', 'danger');
+              return;
+            }
+            showPinModal(res.nama || nama, res.pin);
+            loadPegawaiList();
+          } catch (err) {
+            showToast(err.message, 'danger');
+          }
+        }
+      );
+    }
+
+    function confirmDeletePegawai(nip) {
+      const emp = state.pegawaiList.find((p) => p.nip === nip);
+      const nama = emp ? emp.nama : nip;
+      openConfirmModal(
+        'Hapus Pegawai',
+        'Yakin ingin menghapus data pegawai "' + nama + '" (NIP: ' + nip + ')? Riwayat presensinya tetap tersimpan.',
+        async () => {
+          try {
+            const res = await callGas('deletePegawai', state.adminToken, nip);
+            if (handleUnauthorized(res)) return;
+            if (!res || !res.success) {
+              showToast((res && res.message) || 'Gagal menghapus.', 'danger');
+              return;
+            }
+            showToast(res.message, 'success');
+            loadPegawaiList();
+          } catch (err) {
+            showToast(err.message, 'danger');
+          }
+        }
+      );
+    }
+
+    function populateNonHadirSelect() {
+      const sel = document.getElementById('nonhadir-nip');
+      if (!state.pegawaiList.length) {
+        sel.innerHTML = '<option value="">-- Belum ada pegawai terdaftar --</option>';
+        return;
+      }
+      sel.innerHTML =
+        '<option value="">-- Pilih Pegawai --</option>' +
+        state.pegawaiList
+          .map((p) => '<option value="' + escapeHtml(p.nip) + '">' + escapeHtml(p.nama) + ' (' + escapeHtml(p.nip) + ')</option>')
+          .join('');
+    }
+
+    async function handleSaveNonHadir(e) {
+      e.preventDefault();
+      const tanggal = document.getElementById('nonhadir-tanggal').value;
+      const nip = document.getElementById('nonhadir-nip').value;
+      const keterangan = document.getElementById('nonhadir-keterangan').value;
+      const btn = document.getElementById('btn-save-nonhadir');
+
+      if (!nip) {
+        showToast('Pilih pegawai terlebih dahulu.', 'warning');
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        const res = await callGas('inputStatusNonHadir', state.adminToken, tanggal, nip, keterangan);
+        if (handleUnauthorized(res)) return;
+        if (!res || !res.success) {
+          showToast((res && res.message) || 'Gagal menyimpan status.', 'danger');
+          return;
+        }
+        showToast(res.message, 'success');
+      } catch (err) {
+        showToast(err.message, 'danger');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* =========================================================================
+       TAB 5: PENGATURAN JADWAL DINAMIS & PRATINJAU REAL-TIME
+       ========================================================================= */
+    async function loadKonfigurasiAdmin() {
+      try {
+        const res = await callGas('getKonfigurasi');
+        if (!res || !res.success || !res.data) return;
+        const c = res.data;
+        state.konfigurasi = c;
+
+        document.getElementById('cfg-mulai-pagi').value = c.jam_mulai_pagi;
+        document.getElementById('cfg-durasi-pagi').value = c.durasi_pagi_menit;
+        document.getElementById('cfg-akhir-pagi').value = c.batas_akhir_pagi;
+        document.getElementById('cfg-mulai-siang').value = c.jam_mulai_siang;
+        document.getElementById('cfg-durasi-siang').value = c.durasi_siang_menit;
+        document.getElementById('cfg-akhir-siang').value = c.batas_akhir_siang;
+        updateSchedulePreview();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function timeStrToMinutes(val) {
+      const m = String(val || '').match(/^(\d{2}):(\d{2})$/);
+      if (!m) return null;
+      return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    }
+
+    function updateSchedulePreview() {
+      const mPagi = document.getElementById('cfg-mulai-pagi').value;
+      const dPagi = parseInt(document.getElementById('cfg-durasi-pagi').value || '0', 10);
+      const aPagi = document.getElementById('cfg-akhir-pagi').value;
+
+      const mSiang = document.getElementById('cfg-mulai-siang').value;
+      const dSiang = parseInt(document.getElementById('cfg-durasi-siang').value || '0', 10);
+      const aSiang = document.getElementById('cfg-akhir-siang').value;
+
+      const tepatPagiEnd = addMinutesToHHMM(mPagi, dPagi);
+      const tepatSiangEnd = addMinutesToHHMM(mSiang, dSiang);
+
+      document.getElementById('preview-pagi-tepat').innerHTML =
+        'Tepat Waktu: <strong class="mono">' + escapeHtml(mPagi) + ' – ' + escapeHtml(tepatPagiEnd) + '</strong>';
+      document.getElementById('preview-pagi-telat').innerHTML =
+        'Terlambat: <strong class="mono">&gt; ' + escapeHtml(tepatPagiEnd) + ' s.d. ' + escapeHtml(aPagi) + '</strong>';
+      document.getElementById('preview-pagi-tutup').innerHTML =
+        'Tutup: <strong class="mono">&gt; ' + escapeHtml(aPagi) + '</strong>';
+
+      document.getElementById('preview-siang-tepat').innerHTML =
+        'Tepat Waktu: <strong class="mono">' + escapeHtml(mSiang) + ' – ' + escapeHtml(tepatSiangEnd) + '</strong>';
+      document.getElementById('preview-siang-telat').innerHTML =
+        'Terlambat: <strong class="mono">&gt; ' + escapeHtml(tepatSiangEnd) + ' s.d. ' + escapeHtml(aSiang) + '</strong>';
+      document.getElementById('preview-siang-tutup').innerHTML =
+        'Tutup: <strong class="mono">&gt; ' + escapeHtml(aSiang) + '</strong>';
+
+      const warn = document.getElementById('schedule-validation-warning');
+      const mp = timeStrToMinutes(mPagi);
+      const ap = timeStrToMinutes(aPagi);
+      const ms = timeStrToMinutes(mSiang);
+      const as = timeStrToMinutes(aSiang);
+
+      let errMsg = '';
+      if (mp !== null && ap !== null && mp + dPagi > ap) {
+        errMsg = 'Jam Mulai Pagi + Durasi Tepat Waktu melebihi Batas Akhir Pagi.';
+      } else if (ap !== null && ms !== null && ap >= ms) {
+        errMsg = 'Jam Mulai Siang harus lebih lambat dari Batas Akhir Pagi.';
+      } else if (ms !== null && as !== null && ms + dSiang > as) {
+        errMsg = 'Jam Mulai Siang + Durasi Tepat Waktu melebihi Batas Akhir Siang.';
+      }
+
+      if (errMsg) {
+        warn.textContent = errMsg;
+        warn.classList.remove('hidden');
+      } else {
+        warn.classList.add('hidden');
+      }
+    }
+
+    async function handleSaveKonfigurasi(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-save-jadwal');
+      const payload = {
+        jam_mulai_pagi: document.getElementById('cfg-mulai-pagi').value,
+        durasi_pagi_menit: document.getElementById('cfg-durasi-pagi').value,
+        batas_akhir_pagi: document.getElementById('cfg-akhir-pagi').value,
+        jam_mulai_siang: document.getElementById('cfg-mulai-siang').value,
+        durasi_siang_menit: document.getElementById('cfg-durasi-siang').value,
+        batas_akhir_siang: document.getElementById('cfg-akhir-siang').value
+      };
+
+      btn.disabled = true;
+      try {
+        const res = await callGas('saveKonfigurasi', state.adminToken, payload);
+        if (handleUnauthorized(res)) return;
+        if (!res || !res.success) {
+          showToast((res && res.message) || 'Gagal menyimpan jadwal.', 'danger');
+          return;
+        }
+        showToast(res.message, 'success');
+        refreshStatusHariIni();
+      } catch (err) {
+        showToast(err.message, 'danger');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* =========================================================================
+       TAB 6: MANAJEMEN HARI LIBUR & TANGGAL MERAH KUSTOM
+       ========================================================================= */
+    function setLiburMode(mode) {
+      state.liburMode = mode;
+      const isRange = mode === 'range';
+      document.getElementById('libur-mode-single').classList.toggle('active', !isRange);
+      document.getElementById('libur-mode-range').classList.toggle('active', isRange);
+      document.getElementById('libur-end-group').classList.toggle('hidden', !isRange);
+      document.getElementById('libur-start-label').textContent = isRange ? 'Tanggal Mulai' : 'Tanggal Libur';
+      document.getElementById('libur-tanggal-selesai').required = isRange;
+    }
+
+    async function loadHariLiburAdmin() {
+      const tbody = document.getElementById('libur-tbody');
+      tbody.innerHTML = '<tr><td colspan="4">Memuat daftar hari libur...</td></tr>';
+
+      try {
+        const res = await callGas('getHariLibur', state.adminToken);
+        if (handleUnauthorized(res)) return;
+        if (!res || !res.success) return;
+
+        state.hariLiburList = res.data || [];
+        if (!state.hariLiburList.length) {
+          tbody.innerHTML = '<tr><td colspan="4">Belum ada tanggal merah kustom terdaftar.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = state.hariLiburList
+          .map((h) => {
+            const badge =
+              h.izin_piket === 'YA'
+                ? '<span class="pill pill-active">YA</span>'
+                : '<span class="pill pill-closed">TIDAK</span>';
+            return (
+              '<tr>' +
+              '<td class="mono">' + escapeHtml(h.tanggal) + '</td>' +
+              '<td>' + escapeHtml(h.keterangan) + '</td>' +
+              '<td>' + badge + '</td>' +
+              '<td><button class="btn btn-danger btn-sm" type="button" onclick="confirmDeleteLibur(\'' + escapeHtml(h.tanggal) + '\')">Hapus</button></td>' +
+              '</tr>'
+            );
+          })
+          .join('');
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="4">Gagal memuat: ' + escapeHtml(err.message) + '</td></tr>';
+      }
+    }
+
+    async function handleAddHariLibur(e) {
+      e.preventDefault();
+      const start = document.getElementById('libur-tanggal-mulai').value;
+      const end = state.liburMode === 'range' ? document.getElementById('libur-tanggal-selesai').value : start;
+      const keterangan = document.getElementById('libur-keterangan').value.trim();
+      const izinPiket = document.getElementById('libur-izin-piket').checked;
+      const btn = document.getElementById('btn-save-libur');
+
+      btn.disabled = true;
+      try {
+        const res = await callGas('addHariLibur', state.adminToken, {
+          tanggal_mulai: start,
+          tanggal_selesai: end,
+          keterangan: keterangan,
+          izin_piket: izinPiket
+        });
+        if (handleUnauthorized(res)) return;
+        if (!res || !res.success) {
+          showToast((res && res.message) || 'Gagal menyimpan hari libur.', 'danger');
+          return;
+        }
+        showToast(res.message, 'success');
+        document.getElementById('libur-keterangan').value = '';
+        document.getElementById('libur-izin-piket').checked = false;
+        loadHariLiburAdmin();
+        refreshStatusHariIni();
+      } catch (err) {
+        showToast(err.message, 'danger');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function confirmDeleteLibur(tanggal) {
+      openConfirmModal(
+        'Hapus Hari Libur',
+        'Hapus tanggal merah kustom untuk tanggal ' + tanggal + '?',
+        async () => {
+          try {
+            const res = await callGas('deleteHariLibur', state.adminToken, tanggal);
+            if (handleUnauthorized(res)) return;
+            if (!res || !res.success) {
+              showToast((res && res.message) || 'Gagal menghapus.', 'danger');
+              return;
+            }
+            showToast(res.message, 'success');
+            loadHariLiburAdmin();
+            refreshStatusHariIni();
+          } catch (err) {
+            showToast(err.message, 'danger');
+          }
+        }
+      );
+    }
+
+    /* =========================================================================
+       TAMPILAN TAMBAHAN (desain baru): data turunan di sisi klien.
+       Tidak ada fungsi server baru; hanya membaca hasil cekStatusHariIni,
+       getRiwayatUser, getDashboardAdmin, dan respons prosesScanQR.
+       ========================================================================= */
+    const NONHADIR_KETERANGAN = ['Dinas Luar', 'Cuti', 'Sakit', 'Izin'];
+    const BULAN_PANJANG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    state.userRiwayatReady = false;
+    state.scanLog = [];
+    state.scanLogDate = '';
+    state.scanLogOwner = '';
+    let scanLogRequestId = 0;
+
+    function getTodayIso() {
+      return (state.todayStatus && state.todayStatus.tanggal) || getServerNow().toISOString().slice(0, 10);
+    }
+
+    function isHadirStatus(status) {
+      const s = String(status || '').trim();
+      return s === 'Tepat Waktu' || s.indexOf('Terlambat') === 0;
+    }
+
+    /* Kalimat fase sesi, mis. "Sesi pagi dibuka sampai 09:30, tepat waktu s.d. 08:00." */
+    function sessionSentenceHtml(status) {
+      if (!status) return '';
+      const c = status.konfigurasi || state.konfigurasi;
+      if (status.activeSession === 'PAGI' || status.activeSession === 'SIANG') {
+        const pagi = status.activeSession === 'PAGI';
+        const akhir = pagi ? c.batas_akhir_pagi : c.batas_akhir_siang;
+        const tepat = pagi
+          ? addMinutesToHHMM(c.jam_mulai_pagi, c.durasi_pagi_menit)
+          : addMinutesToHHMM(c.jam_mulai_siang, c.durasi_siang_menit);
+        return 'Sesi ' + (pagi ? 'pagi' : 'siang') + ' dibuka sampai <strong class="mono">' + escapeHtml(akhir) +
+          '</strong>, tepat waktu s.d. <strong class="mono hl">' + escapeHtml(tepat) + '</strong>.';
+      }
+      return escapeHtml(status.statusLabel || '');
+    }
+
+    function renderSessionExtras(status) {
+      const html = sessionSentenceHtml(status);
+      document.querySelectorAll('[data-session-sentence]').forEach((el) => { el.innerHTML = html; });
+      renderUserToday();
+    }
+
+    /* Portal pegawai: status hari ini (baris riwayat bertanggal hari ini + status sesi) */
+    function renderUserToday() {
+      const titleEl = document.getElementById('user-today-title');
+      const detailEl = document.getElementById('user-today-detail');
+      const noteEl = document.getElementById('user-today-note');
+      if (!titleEl || !detailEl || !noteEl) return;
+      if (!state.userProfile || !state.userRiwayatReady) {
+        titleEl.textContent = state.userProfile ? 'Memuat...' : '-';
+        detailEl.innerHTML = '';
+        detailEl.classList.add('hidden');
+        noteEl.textContent = '';
+        return;
+      }
+      const st = state.todayStatus;
+      const today = getTodayIso();
+      const row = (state.userRiwayat || []).find((r) => String(r.tanggal) === today);
+      if (row) {
+        const pagiHadir = isHadirStatus(row.status_pagi);
+        const siangHadir = isHadirStatus(row.status_siang);
+        const ket = String(row.keterangan || '').trim();
+        let title = 'Belum presensi';
+        if (pagiHadir && siangHadir) title = 'Pagi dan siang tercatat';
+        else if (pagiHadir) title = 'Pagi tercatat';
+        else if (siangHadir) title = 'Siang tercatat';
+        else if (ket && ket !== '-') title = ket;
+        titleEl.textContent = title;
+        const line = (label, jam, status) => {
+          const badge = formatStatusBadgeHtml(status);
+          return '<div class="today-row"><span>' + label + '</span><span class="mono">' +
+            escapeHtml(jam && jam !== '-' ? jam : '—') + '</span><span>' + (badge === '-' ? '—' : badge) + '</span></div>';
+        };
+        detailEl.innerHTML = line('Pagi', row.jam_pagi, row.status_pagi) + line('Siang', row.jam_siang, row.status_siang);
+        detailEl.classList.remove('hidden');
+      } else {
+        titleEl.textContent = st && st.isHoliday ? 'Hari libur' : 'Belum presensi';
+        detailEl.innerHTML = '';
+        detailEl.classList.add('hidden');
+      }
+      if (st && st.isHoliday) {
+        const reason = st.holidayReason ? String(st.holidayReason) : '';
+        if (row) noteEl.textContent = reason ? 'Hari libur: ' + reason + '.' : (st.statusLabel || '');
+        else noteEl.textContent = reason ? reason + '.' : '';
+      } else {
+        noteEl.innerHTML = sessionSentenceHtml(st);
+      }
+    }
+
+    /* Portal pegawai: kehadiran bulan ini, dihitung dari baris riwayat bulan berjalan
+       (logika sama dengan getDashboardAdmin; tanpa persentase dan tanpa "tanpa keterangan") */
+    function renderUserMonth() {
+      const ids = { tepat: 'user-month-tepat', terlambat: 'user-month-terlambat', sebagian: 'user-month-sebagian', nonhadir: 'user-month-nonhadir' };
+      const noteEl = document.getElementById('user-month-note');
+      if (!document.getElementById(ids.tepat)) return;
+      if (!state.userProfile || !state.userRiwayatReady) {
+        Object.keys(ids).forEach((k) => { document.getElementById(ids[k]).textContent = '-'; });
+        if (noteEl) noteEl.textContent = '';
+        return;
+      }
+      const today = getTodayIso();
+      const ym = today.slice(0, 7);
+      const n = { tepat: 0, terlambat: 0, sebagian: 0, nonhadir: 0 };
+      (state.userRiwayat || []).forEach((r) => {
+        const tgl = String(r.tanggal || '');
+        if (tgl.indexOf(ym) !== 0) return;
+        const sp = String(r.status_pagi || '').trim();
+        const ss = String(r.status_siang || '').trim();
+        const hadir = (isHadirStatus(sp) ? 1 : 0) + (isHadirStatus(ss) ? 1 : 0);
+        if (hadir === 0) {
+          if (NONHADIR_KETERANGAN.indexOf(String(r.keterangan || '').trim()) !== -1) n.nonhadir++;
+          return;
+        }
+        if (hadir === 1 && tgl < today) { n.sebagian++; return; }
+        if (sp.indexOf('Terlambat') === 0 || ss.indexOf('Terlambat') === 0) n.terlambat++;
+        else n.tepat++;
+      });
+      Object.keys(ids).forEach((k) => { document.getElementById(ids[k]).textContent = n[k]; });
+      if (noteEl) {
+        noteEl.textContent = 'Dihitung dari riwayat presensi ' + BULAN_PANJANG[parseInt(ym.slice(5, 7), 10) - 1] + ' ' + ym.slice(0, 4) + '.';
+      }
+    }
+
+    /* Pemindai admin: log hari ini */
+    function scanLogKey(entry) {
+      return String(entry.nip) + '|' + String(entry.sesi);
+    }
+
+    function resetScanLogIfStale(tanggal) {
+      if (state.scanLogDate !== tanggal || state.scanLogOwner !== state.adminToken) {
+        state.scanLog = [];
+        state.scanLogDate = tanggal;
+        state.scanLogOwner = state.adminToken;
+      }
+    }
+
+    function mergeScanLog(entries) {
+      const seen = new Set(state.scanLog.map(scanLogKey));
+      entries.forEach((e) => {
+        const key = scanLogKey(e);
+        if (!seen.has(key)) {
+          seen.add(key);
+          state.scanLog.push(e);
+        }
+      });
+    }
+
+    async function loadScanLogToday() {
+      const listEl = document.getElementById('scan-log-list');
+      if (!listEl || !state.adminToken) return;
+      const tanggal = getTodayIso();
+      resetScanLogIfStale(tanggal);
+      if (!state.scanLog.length) listEl.innerHTML = '<p class="empty-row">Memuat log hari ini...</p>';
+      const reqId = ++scanLogRequestId;
+      try {
+        const res = await callGas('getDashboardAdmin', state.adminToken, tanggal);
+        if (reqId !== scanLogRequestId) return;
+        if (handleUnauthorized(res)) return;
+        if (!res || !res.success) {
+          if (!state.scanLog.length) {
+            listEl.innerHTML = '<p class="empty-row">' + escapeHtml((res && res.message) || 'Gagal memuat log hari ini.') + '</p>';
+          }
+          return;
+        }
+        resetScanLogIfStale(tanggal);
+        const loaded = [];
+        (res.rows || []).forEach((r) => {
+          if (r.jam_pagi && r.jam_pagi !== '-') loaded.push({ nip: r.nip, nama: r.nama, jam: r.jam_pagi, status: r.status_pagi, sesi: 'Pagi' });
+          if (r.jam_siang && r.jam_siang !== '-') loaded.push({ nip: r.nip, nama: r.nama, jam: r.jam_siang, status: r.status_siang, sesi: 'Siang' });
+        });
+        mergeScanLog(loaded);
+        renderScanLog();
+      } catch (err) {
+        if (reqId !== scanLogRequestId) return;
+        if (!state.scanLog.length) listEl.innerHTML = '<p class="empty-row">Gagal memuat log: ' + escapeHtml(err.message) + '</p>';
+      }
+    }
+
+    /* Dipanggil setelah prosesScanQR sukses: tambah satu entri tanpa memanggil server lagi */
+    function addScanLogEntry(res) {
+      if (!res || !res.success || !res.nip) return;
+      resetScanLogIfStale(getTodayIso());
+      const entry = { nip: String(res.nip), nama: res.nama || '-', jam: res.jam || '-', status: res.status || '', sesi: res.session || '' };
+      state.scanLog = state.scanLog.filter((e) => scanLogKey(e) !== scanLogKey(entry));
+      state.scanLog.unshift(entry);
+      renderScanLog();
+    }
+
+    function renderScanLog() {
+      const listEl = document.getElementById('scan-log-list');
+      const countEl = document.getElementById('scan-log-count');
+      if (!listEl) return;
+      const items = state.scanLog.slice().sort((a, b) => String(b.jam).localeCompare(String(a.jam)));
+      if (countEl) countEl.textContent = items.length + ' pindai';
+      if (!items.length) {
+        listEl.innerHTML = '<p class="empty-row">Belum ada pindaian hari ini.</p>';
+        return;
+      }
+      listEl.innerHTML = items
+        .map((e) =>
+          '<div class="log-row">' +
+          '<span class="log-time mono">' + escapeHtml(e.jam) + '</span>' +
+          '<span class="log-name"><strong>' + escapeHtml(e.nama) + '</strong><small>Sesi ' + escapeHtml(String(e.sesi).toLowerCase()) + '</small></span>' +
+          '<span>' + formatStatusBadgeHtml(e.status) + '</span>' +
+          '</div>'
+        )
+        .join('');
+    }
+
+    /* Salin jam & status sesi ke elemen [data-mirror] (halaman masuk, header pegawai, pemindai, header HP) */
+    (function () {
+      function sync(id) {
+        const src = document.getElementById(id);
+        if (!src) return;
+        document.querySelectorAll('[data-mirror="' + id + '"]').forEach((el) => {
+          let text = src.textContent;
+          if (el.getAttribute('data-mirror-format') === 'hm') text = text.slice(0, 5);
+          if (el.textContent !== text) el.textContent = text;
+          const extra = el.getAttribute('data-mirror-class');
+          if (extra !== null) {
+            const cls = (src.className + ' ' + extra).trim();
+            if (el.className !== cls) el.className = cls;
+          }
+        });
+      }
+      ['live-clock-time', 'live-clock-date', 'global-session-pill'].forEach((id) => {
+        const src = document.getElementById(id);
+        if (!src) return;
+        new MutationObserver(() => sync(id)).observe(src, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+        sync(id);
+      });
+    })();
+
+    /* Grafik: huruf dan warna garis mengikuti desain */
+    if (typeof Chart !== 'undefined') {
+      Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
+      Chart.defaults.color = '#6E6265';
+      Chart.defaults.borderColor = '#E4DCD9';
+    }
+
+    /* Input jam format 24 jam (00:00–23:59), tidak bergantung pengaturan AM/PM perangkat */
+    (function () {
+      const pad2 = (v) => ('0' + v).slice(-2);
+      function liveMask(raw) {
+        let d = String(raw).replace(/\D/g, '').slice(0, 4);
+        if (d.length >= 1 && parseInt(d[0], 10) > 2) d = '0' + d;
+        d = d.slice(0, 4);
+        if (d.length >= 2 && parseInt(d.slice(0, 2), 10) > 23) d = '23' + d.slice(2);
+        return d.length > 2 ? d.slice(0, 2) + ':' + d.slice(2) : d;
+      }
+      function finalize(raw) {
+        let d = String(raw).replace(/\D/g, '');
+        if (!d) return '';
+        if (parseInt(d[0], 10) > 2) d = '0' + d;
+        d = d.slice(0, 4);
+        const h = d.length <= 2 ? d : d.slice(0, 2);
+        const m = d.length <= 2 ? '0' : d.slice(2);
+        return pad2(Math.min(23, parseInt(h, 10))) + ':' + pad2(Math.min(59, parseInt(m, 10)));
+      }
+      document.querySelectorAll('[data-time24]').forEach((el) => {
+        el.addEventListener('input', () => {
+          el.value = liveMask(el.value);
+          if (typeof updateSchedulePreview === 'function') updateSchedulePreview();
+        });
+        el.addEventListener('blur', () => {
+          el.value = finalize(el.value);
+          if (typeof updateSchedulePreview === 'function') updateSchedulePreview();
+        });
+      });
+    })();
+
+    /* Navigasi antarhalaman (hash) di dalam satu file */
+    (function () {
+      const pages = ['beranda', 'jadwal', 'panduan', 'masuk'];
+      const topbar = document.querySelector('.topbar');
+      const navBtn = document.getElementById('nav-toggle');
+      function setNavOpen(open) {
+        topbar.classList.toggle('nav-open', open);
+        navBtn.setAttribute('aria-expanded', String(open));
+        navBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+      }
+      navBtn.addEventListener('click', () => setNavOpen(!topbar.classList.contains('nav-open')));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNavOpen(false); });
+      function route() {
+        const h = (location.hash || '#beranda').slice(1);
+        const page = pages.includes(h) ? h : 'beranda';
+        document.querySelectorAll('[data-page]').forEach((el) => el.classList.toggle('hidden', el.dataset.page !== page));
+        document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === page));
+        setNavOpen(false);
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener('hashchange', route);
+      route();
+    })();
+  </script>
+</body>
+
+</html>
