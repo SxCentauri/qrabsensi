@@ -2451,21 +2451,123 @@
 
       showToast('Menyiapkan file rekapitulasi...', 'info');
       try {
-        const res = await callGas('getRekapExportAdmin', state.adminToken, start, end);
-        if (handleUnauthorized(res)) return;
+        const [res, libur] = await Promise.all([
+          callGas('getRekapExportAdmin', state.adminToken, start, end),
+          callGas('getHariLibur', state.adminToken)
+        ]);
+        if (handleUnauthorized(res) || handleUnauthorized(libur)) return;
         if (!res || !res.success) {
           showToast((res && res.message) || 'Gagal mengambil rekap.', 'danger');
           return;
         }
+        if (!libur || !libur.success) {
+          showToast((libur && libur.message) || 'Gagal mengambil daftar hari libur.', 'danger');
+          return;
+        }
+        const liburSet = new Set((libur.data || []).map((h) => String(h.tanggal)));
+        const rekap = buildRekapRingkas(res.rows || [], liburSet);
+        const periode = (res.startDate || start) + ' s.d. ' + (res.endDate || end);
         const filename = 'Rekap_Presensi_Biro_Umum_' + start + '_sd_' + end;
         if (format === 'xls') {
-          downloadXLS(res.rows, filename + '.xls');
+          downloadRekapXLS(rekap, periode, filename + '.xls');
         } else {
-          downloadCSV(res.rows, filename + '.csv');
+          downloadRekapCSV(rekap, filename + '.csv');
         }
       } catch (err) {
         showToast('Gagal mengekspor: ' + err.message, 'danger');
       }
+    }
+
+    /* ----- Rekap ringkas rentang tanggal: satu baris per pegawai ----- */
+    const REKAP_HEADERS = ['No', 'Nama', 'NIP', 'Hari Kerja', 'Tepat Waktu', 'Terlambat', 'Hadir Sebagian', 'Total Hadir',
+      'Dinas Luar', 'Cuti', 'Sakit', 'Izin', 'Tanpa Keterangan', '% Kehadiran'];
+    const REKAP_KEYS = ['hariKerja', 'tepatWaktu', 'terlambat', 'hadirSebagian', 'totalHadir',
+      'dinasLuar', 'cuti', 'sakit', 'izin', 'tanpaKeterangan'];
+    const REKAP_NON_HADIR = { 'Dinas Luar': 'dinasLuar', 'Cuti': 'cuti', 'Sakit': 'sakit', 'Izin': 'izin' };
+
+    // Hari libur = Sabtu/Minggu atau tanggal di daftar Hari Libur (sama dengan evaluateDateHoliday_ di server).
+    function isRekapHoliday(tanggal, liburSet) {
+      const d = new Date(String(tanggal) + 'T00:00:00Z');
+      const dow = d.getUTCDay();
+      return dow === 0 || dow === 6 || liburSet.has(String(tanggal));
+    }
+
+    // Satu hari kerja masuk tepat satu kategori.
+    function kategoriRekapHarian(r) {
+      const isLate = (s) => String(s || '').indexOf('Terlambat') === 0;
+      const isScan = (s) => s === 'Tepat Waktu' || isLate(s);
+      const pagi = String(r.status_pagi || '').trim();
+      const siang = String(r.status_siang || '').trim();
+      if (isScan(pagi) || isScan(siang)) {
+        if (isLate(pagi) || isLate(siang)) return 'terlambat';
+        if (isScan(pagi) && isScan(siang)) return 'tepatWaktu';
+        return 'hadirSebagian';
+      }
+      const ket = String(r.keterangan || '').split(';').map((k) => k.trim());
+      const found = Object.keys(REKAP_NON_HADIR).find((k) => ket.includes(k));
+      return found ? REKAP_NON_HADIR[found] : 'tanpaKeterangan';
+    }
+
+    function buildRekapRingkas(rows, liburSet) {
+      const byNip = new Map();
+      const blank = () => REKAP_KEYS.reduce((o, k) => { o[k] = 0; return o; }, {});
+      rows.forEach((r) => {
+        if (isRekapHoliday(r.tanggal, liburSet)) return;
+        const nip = String(r.nip || '');
+        if (!byNip.has(nip)) byNip.set(nip, Object.assign({ nama: String(r.nama || ''), nip: nip }, blank()));
+        const p = byNip.get(nip);
+        p[kategoriRekapHarian(r)]++;
+        p.hariKerja++;
+      });
+      const list = Array.from(byNip.values()).sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+      const jumlah = blank();
+      list.forEach((p) => {
+        p.totalHadir = p.tepatWaktu + p.terlambat + p.hadirSebagian;
+        p.persen = p.hariKerja ? Math.round((p.totalHadir / p.hariKerja) * 100) : 0;
+        REKAP_KEYS.forEach((k) => { jumlah[k] += p[k]; });
+      });
+      jumlah.persen = jumlah.hariKerja ? Math.round((jumlah.totalHadir / jumlah.hariKerja) * 100) : 0;
+      return { rows: list, jumlah: jumlah };
+    }
+
+    function downloadRekapCSV(rekap, filename) {
+      const escCsv = (val) => '"' + String(val === undefined || val === null ? '' : val).replace(/"/g, '""') + '"';
+      const lines = [REKAP_HEADERS.map(escCsv).join(',')];
+      rekap.rows.forEach((p, i) => {
+        lines.push([
+          escCsv(i + 1),
+          escCsv(p.nama),
+          '="' + String(p.nip || '').replace(/"/g, '') + '"'
+        ].concat(REKAP_KEYS.map((k) => escCsv(p[k])), [escCsv(p.persen + '%')]).join(','));
+      });
+      lines.push([escCsv(''), escCsv('JUMLAH'), escCsv('')]
+        .concat(REKAP_KEYS.map((k) => escCsv(rekap.jumlah[k])), [escCsv(rekap.jumlah.persen + '%')]).join(','));
+      const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      triggerDownload(blob, filename);
+    }
+
+    function downloadRekapXLS(rekap, periode, filename) {
+      const td = (v) => '<td>' + escapeHtml(v) + '</td>';
+      const bodyRows = rekap.rows
+        .map((p, i) =>
+          '<tr>' + td(i + 1) + td(p.nama) +
+          '<td style="mso-number-format:\\@;">' + escapeHtml(p.nip) + '</td>' +
+          REKAP_KEYS.map((k) => td(p[k])).join('') + td(p.persen + '%') + '</tr>'
+        )
+        .join('');
+      const totalRow =
+        '<tr style="font-weight:bold;">' + td('') + td('JUMLAH') + td('') +
+        REKAP_KEYS.map((k) => td(rekap.jumlah[k])).join('') + td(rekap.jumlah.persen + '%') + '</tr>';
+      const html =
+        '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">' +
+        '<head><meta charset="UTF-8" /></head><body>' +
+        '<h3>Rekapitulasi Presensi — Biro Umum Kantor Gubernur</h3>' +
+        '<p>Periode: ' + escapeHtml(periode) + '</p>' +
+        '<table border="1"><thead><tr>' +
+        REKAP_HEADERS.map((h) => '<th>' + escapeHtml(h) + '</th>').join('') +
+        '</tr></thead><tbody>' + bodyRows + totalRow + '</tbody></table></body></html>';
+      const blob = new Blob(['﻿' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      triggerDownload(blob, filename);
     }
 
     function downloadCSV(rows, filename) {
