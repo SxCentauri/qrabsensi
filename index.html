@@ -8,7 +8,7 @@
 
   <script>
     /* URL deployment Web App Apps Script (berakhiran /exec). Lihat PANDUAN-HOSTING.md. */
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxSvdJqlg4P-_nd0cfqxkTtYfliUNS-U0He2wNpJQhqLzNIfl-wU-zc-prqc9GoHlsM1g/exec';
+    const API_URL = '';
   </script>
 
   <!-- Pustaka Frontend via CDN sesuai Architecture.md -->
@@ -16,7 +16,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%237B1E2E%22%2F%3E%3Cg%20transform%3D%22rotate(0%2024%2024)%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2214%22%20rx%3D%226.2%22%20ry%3D%229.2%22%20fill%3D%22%23FBEFF0%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%229.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2221.9%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2226.1%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(72%2024%2024)%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2214%22%20rx%3D%226.2%22%20ry%3D%229.2%22%20fill%3D%22%23FBEFF0%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%229.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2221.9%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2226.1%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(144%2024%2024)%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2214%22%20rx%3D%226.2%22%20ry%3D%229.2%22%20fill%3D%22%23FBEFF0%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%229.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2221.9%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2226.1%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(216%2024%2024)%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2214%22%20rx%3D%226.2%22%20ry%3D%229.2%22%20fill%3D%22%23FBEFF0%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%229.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2221.9%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2226.1%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(288%2024%2024)%22%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2214%22%20rx%3D%226.2%22%20ry%3D%229.2%22%20fill%3D%22%23FBEFF0%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%229.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2221.9%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3Ccircle%20cx%3D%2226.1%22%20cy%3D%2213.6%22%20r%3D%221.1%22%20fill%3D%22%237B1E2E%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%224.3%22%20fill%3D%22%23E2B04A%22%20stroke%3D%22%237B1E2E%22%20stroke-width%3D%221.2%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
@@ -290,16 +291,17 @@
     .auth-help-note { font-size: 14.5px; line-height: 1.6; color: var(--mut); }
     #form-login-admin:not(.hidden) ~ .auth-help-note { display: none; }
     .login-aside { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-width: 0; padding: 40px 64px 48px; color: #fff; }
-    .login-aside .flower { right: -160px; bottom: -170px; width: 460px; height: 460px; opacity: .09; }
-    .la-date { position: relative; display: flex; justify-content: space-between; gap: 16px; font-size: 13.5px; font-weight: 500; color: var(--on-dk-mut); }
+    /* Foto gedung + gradasi burgundy. Atas .55 (bukan .45) agar teks putih tetap >= 4.5:1 di bagian langit yang paling terang. */
+    .login-aside { background-color: var(--dk); background-image: linear-gradient(180deg, rgba(43, 15, 21, .55) 0%, rgba(43, 15, 21, .88) 100%), url("assets/login-bg.jpg"); background-size: cover, cover; background-position: center, center; background-repeat: no-repeat; }
+    .la-date { position: relative; display: flex; justify-content: space-between; gap: 16px; font-size: 13.5px; font-weight: 500; color: #fff; }
     .la-mid { position: relative; display: flex; flex-direction: column; gap: 20px; }
     .la-clock { font-size: 120px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
-    .la-sentence { max-width: 420px; font-size: 20px; line-height: 1.55; color: var(--on-dk); }
+    .la-sentence { max-width: 420px; font-size: 20px; line-height: 1.55; color: #fff; }
     .la-sentence strong { color: #fff; }
     .la-sentence .hl { background: rgba(217, 164, 65, .22); color: #fff; }
     .la-accounts { position: relative; display: flex; flex-direction: column; border-top: 1px solid rgba(255, 255, 255, .18); }
     .la-accounts > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .18); font-size: 15px; }
-    .la-accounts > div span:last-child { color: var(--gold); font-weight: 700; }
+    .la-accounts > div span:last-child { color: #fff; font-weight: 700; }
 
     /* ===== Portal pegawai ===== */
     .portal-header { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 20px; height: 76px; padding: 0 var(--gutter); background: #fff; border-bottom: 1px solid var(--line); }
@@ -513,7 +515,6 @@
       .login-aside { gap: 28px; padding: 32px var(--gutter) 36px; }
       .la-clock { font-size: 72px; }
       .la-sentence { font-size: 17px; }
-      .login-aside .flower { width: 320px; height: 320px; right: -120px; bottom: -130px; }
       .portal-header { height: 64px; gap: 12px; }
       .portal-body { padding-top: 24px; padding-bottom: 32px; gap: 20px; }
       .portal-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -646,7 +647,7 @@
   <!-- Header publik -->
   <header class="topbar">
     <a class="brand-wrap" href="#beranda" aria-label="Presensi QR, ke Beranda">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="42" height="42" class="logo" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#7B1E2E"/><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><circle cx="24" cy="24" r="4.3" fill="#E2B04A" stroke="#7B1E2E" stroke-width="1.2"/></svg>
+      <img class="logo" src="assets/logo-biro-umum.png" alt="Logo Biro Umum" width="42" height="42" />
       <span class="brand-text">
         <span class="brand-title">Presensi QR</span>
         <span class="brand-subtitle">Biro Umum Kantor Gubernur</span>
@@ -674,14 +675,14 @@
         <div class="hero wrap">
           <div class="hero-copy">
             <h2 class="hero-heading">Presensi pegawai, cukup <em>sekali pindai</em>.</h2>
-            <p class="hero-subtitle">Tunjukkan kartu QR Anda, dan kehadiran pagi maupun siang langsung tercatat. Tanpa buku tamu, tanpa rekap manual.</p>
+            <p class="hero-subtitle">Tunjukkan QR Code, maka pencatatan kehadiran pagi dan siang anda akan langsung tercatat secara langsung</p>
             <div class="hero-actions">
               <a class="btn btn-primary btn-lg" href="#masuk">Masuk sekarang</a>
               <a class="btn btn-outline btn-lg" href="#jadwal">Lihat jadwal</a>
             </div>
           </div>
           <div class="hero-visual pat" aria-hidden="true">
-            <svg class="flower" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><circle cx="24" cy="24" r="4.3" fill="#FFFFFF"/></svg>
+            <img class="flower" src="assets/logo-biro-umum.png" alt="" aria-hidden="true" />
             <div class="mock-receipt">
               <div class="mr-top"><span>Hasil pindai</span><span>Contoh</span></div>
               <div class="mr-time mono">07:45:12</div>
@@ -768,7 +769,7 @@
       <section class="page hidden" data-page="masuk">
         <div class="login-screen">
           <div class="login-main">
-            <a class="brand-link" href="#beranda" aria-label="Presensi QR, kembali ke Beranda"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38" class="logo" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#7B1E2E"/><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><circle cx="24" cy="24" r="4.3" fill="#E2B04A" stroke="#7B1E2E" stroke-width="1.2"/></svg><strong>Presensi QR</strong></a>
+            <a class="brand-link" href="#beranda" aria-label="Presensi QR, kembali ke Beranda"><img class="logo" src="assets/logo-biro-umum.png" alt="Logo Biro Umum" width="68" height="68" /><strong>Presensi QR</strong></a>
             <section class="login-form-wrap" aria-label="Portal Masuk Presensi">
               <div class="login-head">
                 <h2 class="login-title">Selamat datang kembali</h2>
@@ -810,8 +811,8 @@
               <p class="auth-help-note">Belum punya PIN atau lupa PIN? Hubungi admin bagian Anda untuk mendapatkan PIN baru.</p>
             </section>
           </div>
-          <aside class="login-aside pat" aria-label="Waktu dan status sesi">
-            <svg class="flower" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><circle cx="24" cy="24" r="4.3" fill="#FFFFFF"/></svg>
+          <aside class="login-aside" aria-label="Waktu dan status sesi">
+            
             <div class="la-date"><span data-mirror="live-clock-date">Memuat tanggal...</span><span>WIB</span></div>
             <div class="la-mid">
               <div class="la-clock mono" data-mirror="live-clock-time" data-mirror-format="hm">--:--</div>
@@ -832,7 +833,7 @@
          ===================================================================== -->
     <main id="view-user" class="hidden">
       <header class="portal-header no-print">
-        <div class="portal-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38" class="logo" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#7B1E2E"/><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><circle cx="24" cy="24" r="4.3" fill="#E2B04A" stroke="#7B1E2E" stroke-width="1.2"/></svg><strong>Presensi QR</strong></div>
+        <div class="portal-brand"><img class="logo" src="assets/logo-biro-umum.png" alt="Logo Biro Umum" width="42" height="42" /><strong>Presensi QR</strong></div>
         <span class="portal-clock mono"><span class="pc-date"><span data-mirror="live-clock-date"></span> &middot; </span><span data-mirror="live-clock-time">--:--:--</span></span>
         <button class="btn btn-outline" type="button" onclick="logoutUserPortal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg>Keluar</button>
       </header>
@@ -847,7 +848,7 @@
           <section class="id-col">
             <!-- Kartu Identitas QR Digital (Printable) -->
             <aside id="printable-id-card" class="id-card pat" aria-label="Kartu Identitas QR Digital">
-              <svg class="flower" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="5.4" ry="9.2" fill="#FFFFFF"/></g><circle cx="24" cy="24" r="4.3" fill="#FFFFFF"/></svg>
+              <img class="flower" src="assets/logo-biro-umum.png" alt="" aria-hidden="true" />
               <div class="id-ribbon"><strong>Kartu Presensi</strong><span>Biro Umum Kantor Gubernur</span></div>
               <div class="id-body">
                 <div class="qr-canvas-frame">
@@ -879,7 +880,7 @@
                   <div class="month-item"><span id="user-month-tepat" class="mv c-ok">-</span><span class="ml">Tepat waktu</span></div>
                   <div class="month-item"><span id="user-month-terlambat" class="mv c-late">-</span><span class="ml">Terlambat</span></div>
                   <div class="month-item"><span id="user-month-sebagian" class="mv c-pri">-</span><span class="ml">Hadir sebagian</span></div>
-                  <div class="month-item"><span id="user-month-nonhadir" class="mv">-</span><span class="ml">DL, cuti, sakit, izin</span></div>
+                  <div class="month-item"><span id="user-month-nonhadir" class="mv">-</span><span class="ml" title="Dinas Dalam, Dinas Luar, Cuti, Sakit, Izin">Dinas dalam/luar, cuti, sakit, izin</span></div>
                 </div>
                 <p id="user-month-note" class="sum-note"></p>
               </div>
@@ -890,7 +891,7 @@
               <div class="card-head">
                 <div>
                   <h3 class="card-title">Riwayat presensi pribadi</h3>
-                  <p class="card-desc">Catatan jam dan status Absen Pagi, Absen Siang, serta keterangan non-hadir</p>
+                  <p class="card-desc">Catatan jam dan status Absen Pagi, Absen Siang, serta keterangan ketidakhadiran</p>
                 </div>
                 <input id="user-filter-month" class="input-inset" type="month" onchange="renderUserHistoryTable()" aria-label="Filter bulan riwayat" />
               </div>
@@ -926,7 +927,7 @@
       <div class="admin-layout">
         <aside id="admin-sidebar" class="admin-sidebar" aria-label="Menu Admin">
           <div class="side-top">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="36" height="36" class="logo" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#7B1E2E"/><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#FBEFF0" stroke="#7B1E2E" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#7B1E2E"/><circle cx="21.9" cy="13.6" r="1.1" fill="#7B1E2E"/><circle cx="26.1" cy="13.6" r="1.1" fill="#7B1E2E"/></g><circle cx="24" cy="24" r="4.3" fill="#E2B04A" stroke="#7B1E2E" stroke-width="1.2"/></svg><strong>Presensi QR</strong>
+            <img class="logo" src="assets/logo-biro-umum.png" alt="Logo Biro Umum" width="42" height="42" /><strong>Presensi QR</strong>
             <button class="side-close" type="button" onclick="closeAdminSidebar()" aria-label="Tutup menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
           <div class="side-profile">
@@ -940,7 +941,7 @@
             <button class="side-link active" type="button" data-admin-tab="scanner" style="--i:1" onclick="switchAdminTab('scanner')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3M8 12h8"/></svg><span>Pemindai QR</span></button>
             <button class="side-link" type="button" data-admin-tab="dashboard" style="--i:2" onclick="switchAdminTab('dashboard')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/></svg><span>Dashboard dan laporan</span></button>
             <button class="side-link" type="button" data-admin-tab="pegawai" style="--i:3" onclick="switchAdminTab('pegawai')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c2 .7 3.5 2.7 3.5 5.6"/></svg><span>Data pegawai</span></button>
-            <button class="side-link" type="button" data-admin-tab="nonhadir" style="--i:4" onclick="switchAdminTab('nonhadir')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 12h6M9 16h4"/></svg><span>Status non-hadir</span></button>
+            <button class="side-link" type="button" data-admin-tab="nonhadir" style="--i:4" onclick="switchAdminTab('nonhadir')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 12h6M9 16h4"/></svg><span>Status ketidakhadiran</span></button>
             <button class="side-link" type="button" data-admin-tab="jadwal" style="--i:5" onclick="switchAdminTab('jadwal')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Jadwal dinamis</span></button>
             <button class="side-link" type="button" data-admin-tab="libur" style="--i:6" onclick="switchAdminTab('libur')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Hari libur</span></button>
           </nav>
@@ -1068,7 +1069,7 @@
                   <span id="stat-sebagian" class="stat-value c-primary">0</span>
                 </div>
                 <div class="stat-cell">
-                  <span class="stat-label">DL, cuti, sakit, izin</span>
+                  <span class="stat-label" title="Dinas Dalam, Dinas Luar, Cuti, Sakit, Izin">Dinas dalam/luar, cuti, sakit, izin</span>
                   <span id="stat-nonhadir" class="stat-value c-accent">0</span>
                 </div>
                 <div class="stat-cell">
@@ -1192,16 +1193,16 @@
               </section>
             </section>
 
-            <!-- TAB 4: INPUT STATUS NON-HADIR -->
+            <!-- TAB 4: INPUT STATUS KETIDAKHADIRAN -->
             <section id="admin-panel-nonhadir" class="admin-panel hidden">
               <div class="page-header">
                 <div>
-                  <h1 class="page-title">Status non-hadir</h1>
-                  <p class="page-sub">Input keterangan Dinas Luar, Cuti, Sakit, atau Izin bagi pegawai yang berhalangan</p>
+                  <h1 class="page-title">Status ketidakhadiran</h1>
+                  <p class="page-sub">Input keterangan Dinas Dalam, Dinas Luar, Cuti, Sakit, atau Izin bagi pegawai yang berhalangan</p>
                 </div>
               </div>
               <section class="card">
-                <div class="card-head"><h3 class="card-title">Pencatatan status non-hadir</h3></div>
+                <div class="card-head"><h3 class="card-title">Pencatatan Status Ketidakhadiran</h3></div>
                 <form class="form-grid" onsubmit="handleSaveNonHadir(event)">
                   <div class="form-group">
                     <label for="nonhadir-tanggal" class="form-label">Tanggal</label>
@@ -1214,8 +1215,9 @@
                     </select>
                   </div>
                   <div class="form-group">
-                    <label for="nonhadir-keterangan" class="form-label">Keterangan non-hadir</label>
+                    <label for="nonhadir-keterangan" class="form-label">Keterangan Ketidakhadiran</label>
                     <select id="nonhadir-keterangan" class="input-inset" required>
+                      <option value="Dinas Dalam">Dinas Dalam</option>
                       <option value="Dinas Luar">Dinas Luar</option>
                       <option value="Cuti">Cuti</option>
                       <option value="Sakit">Sakit</option>
@@ -1376,7 +1378,7 @@
     <!-- Footer -->
     <footer class="app-footer no-print pat">
       <div class="footer-brand">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46" class="logo" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#FFFFFF"/><g transform="rotate(0 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#7B1E2E" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#F5E8EA"/><circle cx="21.9" cy="13.6" r="1.1" fill="#F5E8EA"/><circle cx="26.1" cy="13.6" r="1.1" fill="#F5E8EA"/></g><g transform="rotate(72 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#7B1E2E" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#F5E8EA"/><circle cx="21.9" cy="13.6" r="1.1" fill="#F5E8EA"/><circle cx="26.1" cy="13.6" r="1.1" fill="#F5E8EA"/></g><g transform="rotate(144 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#7B1E2E" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#F5E8EA"/><circle cx="21.9" cy="13.6" r="1.1" fill="#F5E8EA"/><circle cx="26.1" cy="13.6" r="1.1" fill="#F5E8EA"/></g><g transform="rotate(216 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#7B1E2E" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#F5E8EA"/><circle cx="21.9" cy="13.6" r="1.1" fill="#F5E8EA"/><circle cx="26.1" cy="13.6" r="1.1" fill="#F5E8EA"/></g><g transform="rotate(288 24 24)"><ellipse cx="24" cy="14" rx="6.2" ry="9.2" fill="#7B1E2E" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="24" cy="9.6" r="1.1" fill="#F5E8EA"/><circle cx="21.9" cy="13.6" r="1.1" fill="#F5E8EA"/><circle cx="26.1" cy="13.6" r="1.1" fill="#F5E8EA"/></g><circle cx="24" cy="24" r="4.3" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.2"/></svg>
+        <img class="logo" src="assets/logo-biro-umum.png" alt="Logo Biro Umum" width="46" height="46" />
         <div>
           <div class="footer-title">Presensi QR</div>
           <div class="footer-sub">Biro Umum Kantor Gubernur</div>
@@ -2119,7 +2121,7 @@
       return (use.slice(0, 2).map((w) => w.charAt(0)).join('') || 'A').toUpperCase();
     }
 
-    const ADMIN_TAB_TITLES = { scanner: 'Pemindai QR', dashboard: 'Dashboard & Laporan', pegawai: 'Data Pegawai', nonhadir: 'Status Non-Hadir', jadwal: 'Jadwal Dinamis', libur: 'Hari Libur' };
+    const ADMIN_TAB_TITLES = { scanner: 'Pemindai QR', dashboard: 'Dashboard & Laporan', pegawai: 'Data Pegawai', nonhadir: 'Status Ketidakhadiran', jadwal: 'Jadwal Dinamis', libur: 'Hari Libur' };
 
     function openAdminSidebar() {
       document.getElementById('admin-sidebar').classList.add('open');
@@ -2360,7 +2362,7 @@
       state.chartInstance = new Chart(canvas.getContext('2d'), {
         type: 'bar',
         data: {
-          labels: ['Hadir Tepat Waktu', 'Hadir Sebagian', 'Terlambat', 'DL / Cuti / Sakit / Izin', 'Tanpa Keterangan'],
+          labels: ['Hadir Tepat Waktu', 'Hadir Sebagian', 'Terlambat', ['Dinas Dalam / Luar,', 'Cuti, Sakit, Izin'], 'Tanpa Keterangan'],
           datasets: [
             {
               label: 'Jumlah Pegawai',
@@ -2480,10 +2482,10 @@
 
     /* ----- Rekap ringkas rentang tanggal: satu baris per pegawai ----- */
     const REKAP_HEADERS = ['No', 'Nama', 'NIP', 'Hari Kerja', 'Tepat Waktu', 'Terlambat', 'Hadir Sebagian', 'Total Hadir',
-      'Dinas Luar', 'Cuti', 'Sakit', 'Izin', 'Tanpa Keterangan', '% Kehadiran'];
+      'Dinas Dalam', 'Dinas Luar', 'Cuti', 'Sakit', 'Izin', 'Tanpa Keterangan', '% Kehadiran'];
     const REKAP_KEYS = ['hariKerja', 'tepatWaktu', 'terlambat', 'hadirSebagian', 'totalHadir',
-      'dinasLuar', 'cuti', 'sakit', 'izin', 'tanpaKeterangan'];
-    const REKAP_NON_HADIR = { 'Dinas Luar': 'dinasLuar', 'Cuti': 'cuti', 'Sakit': 'sakit', 'Izin': 'izin' };
+      'dinasDalam', 'dinasLuar', 'cuti', 'sakit', 'izin', 'tanpaKeterangan'];
+    const REKAP_NON_HADIR = { 'Dinas Dalam': 'dinasDalam', 'Dinas Luar': 'dinasLuar', 'Cuti': 'cuti', 'Sakit': 'sakit', 'Izin': 'izin' };
 
     // Hari libur = Sabtu/Minggu atau tanggal di daftar Hari Libur (sama dengan evaluateDateHoliday_ di server).
     function isRekapHoliday(tanggal, liburSet) {
@@ -3038,7 +3040,7 @@
        Tidak ada fungsi server baru; hanya membaca hasil cekStatusHariIni,
        getRiwayatUser, getDashboardAdmin, dan respons prosesScanQR.
        ========================================================================= */
-    const NONHADIR_KETERANGAN = ['Dinas Luar', 'Cuti', 'Sakit', 'Izin'];
+    const NONHADIR_KETERANGAN = ['Dinas Dalam', 'Dinas Luar', 'Cuti', 'Sakit', 'Izin'];
     const BULAN_PANJANG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
     state.userRiwayatReady = false;
     state.scanLog = [];
