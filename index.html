@@ -8,7 +8,7 @@
 
   <script>
     /* URL deployment Web App Apps Script (berakhiran /exec). Lihat PANDUAN-HOSTING.md. */
-    const API_URL = 'https://script.google.com/macros/s/AKfycbylxIdWlxWypqIoj68OKMjxVYv6L1AFBobOjWb67q9xTH-NfA66Tzi_AswLLrTn6FgXJg/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxqRpY5ujQh3ZZW_dFezzP3iBm3-nd6zHaVGUDlWT56GY-Km9Do4g4zOi6Gg8DX8mEyzw/exec';
   </script>
 
   <!-- Pustaka Frontend via CDN sesuai Architecture.md -->
@@ -340,7 +340,7 @@
     .month-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .month-item .mv { font-size: 32px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; font-variant-numeric: tabular-nums; }
     .month-item .ml { font-size: 13.5px; font-weight: 600; color: var(--mut); }
-    .mv.c-ok { color: var(--ok); } .mv.c-late { color: var(--late); } .mv.c-pri { color: var(--pri); }
+    .mv.c-ok { color: var(--ok); } .mv.c-pri { color: var(--pri); }
     .user-history-panel { padding-bottom: 10px; }
     .user-history-panel .card-head input { width: auto; min-width: 190px; }
 
@@ -388,6 +388,8 @@
     .qr-caption strong { color: #fff; font-weight: 700; }
     .cam-btns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr); gap: 10px; }
     .cam-btns .btn { padding-left: 10px; padding-right: 10px; }
+    .btn-suara .ic-mati, .btn-suara.is-mati .ic-nyala { display: none; }
+    .btn-suara.is-mati .ic-mati { display: inline; }
     #btn-cam-back.btn-primary, #btn-cam-front.btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
     #btn-cam-back.btn-primary:hover:not(:disabled), #btn-cam-front.btn-primary:hover:not(:disabled) { background: var(--dk); border-color: var(--dk); }
     .scan-result-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid transparent; border-radius: 14px; transition: background-color .2s, border-color .2s; }
@@ -405,8 +407,6 @@
     .is-idle #scan-feedback-icon { background: var(--bg); color: var(--mut); }
     .scan-result-card.is-on-time { background: var(--ok-t); }
     .is-on-time .srt-label, .is-on-time #scan-feedback-icon { color: var(--ok); }
-    .scan-result-card.is-late { background: var(--late-t); }
-    .is-late .srt-label, .is-late #scan-feedback-icon { color: var(--late); }
     .scan-result-card.is-rejected { background: var(--bad-t); }
     .is-rejected .srt-label, .is-rejected #scan-feedback-icon { color: var(--bad); }
     .log-card { padding: 6px 20px 8px; }
@@ -436,12 +436,19 @@
     .stat-cell.pat .stat-label { color: #E8D3D7; }
     .stat-cell.pat .stat-value { color: #fff; }
     .stat-value.c-success { color: var(--ok); }
-    .stat-value.c-warning { color: var(--late); }
     .stat-value.c-danger { color: var(--bad); }
     .dash-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; }
     .chart-box { position: relative; width: 100%; height: 300px; }
     .export-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
     .export-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+    .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding-top: 16px; }
+    .pager-size { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--mut); }
+    .pager-size select { width: auto; min-width: 84px; min-height: 44px; }
+    .pager-info { margin: 0; font-size: 14px; color: var(--mut); font-variant-numeric: tabular-nums; }
+    .pager-btns, .pager-nums { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .pager .btn { min-height: 44px; padding: 8px 14px; font-size: 14px; }
+    .pager-nums .btn { min-width: 44px; padding: 8px 6px; font-variant-numeric: tabular-nums; }
+    .pager-gap { min-width: 20px; text-align: center; color: var(--mut); }
 
     /* ===== Formulir admin ===== */
     .sched-form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
@@ -605,6 +612,12 @@
       .stat-cell { padding: 14px 16px; }
       .stat-value { font-size: 40px; }
       .export-fields { grid-template-columns: minmax(0, 1fr); }
+      .pager { flex-direction: column; align-items: stretch; }
+      .pager-size { justify-content: space-between; }
+      .pager-info { text-align: center; }
+      .pager-btns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+      .pager-nums { grid-column: 1 / -1; grid-row: 1; justify-content: center; gap: 4px; }
+      .pager-nums .btn { min-width: 40px; }
       .card-head .input-search { max-width: none; }
       .form-grid { grid-template-columns: minmax(0, 1fr); }
       .form-actions .btn { flex: 1 1 auto; }
@@ -701,7 +714,7 @@
             <h2 class="section-title">Sekilas cara kerjanya.</h2>
           </div>
           <div class="steps">
-            <article class="step-card"><span class="step-num">01</span><h3>Dua sesi sehari</h3><p>Sesi pagi dan siang dinilai otomatis: tepat waktu, terlambat, atau sudah ditutup.</p></article>
+            <article class="step-card"><span class="step-num">01</span><h3>Dua sesi sehari</h3><p>Sesi pagi dan siang dibuka dan ditutup otomatis. Presensi hanya diterima selama sesi dibuka.</p></article>
             <article class="step-card"><span class="step-num">02</span><h3>Kartu QR pribadi</h3><p>Masukkan NIP untuk membuka kartu QR Anda, lalu cetak atau simpan di ponsel.</p></article>
             <article class="step-card"><span class="step-num">03</span><h3>Ikut kalender kantor</h3><p>Akhir pekan dan tanggal merah otomatis ditutup, sehingga rekap tetap rapi.</p></article>
           </div>
@@ -717,21 +730,20 @@
             <div class="status-line"><span>Status saat ini</span><span id="hero-schedule-pill" class="pill pill-closed">Memuat jadwal...</span></div>
           </div>
           <div class="sched">
-            <div class="sched-head"><span>Sesi</span><span>Buka – tutup</span><span>Batas tepat waktu</span></div>
+            <div class="sched-head"><span>Sesi</span><span>Buka – tutup</span><span>Durasi</span></div>
             <div class="sched-row">
               <strong class="sched-name">Pagi</strong>
-              <span id="hero-pagi-range" class="sched-time mono">07:30 – 09:30</span>
-              <span id="hero-pagi-tepat" class="sched-note">Tepat waktu s.d. <strong class="mono">08:00</strong> (30 menit)</span>
+              <span id="hero-pagi-range" class="sched-time mono">07:30 – 08:00</span>
+              <span id="hero-pagi-tepat" class="sched-note">30 menit</span>
             </div>
             <div class="sched-row">
               <strong class="sched-name">Siang</strong>
-              <span id="hero-siang-range" class="sched-time mono">13:00 – 15:30</span>
-              <span id="hero-siang-tepat" class="sched-note">Tepat waktu s.d. <strong class="mono">13:30</strong> (30 menit)</span>
+              <span id="hero-siang-range" class="sched-time mono">13:00 – 13:30</span>
+              <span id="hero-siang-tepat" class="sched-note">30 menit</span>
             </div>
             <div class="rules">
-              <div class="rule"><span><span class="pill pill-success">Tepat waktu</span></span><span>Dipindai di dalam durasi awal sesi.</span></div>
-              <div class="rule"><span><span class="pill pill-warning">Terlambat</span></span><span>Dipindai setelah durasi awal, sebelum batas akhir.</span></div>
-              <div class="rule"><span><span class="pill pill-closed">Ditutup</span></span><span>Setelah batas akhir, atau saat hari libur.</span></div>
+              <div class="rule"><span><span class="pill pill-success">Tepat waktu</span></span><span>Dipindai selama sesi dibuka.</span></div>
+              <div class="rule"><span><span class="pill pill-closed">Ditutup</span></span><span>Di luar jam sesi, atau saat hari libur. Pindaian ditolak.</span></div>
             </div>
           </div>
         </div>
@@ -875,12 +887,12 @@
                 <p id="user-today-note" class="sum-note"></p>
               </div>
               <div class="sum-card">
-                <span class="sum-label">Kehadiran bulan ini</span>
+                <span class="sum-label">Kehadiran bulan ini (sesi)</span>
                 <div class="month-grid">
                   <div class="month-item"><span id="user-month-tepat" class="mv c-ok">-</span><span class="ml">Tepat waktu</span></div>
-                  <div class="month-item"><span id="user-month-terlambat" class="mv c-late">-</span><span class="ml">Terlambat</span></div>
-                  <div class="month-item"><span id="user-month-sebagian" class="mv c-pri">-</span><span class="ml">Hadir sebagian</span></div>
-                  <div class="month-item"><span id="user-month-nonhadir" class="mv">-</span><span class="ml" title="Dinas Dalam, Dinas Luar, Cuti, Sakit, Izin">Dinas dalam/luar, cuti, sakit, izin</span></div>
+                  <div class="month-item"><span id="user-month-dinas" class="mv">-</span><span class="ml" title="Dinas Dalam dan Dinas Luar, dihitung hadir">Dinas dalam/luar</span></div>
+                  <div class="month-item"><span id="user-month-nonhadir" class="mv">-</span><span class="ml">Cuti, sakit, izin</span></div>
+                  <div class="month-item"><span id="user-month-alpa" class="mv c-pri">-</span><span class="ml">Tanpa keterangan</span></div>
                 </div>
                 <p id="user-month-note" class="sum-note"></p>
               </div>
@@ -1002,6 +1014,7 @@
                     <button id="btn-cam-front" class="btn btn-secondary" type="button" onclick="selectCameraFacing('user')" aria-label="Kamera depan">Depan</button>
                     <button id="btn-cam-toggle" class="btn btn-primary" type="button" onclick="toggleCameraScanner()">Mulai Kamera</button>
                   </div>
+                  <button id="btn-suara" class="btn btn-outline btn-suara" type="button" onclick="toggleSuara()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="ic-nyala" d="M15.5 9.3a4 4 0 0 1 0 5.4M18 6.8a7.5 7.5 0 0 1 0 10.4"/><path class="ic-mati" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span id="btn-suara-label">Suara: nyala</span></button>
                 </section>
 
                 <div class="scanner-side">
@@ -1053,36 +1066,36 @@
 
               <section class="stat-strip" aria-label="Ringkasan kehadiran">
                 <div class="stat-cell pat">
-                  <span class="stat-label">Total pegawai</span>
+                  <span class="stat-label">Total pegawai (orang)</span>
                   <span id="stat-total-pegawai" class="stat-value c-primary">0</span>
                 </div>
+                <div class="stat-cell" title="Total Hadir (Tepat Waktu, Dinas Dalam, Dinas Luar) dibagi Jumlah Sesi. Sesi yang belum berakhir dan hari libur tidak dihitung.">
+                  <span class="stat-label">Kehadiran<br /><span id="stat-persen-note">0 dari 0 sesi</span></span>
+                  <span id="stat-persen" class="stat-value">0%</span>
+                </div>
                 <div class="stat-cell">
-                  <span class="stat-label">Hadir tepat waktu</span>
+                  <span class="stat-label">Tepat waktu (sesi)</span>
                   <span id="stat-hadir" class="stat-value c-success">0</span>
                 </div>
                 <div class="stat-cell">
-                  <span class="stat-label">Terlambat</span>
-                  <span id="stat-terlambat" class="stat-value c-warning">0</span>
-                </div>
-                <div class="stat-cell" title="Hadir hanya di salah satu sesi (pagi atau siang) pada hari yang sudah selesai">
-                  <span class="stat-label">Hadir sebagian</span>
-                  <span id="stat-sebagian" class="stat-value c-primary">0</span>
+                  <span class="stat-label" title="Dinas Dalam dan Dinas Luar, dihitung hadir">Dinas dalam/luar (sesi)</span>
+                  <span id="stat-dinas" class="stat-value">0</span>
                 </div>
                 <div class="stat-cell">
-                  <span class="stat-label" title="Dinas Dalam, Dinas Luar, Cuti, Sakit, Izin">Dinas dalam/luar, cuti, sakit, izin</span>
+                  <span class="stat-label">Cuti, sakit, izin (sesi)</span>
                   <span id="stat-nonhadir" class="stat-value c-accent">0</span>
                 </div>
                 <div class="stat-cell">
-                  <span class="stat-label">Tanpa keterangan</span>
+                  <span class="stat-label">Tanpa keterangan (sesi)</span>
                   <span id="stat-alpa" class="stat-value c-danger">0</span>
                 </div>
               </section>
 
               <div class="dash-grid">
                 <section class="card">
-                  <div class="card-head"><h3 class="card-title">Grafik kehadiran harian</h3></div>
+                  <div class="card-head"><h3 class="card-title">Grafik kehadiran harian (jumlah sesi)</h3></div>
                   <div class="chart-box">
-                    <canvas id="attendance-chart" role="img" aria-label="Grafik kehadiran harian"></canvas>
+                    <canvas id="attendance-chart" role="img" aria-label="Grafik kehadiran harian dalam jumlah sesi"></canvas>
                   </div>
                 </section>
 
@@ -1113,7 +1126,7 @@
                     <h3 class="card-title">Log presensi harian pegawai</h3>
                     <p class="card-desc">Status sesi pagi &amp; siang seluruh pegawai pada tanggal terpilih</p>
                   </div>
-                  <input id="dashboard-search-input" class="input-inset input-search" type="search" placeholder="Cari nama atau NIP..." oninput="renderDashboardTable()" aria-label="Cari nama atau NIP" />
+                  <input id="dashboard-search-input" class="input-inset input-search" type="search" placeholder="Cari nama atau NIP..." oninput="handleDashboardSearch()" aria-label="Cari nama atau NIP" />
                 </div>
                 <div class="table-wrap">
                   <table class="tbl-wide">
@@ -1136,6 +1149,22 @@
                     </tbody>
                   </table>
                 </div>
+                <nav id="dashboard-pager" class="pager hidden" aria-label="Halaman log presensi">
+                  <div class="pager-size">
+                    <label for="dashboard-page-size">Baris per halaman</label>
+                    <select id="dashboard-page-size" class="input-inset" onchange="setDashboardPageSize(this.value)">
+                      <option value="10" selected>10</option>
+                      <option value="25">25</option>
+                      <option value="50">50</option>
+                    </select>
+                  </div>
+                  <p id="dashboard-page-info" class="pager-info" role="status"></p>
+                  <div class="pager-btns">
+                    <button id="dashboard-page-prev" class="btn btn-outline" type="button" onclick="goToDashboardPage(state.dashboardPage - 1)">Sebelumnya</button>
+                    <div id="dashboard-page-numbers" class="pager-nums"></div>
+                    <button id="dashboard-page-next" class="btn btn-outline" type="button" onclick="goToDashboardPage(state.dashboardPage + 1)">Berikutnya</button>
+                  </div>
+                </nav>
               </section>
             </section>
 
@@ -1236,7 +1265,7 @@
               <div class="page-header">
                 <div>
                   <h1 class="page-title">Jadwal dinamis</h1>
-                  <p class="page-sub">Atur jam mulai, durasi menit tepat waktu, dan batas akhir pemindaian secara fleksibel</p>
+                  <p class="page-sub">Atur jam mulai dan durasi tiap sesi. Sesi ditutup otomatis tepat saat durasinya habis</p>
                 </div>
               </div>
               <section class="card">
@@ -1250,12 +1279,8 @@
                         <input id="cfg-mulai-pagi" class="input-inset mono" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="HH:mm (24 jam)" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Format 24 jam, contoh 07:30 atau 13:00" data-time24 required oninput="updateSchedulePreview()" />
                       </div>
                       <div class="form-group">
-                        <label for="cfg-durasi-pagi" class="form-label">Durasi tepat waktu pagi (menit)</label>
-                        <input id="cfg-durasi-pagi" class="input-inset mono" type="number" min="0" max="240" required oninput="updateSchedulePreview()" />
-                      </div>
-                      <div class="form-group">
-                        <label for="cfg-akhir-pagi" class="form-label">Batas akhir pagi</label>
-                        <input id="cfg-akhir-pagi" class="input-inset mono" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="HH:mm (24 jam)" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Format 24 jam, contoh 07:30 atau 13:00" data-time24 required oninput="updateSchedulePreview()" />
+                        <label for="cfg-durasi-pagi" class="form-label">Durasi pagi (menit)</label>
+                        <input id="cfg-durasi-pagi" class="input-inset mono" type="number" inputmode="numeric" min="1" step="1" required oninput="updateSchedulePreview()" />
                       </div>
                     </fieldset>
                     <fieldset class="fieldset">
@@ -1265,12 +1290,8 @@
                         <input id="cfg-mulai-siang" class="input-inset mono" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="HH:mm (24 jam)" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Format 24 jam, contoh 07:30 atau 13:00" data-time24 required oninput="updateSchedulePreview()" />
                       </div>
                       <div class="form-group">
-                        <label for="cfg-durasi-siang" class="form-label">Durasi tepat waktu siang (menit)</label>
-                        <input id="cfg-durasi-siang" class="input-inset mono" type="number" min="0" max="240" required oninput="updateSchedulePreview()" />
-                      </div>
-                      <div class="form-group">
-                        <label for="cfg-akhir-siang" class="form-label">Batas akhir siang</label>
-                        <input id="cfg-akhir-siang" class="input-inset mono" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="HH:mm (24 jam)" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Format 24 jam, contoh 07:30 atau 13:00" data-time24 required oninput="updateSchedulePreview()" />
+                        <label for="cfg-durasi-siang" class="form-label">Durasi siang (menit)</label>
+                        <input id="cfg-durasi-siang" class="input-inset mono" type="number" inputmode="numeric" min="1" step="1" required oninput="updateSchedulePreview()" />
                       </div>
                     </fieldset>
                   </div>
@@ -1279,15 +1300,13 @@
                   <div id="schedule-preview-box" class="preview-box" aria-live="polite">
                     <div class="preview-item">
                       <h4>Pratinjau sesi pagi</h4>
-                      <p id="preview-pagi-tepat">Tepat Waktu: -</p>
-                      <p id="preview-pagi-telat">Terlambat: -</p>
-                      <p id="preview-pagi-tutup">Tutup: -</p>
+                      <p id="preview-pagi-tepat">Dibuka: -</p>
+                      <p id="preview-pagi-tutup">Ditutup: -</p>
                     </div>
                     <div class="preview-item">
                       <h4>Pratinjau sesi siang</h4>
-                      <p id="preview-siang-tepat">Tepat Waktu: -</p>
-                      <p id="preview-siang-telat">Terlambat: -</p>
-                      <p id="preview-siang-tutup">Tutup: -</p>
+                      <p id="preview-siang-tepat">Dibuka: -</p>
+                      <p id="preview-siang-tutup">Ditutup: -</p>
                     </div>
                   </div>
 
@@ -1447,17 +1466,18 @@
       pendingPin: '',
       userProfile: null,
       userRiwayat: [],
+      userRingkasanBulan: null,
       pegawaiList: [],
       hariLiburList: [],
       dashboardData: null,
+      dashboardPage: 1,
+      dashboardPageSize: 10,
       konfigurasi: {
         nama_instansi: 'Biro Umum Kantor Gubernur',
         jam_mulai_pagi: '07:30',
         durasi_pagi_menit: 30,
-        batas_akhir_pagi: '09:30',
         jam_mulai_siang: '13:00',
-        durasi_siang_menit: 30,
-        batas_akhir_siang: '15:30'
+        durasi_siang_menit: 30
       },
       todayStatus: null,
       clockOffsetMs: 0,
@@ -1466,7 +1486,8 @@
       html5Qr: null,
       cameraActive: false,
       cameraFacing: 'environment',
-      scanCooldown: false,
+      scanBusy: false,
+      scanLast: { text: '', seenAt: 0 },
       liburMode: 'single',
       confirmCallback: null
     };
@@ -1713,11 +1734,12 @@
         const p = String(hhmm || '00:00').split(':');
         return parseInt(p[0] || 0, 10) * 60 + parseInt(p[1] || 0, 10);
       };
-      const curMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+      // Sama dengan evaluateSessionWindow_ di server: terbuka sampai tepat Jam Mulai + Durasi.
+      const curMin = now.getUTCHours() * 60 + now.getUTCMinutes() + now.getUTCSeconds() / 60;
       const sPagi = toMin(c.jam_mulai_pagi);
-      const ePagi = toMin(c.batas_akhir_pagi);
+      const ePagi = sPagi + Number(c.durasi_pagi_menit);
       const sSiang = toMin(c.jam_mulai_siang);
-      const eSiang = toMin(c.batas_akhir_siang);
+      const eSiang = sSiang + Number(c.durasi_siang_menit);
 
       let activeSession = 'TUTUP';
       let statusLabel = 'Di Luar Jam Absen';
@@ -1821,35 +1843,23 @@
       }
 
       const c = status.konfigurasi || state.konfigurasi;
-      const tepatPagiEnd = addMinutesToHHMM(c.jam_mulai_pagi, c.durasi_pagi_menit);
-      const tepatSiangEnd = addMinutesToHHMM(c.jam_mulai_siang, c.durasi_siang_menit);
+      const pagiRange = c.jam_mulai_pagi + ' – ' + addMinutesToHHMM(c.jam_mulai_pagi, c.durasi_pagi_menit);
+      const siangRange = c.jam_mulai_siang + ' – ' + addMinutesToHHMM(c.jam_mulai_siang, c.durasi_siang_menit);
 
       if (heroSub) {
         heroSub.textContent = status.isLocalFallback
           ? 'Jadwal standar instansi (pratinjau lokal)'
           : 'Konfigurasi aktif hari ' + (status.hari || '') + ' (' + (status.tanggal || '') + ')';
       }
-      if (heroPagiRange) {
-        heroPagiRange.textContent = c.jam_mulai_pagi + ' – ' + c.batas_akhir_pagi;
-      }
-      if (heroPagiTepat) {
-        heroPagiTepat.innerHTML =
-          'Tepat waktu s.d. <strong class="mono">' + escapeHtml(tepatPagiEnd) + '</strong> (' + escapeHtml(c.durasi_pagi_menit) + ' menit)';
-      }
-      if (heroSiangRange) {
-        heroSiangRange.textContent = c.jam_mulai_siang + ' – ' + c.batas_akhir_siang;
-      }
-      if (heroSiangTepat) {
-        heroSiangTepat.innerHTML =
-          'Tepat waktu s.d. <strong class="mono">' + escapeHtml(tepatSiangEnd) + '</strong> (' + escapeHtml(c.durasi_siang_menit) + ' menit)';
-      }
+      if (heroPagiRange) heroPagiRange.textContent = pagiRange;
+      if (heroPagiTepat) heroPagiTepat.textContent = c.durasi_pagi_menit + ' menit';
+      if (heroSiangRange) heroSiangRange.textContent = siangRange;
+      if (heroSiangTepat) heroSiangTepat.textContent = c.durasi_siang_menit + ' menit';
 
       if (scheduleInfo) {
         scheduleInfo.innerHTML =
-          'Sesi Pagi: <span class="mono">' + escapeHtml(c.jam_mulai_pagi) + ' – ' + escapeHtml(c.batas_akhir_pagi) +
-          '</span> (Tepat waktu s.d. <span class="mono">' + escapeHtml(tepatPagiEnd) + '</span>)<br>' +
-          'Sesi Siang: <span class="mono">' + escapeHtml(c.jam_mulai_siang) + ' – ' + escapeHtml(c.batas_akhir_siang) +
-          '</span> (Tepat waktu s.d. <span class="mono">' + escapeHtml(tepatSiangEnd) + '</span>)';
+          'Sesi Pagi: <span class="mono">' + escapeHtml(pagiRange) + '</span> (' + escapeHtml(c.durasi_pagi_menit) + ' menit)<br>' +
+          'Sesi Siang: <span class="mono">' + escapeHtml(siangRange) + '</span> (' + escapeHtml(c.durasi_siang_menit) + ' menit)';
       }
       renderSessionExtras(status);
     }
@@ -1995,6 +2005,7 @@
           return;
         }
         state.userRiwayat = res.riwayat || [];
+        state.userRingkasanBulan = res.ringkasanBulan || null;
         renderUserHistoryTable();
         state.userRiwayatReady = true; renderUserToday(); renderUserMonth();
       } catch (err) {
@@ -2039,6 +2050,7 @@
       state.role = null;
       state.userProfile = null;
       state.userRiwayat = [];
+      state.userRingkasanBulan = null;
       state.userRiwayatReady = false; renderUserToday(); renderUserMonth();
       document.getElementById('login-user-nip').value = '';
       document.getElementById('view-user').classList.add('hidden');
@@ -2051,7 +2063,7 @@
       if (s === 'Tepat Waktu') {
         return '<span class="pill pill-success">Tepat Waktu</span>';
       }
-      if (s.indexOf('Terlambat') === 0) {
+      if (s.indexOf('Terlambat') === 0) { // hanya ada pada data lama, dihitung Tanpa Keterangan oleh server
         return '<span class="pill pill-warning">' + escapeHtml(s) + '</span>';
       }
       if (s === 'Libur') {
@@ -2180,6 +2192,7 @@
     }
 
     function toggleCameraScanner() {
+      siapkanSuara(); // harus di dalam sentuhan pengguna: browser HP memblokir suara tanpa sentuhan
       if (state.cameraActive) {
         stopCameraScanner();
       } else {
@@ -2230,13 +2243,101 @@
       if (placeholder) placeholder.classList.remove('hidden');
     }
 
-    function onQrScanSuccess(decodedText) {
-      if (state.scanCooldown) return;
-      state.scanCooldown = true;
-      setTimeout(() => {
-        state.scanCooldown = false;
-      }, 2800);
-      submitAttendanceScan(decodedText);
+    /* ----- Suara hasil pindai (Web Audio, tanpa berkas audio) -----
+       Semua kegagalan suara diabaikan supaya tidak pernah mengganggu presensi. */
+    const STORAGE_KEY_SUARA = 'biro_umum_suara_pindai';
+    let suaraNyala = true;
+    let suaraCtx = null;
+    try { suaraNyala = localStorage.getItem(STORAGE_KEY_SUARA) !== 'mati'; } catch (e) { }
+
+    function renderTombolSuara() {
+      document.getElementById('btn-suara').classList.toggle('is-mati', !suaraNyala);
+      document.getElementById('btn-suara-label').textContent = 'Suara: ' + (suaraNyala ? 'nyala' : 'mati');
+    }
+    renderTombolSuara();
+
+    function toggleSuara() {
+      suaraNyala = !suaraNyala;
+      try { localStorage.setItem(STORAGE_KEY_SUARA, suaraNyala ? 'nyala' : 'mati'); } catch (e) { }
+      renderTombolSuara();
+      if (suaraNyala) siapkanSuara();
+    }
+
+    function siapkanSuara() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!suaraCtx || suaraCtx.state === 'closed') suaraCtx = new AC();
+        if (suaraCtx.state !== 'running') Promise.resolve(suaraCtx.resume()).catch(() => { });
+      } catch (e) {
+        console.warn('[suara]', e);
+      }
+    }
+
+    // Satu nada: frekuensi bergerak dari f0 ke f1 (Hz) selama durasi (detik), mulai pada detik "mulai".
+    function putarNada(ctx, bentuk, f0, f1, mulai, durasi, volume) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const t0 = ctx.currentTime + mulai;
+      osc.type = bentuk;
+      osc.frequency.setValueAtTime(f0, t0);
+      osc.frequency.linearRampToValueAtTime(f1, t0 + durasi);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(volume, t0 + 0.015);
+      gain.gain.setValueAtTime(volume, t0 + durasi - 0.03);
+      gain.gain.linearRampToValueAtTime(0.0001, t0 + durasi);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + durasi + 0.02);
+    }
+
+    // Dipanggil setelah server membalas. Berhasil: dua nada pendek naik. Ditolak/gagal: dua nada rendah turun.
+    function bunyikanHasil(berhasil) {
+      if (!suaraNyala || !suaraCtx) return;
+      try {
+        const ctx = suaraCtx;
+        const putar = () => {
+          if (berhasil) {
+            putarNada(ctx, 'triangle', 880, 880, 0, 0.11, 0.5);
+            putarNada(ctx, 'triangle', 1320, 1320, 0.12, 0.18, 0.5);
+          } else {
+            putarNada(ctx, 'square', 240, 200, 0, 0.2, 0.22);
+            putarNada(ctx, 'square', 180, 130, 0.25, 0.35, 0.22);
+          }
+        };
+        if (ctx.state === 'running') { putar(); return; }
+        // Konteks bisa dijeda HP (layar terkunci, telepon masuk). Bila baru aktif lama kemudian,
+        // bunyinya dibatalkan supaya tidak dikira hasil kartu lain.
+        const diminta = Date.now();
+        Promise.resolve(ctx.resume()).then(() => { if (Date.now() - diminta < 1000) putar(); }).catch(() => { });
+      } catch (e) {
+        console.warn('[suara]', e);
+      }
+    }
+
+    /* ----- Jeda pindai -----
+       Satu kartu diproses sampai server membalas. Kartu yang sama diabaikan selama masih terlihat
+       kamera, dan baru bisa dikirim lagi setelah hilang dari kamera selama SCAN_KARTU_HILANG_MS. */
+    const SCAN_JEDA_SETELAH_BALASAN_MS = 1000;
+    const SCAN_KARTU_HILANG_MS = 3000;
+
+    async function onQrScanSuccess(decodedText) {
+      const text = String(decodedText).trim();
+      const last = state.scanLast;
+      if (text === last.text && Date.now() - last.seenAt < SCAN_KARTU_HILANG_MS) {
+        last.seenAt = Date.now();
+        return;
+      }
+      if (state.scanBusy) return;
+      state.scanBusy = true;
+      state.scanLast = { text: text, seenAt: Date.now() };
+      try {
+        await submitAttendanceScan(decodedText);
+      } finally {
+        state.scanLast.seenAt = Date.now();
+        setTimeout(() => { state.scanBusy = false; }, SCAN_JEDA_SETELAH_BALASAN_MS);
+      }
     }
 
     async function submitAttendanceScan(nipRaw) {
@@ -2253,15 +2354,20 @@
 
       try {
         const res = await callGas('prosesScanQR', state.adminToken, nipRaw, modePiket);
-        if (handleUnauthorized(res)) return;
+        if (handleUnauthorized(res)) {
+          bunyikanHasil(false);
+          return;
+        }
         renderScanFeedback(res);
+        bunyikanHasil(!!(res && res.success));
         if (res && res.success) addScanLogEntry(res);
       } catch (err) {
         renderScanFeedback({
           success: false,
           statusType: 'REJECTED',
-          message: 'Kesalahan jaringan/server: ' + err.message
+          message: 'Kesalahan jaringan/server: ' + err.message + ' Jauhkan kartu sebentar, lalu pindai ulang.'
         });
+        bunyikanHasil(false);
       }
     }
 
@@ -2272,14 +2378,10 @@
       const msgEl = document.getElementById('scan-feedback-message');
       const metaEl = document.getElementById('scan-feedback-meta');
 
-      if (res && res.statusType === 'ON_TIME') {
+      if (res && res.success) {
         box.className = 'scan-result-card is-on-time';
         titleEl.textContent = 'Hadir Tepat Waktu';
         iconEl.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
-      } else if (res && res.statusType === 'LATE') {
-        box.className = 'scan-result-card is-late';
-        titleEl.textContent = res.status || 'Terlambat';
-        iconEl.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
       } else {
         box.className = 'scan-result-card is-rejected';
         titleEl.textContent = 'Presensi Ditolak';
@@ -2303,19 +2405,33 @@
     /* =========================================================================
        TAB 2: DASHBOARD STATISTIK, GRAFIK CHART.JS & EKSPOR CSV/EXCEL
        ========================================================================= */
+    const PESAN_SERVER_LAMA = 'Server masih memakai Code.gs versi lama. Tempel Code.gs terbaru di Apps Script, lalu buat Versi baru pada deployment.';
+
     async function loadDashboardAdmin() {
       const tanggal = document.getElementById('dashboard-date-input').value;
       const tbody = document.getElementById('dashboard-tbody');
+      const showFailure = (message) => {
+        tbody.innerHTML = '<tr><td colspan="8">Gagal memuat data: ' + escapeHtml(message) + '</td></tr>';
+      };
       tbody.innerHTML = '<tr><td colspan="8">Memuat data dashboard...</td></tr>';
+      document.getElementById('dashboard-pager').classList.add('hidden');
 
       try {
         const res = await callGas('getDashboardAdmin', state.adminToken, tanggal);
         if (handleUnauthorized(res)) return;
         if (!res || !res.success) {
-          showToast((res && res.message) || 'Gagal memuat dashboard.', 'danger');
+          const message = (res && res.message) || 'Gagal memuat dashboard.';
+          showToast(message, 'danger');
+          showFailure(message);
+          return;
+        }
+        if (!res.stats || typeof res.stats.jumlahSesi !== 'number') {
+          showToast(PESAN_SERVER_LAMA, 'danger');
+          showFailure(PESAN_SERVER_LAMA);
           return;
         }
 
+        if (!state.dashboardData || state.dashboardData.tanggal !== res.tanggal) state.dashboardPage = 1;
         state.dashboardData = res;
         document.getElementById('dashboard-date-subtitle').textContent =
           'Ringkasan kehadiran hari ' + res.hari + ', ' + res.tanggal;
@@ -2324,23 +2440,24 @@
         if (res.isHoliday) {
           holidayInfo.classList.remove('hidden');
           holidayInfo.textContent =
-            'Tanggal ini adalah hari libur (' + res.holidayReason + '). Pegawai tanpa catatan presensi tidak dihitung sebagai Tanpa Keterangan.';
+            'Tanggal ini adalah hari libur (' + res.holidayReason + '). Sesi pada tanggal ini, termasuk pindaian piket, tidak masuk hitungan kehadiran.';
         } else {
           holidayInfo.classList.add('hidden');
         }
 
         const st = res.stats;
         document.getElementById('stat-total-pegawai').textContent = st.totalPegawai;
-        document.getElementById('stat-hadir').textContent = st.hadirTepatWaktu;
-        document.getElementById('stat-sebagian').textContent = st.hadirSebagian || 0;
-        document.getElementById('stat-terlambat').textContent = st.terlambat;
-        document.getElementById('stat-nonhadir').textContent = st.nonHadirIzin;
+        document.getElementById('stat-persen').textContent = st.persen + '%';
+        document.getElementById('stat-persen-note').textContent = st.totalHadir + ' dari ' + st.jumlahSesi + ' sesi';
+        document.getElementById('stat-hadir').textContent = st.tepatWaktu;
+        document.getElementById('stat-dinas').textContent = st.dinasDalam + st.dinasLuar;
+        document.getElementById('stat-nonhadir').textContent = st.cuti + st.sakit + st.izin;
         document.getElementById('stat-alpa').textContent = st.tanpaKeterangan;
 
         renderDashboardChart(st);
         renderDashboardTable();
       } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="8">Gagal memuat data: ' + escapeHtml(err.message) + '</td></tr>';
+        showFailure(err.message);
       }
     }
 
@@ -2350,7 +2467,6 @@
       const styles = getComputedStyle(document.documentElement);
 
       const cSuccess = styles.getPropertyValue('--color-success').trim();
-      const cWarning = styles.getPropertyValue('--color-warning').trim();
       const cPrimary = styles.getPropertyValue('--color-primary').trim();
       const cDanger = styles.getPropertyValue('--color-danger').trim();
       const cText = styles.getPropertyValue('--color-text').trim();
@@ -2362,12 +2478,12 @@
       state.chartInstance = new Chart(canvas.getContext('2d'), {
         type: 'bar',
         data: {
-          labels: ['Hadir Tepat Waktu', 'Hadir Sebagian', 'Terlambat', ['Dinas Dalam / Luar,', 'Cuti, Sakit, Izin'], 'Tanpa Keterangan'],
+          labels: ['Tepat Waktu', ['Dinas Dalam', '/ Dinas Luar'], ['Cuti, Sakit,', 'Izin'], ['Tanpa', 'Keterangan']],
           datasets: [
             {
-              label: 'Jumlah Pegawai',
-              data: [st.hadirTepatWaktu, st.hadirSebagian || 0, st.terlambat, st.nonHadirIzin, st.tanpaKeterangan],
-              backgroundColor: [cSuccess, '#D9A441', cWarning, cPrimary, cDanger],
+              label: 'Jumlah sesi',
+              data: [st.tepatWaktu, st.dinasDalam + st.dinasLuar, st.cuti + st.sakit + st.izin, st.tanpaKeterangan],
+              backgroundColor: [cSuccess, '#D9A441', cPrimary, cDanger],
               borderRadius: 4,
               maxBarThickness: 64
             }
@@ -2382,7 +2498,8 @@
           scales: {
             y: {
               beginAtZero: true,
-              ticks: { stepSize: 1, color: cText }
+              title: { display: true, text: 'Sesi', color: cText },
+              ticks: { precision: 0, color: cText }
             },
             x: {
               ticks: { color: cText }
@@ -2394,11 +2511,14 @@
 
     function renderDashboardTable() {
       const tbody = document.getElementById('dashboard-tbody');
+      const pager = document.getElementById('dashboard-pager');
       if (!state.dashboardData || !state.dashboardData.rows) {
         tbody.innerHTML = '<tr><td colspan="8">Belum ada data.</td></tr>';
+        pager.classList.add('hidden');
         return;
       }
 
+      // Pencarian memeriksa seluruh data; hanya baris halaman aktif yang dimasukkan ke DOM.
       const q = document.getElementById('dashboard-search-input').value.trim().toLowerCase();
       const rows = state.dashboardData.rows.filter(
         (r) => !q || r.nama.toLowerCase().includes(q) || r.nip.toLowerCase().includes(q)
@@ -2406,14 +2526,21 @@
 
       if (!rows.length) {
         tbody.innerHTML = '<tr><td colspan="8">Tidak ada data pegawai yang cocok.</td></tr>';
+        pager.classList.add('hidden');
         return;
       }
 
+      const size = state.dashboardPageSize;
+      const pageCount = Math.ceil(rows.length / size);
+      state.dashboardPage = Math.min(Math.max(1, state.dashboardPage), pageCount);
+      const start = (state.dashboardPage - 1) * size;
+
       tbody.innerHTML = rows
+        .slice(start, start + size)
         .map((r, idx) => {
           return (
             '<tr>' +
-            '<td class="mono">' + (idx + 1) + '</td>' +
+            '<td class="mono">' + (start + idx + 1) + '</td>' +
             '<td><strong>' + escapeHtml(r.nama) + '</strong></td>' +
             '<td class="mono">' + escapeHtml(r.nip) + '</td>' +
             '<td class="mono">' + escapeHtml(r.jam_pagi) + '</td>' +
@@ -2425,6 +2552,58 @@
           );
         })
         .join('');
+      renderDashboardPager(rows.length, start, pageCount);
+    }
+
+    /* Nomor halaman yang ditampilkan: pertama, terakhir, dan tetangga halaman aktif. 0 = jeda "…" */
+    function dashboardPageNumbers(page, pageCount) {
+      const shown = [];
+      for (let n = 1; n <= pageCount; n++) {
+        if (n === 1 || n === pageCount || Math.abs(n - page) <= 1) shown.push(n);
+        else if (shown[shown.length - 1] !== 0) shown.push(0);
+      }
+      return shown;
+    }
+
+    function renderDashboardPager(total, start, pageCount) {
+      const page = state.dashboardPage;
+      document.getElementById('dashboard-pager').classList.remove('hidden');
+      document.getElementById('dashboard-page-info').textContent =
+        'Menampilkan ' + (start + 1) + '-' + Math.min(start + state.dashboardPageSize, total) + ' dari ' + total;
+      document.getElementById('dashboard-page-prev').disabled = page <= 1;
+      document.getElementById('dashboard-page-next').disabled = page >= pageCount;
+      document.getElementById('dashboard-page-numbers').innerHTML = dashboardPageNumbers(page, pageCount)
+        .map((n) => {
+          if (n === 0) return '<span class="pager-gap" aria-hidden="true">…</span>';
+          const active = n === page;
+          return '<button class="btn ' + (active ? 'btn-primary' : 'btn-outline') + '" type="button" onclick="goToDashboardPage(' + n + ')"' +
+            ' aria-label="Halaman ' + n + '"' + (active ? ' aria-current="page"' : '') + '>' + n + '</button>';
+        })
+        .join('');
+    }
+
+    function goToDashboardPage(page) {
+      const pager = document.getElementById('dashboard-pager');
+      const hadFocus = pager.contains(document.activeElement);
+      state.dashboardPage = page;
+      renderDashboardTable();
+      // Tombol nomor dibuat ulang dan tombol di ujung menjadi nonaktif; jaga supaya fokus keyboard tidak hilang.
+      const active = document.activeElement;
+      if (hadFocus && (!pager.contains(active) || active.disabled)) {
+        const current = pager.querySelector('[aria-current="page"]');
+        if (current) current.focus();
+      }
+    }
+
+    function setDashboardPageSize(value) {
+      state.dashboardPageSize = parseInt(value, 10) || 10;
+      state.dashboardPage = 1;
+      renderDashboardTable();
+    }
+
+    function handleDashboardSearch() {
+      state.dashboardPage = 1;
+      renderDashboardTable();
     }
 
     function exportCurrentDashboardCSV() {
@@ -2453,21 +2632,17 @@
 
       showToast('Menyiapkan file rekapitulasi...', 'info');
       try {
-        const [res, libur] = await Promise.all([
-          callGas('getRekapExportAdmin', state.adminToken, start, end),
-          callGas('getHariLibur', state.adminToken)
-        ]);
-        if (handleUnauthorized(res) || handleUnauthorized(libur)) return;
+        const res = await callGas('getRekapExportAdmin', state.adminToken, start, end);
+        if (handleUnauthorized(res)) return;
         if (!res || !res.success) {
           showToast((res && res.message) || 'Gagal mengambil rekap.', 'danger');
           return;
         }
-        if (!libur || !libur.success) {
-          showToast((libur && libur.message) || 'Gagal mengambil daftar hari libur.', 'danger');
+        if (!res.rekap) {
+          showToast(PESAN_SERVER_LAMA, 'danger');
           return;
         }
-        const liburSet = new Set((libur.data || []).map((h) => String(h.tanggal)));
-        const rekap = buildRekapRingkas(res.rows || [], liburSet);
+        const rekap = res.rekap;
         const periode = (res.startDate || start) + ' s.d. ' + (res.endDate || end);
         const filename = 'Rekap_Presensi_Biro_Umum_' + start + '_sd_' + end;
         if (format === 'xls') {
@@ -2480,57 +2655,12 @@
       }
     }
 
-    /* ----- Rekap ringkas rentang tanggal: satu baris per pegawai ----- */
-    const REKAP_HEADERS = ['No', 'Nama', 'NIP', 'Hari Kerja', 'Tepat Waktu', 'Terlambat', 'Hadir Sebagian', 'Total Hadir',
-      'Dinas Dalam', 'Dinas Luar', 'Cuti', 'Sakit', 'Izin', 'Tanpa Keterangan', '% Kehadiran'];
-    const REKAP_KEYS = ['hariKerja', 'tepatWaktu', 'terlambat', 'hadirSebagian', 'totalHadir',
-      'dinasDalam', 'dinasLuar', 'cuti', 'sakit', 'izin', 'tanpaKeterangan'];
-    const REKAP_NON_HADIR = { 'Dinas Dalam': 'dinasDalam', 'Dinas Luar': 'dinasLuar', 'Cuti': 'cuti', 'Sakit': 'sakit', 'Izin': 'izin' };
-
-    // Hari libur = Sabtu/Minggu atau tanggal di daftar Hari Libur (sama dengan evaluateDateHoliday_ di server).
-    function isRekapHoliday(tanggal, liburSet) {
-      const d = new Date(String(tanggal) + 'T00:00:00Z');
-      const dow = d.getUTCDay();
-      return dow === 0 || dow === 6 || liburSet.has(String(tanggal));
-    }
-
-    // Satu hari kerja masuk tepat satu kategori.
-    function kategoriRekapHarian(r) {
-      const isLate = (s) => String(s || '').indexOf('Terlambat') === 0;
-      const isScan = (s) => s === 'Tepat Waktu' || isLate(s);
-      const pagi = String(r.status_pagi || '').trim();
-      const siang = String(r.status_siang || '').trim();
-      if (isScan(pagi) || isScan(siang)) {
-        if (isLate(pagi) || isLate(siang)) return 'terlambat';
-        if (isScan(pagi) && isScan(siang)) return 'tepatWaktu';
-        return 'hadirSebagian';
-      }
-      const ket = String(r.keterangan || '').split(';').map((k) => k.trim());
-      const found = Object.keys(REKAP_NON_HADIR).find((k) => ket.includes(k));
-      return found ? REKAP_NON_HADIR[found] : 'tanpaKeterangan';
-    }
-
-    function buildRekapRingkas(rows, liburSet) {
-      const byNip = new Map();
-      const blank = () => REKAP_KEYS.reduce((o, k) => { o[k] = 0; return o; }, {});
-      rows.forEach((r) => {
-        if (isRekapHoliday(r.tanggal, liburSet)) return;
-        const nip = String(r.nip || '');
-        if (!byNip.has(nip)) byNip.set(nip, Object.assign({ nama: String(r.nama || ''), nip: nip }, blank()));
-        const p = byNip.get(nip);
-        p[kategoriRekapHarian(r)]++;
-        p.hariKerja++;
-      });
-      const list = Array.from(byNip.values()).sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
-      const jumlah = blank();
-      list.forEach((p) => {
-        p.totalHadir = p.tepatWaktu + p.terlambat + p.hadirSebagian;
-        p.persen = p.hariKerja ? Math.round((p.totalHadir / p.hariKerja) * 100) : 0;
-        REKAP_KEYS.forEach((k) => { jumlah[k] += p[k]; });
-      });
-      jumlah.persen = jumlah.hariKerja ? Math.round((jumlah.totalHadir / jumlah.hariKerja) * 100) : 0;
-      return { rows: list, jumlah: jumlah };
-    }
+    /* ----- Rekap ringkas rentang tanggal: satu baris per pegawai -----
+       Angkanya sudah dihitung server (selesaikanRekap_ di Code.gs); di sini hanya ditulis ke file. */
+    const REKAP_HEADERS = ['No', 'Nama', 'NIP', 'Hari Kerja', 'Jumlah Sesi', 'Tepat Waktu', 'Dinas Dalam', 'Dinas Luar', 'Total Hadir',
+      'Cuti', 'Sakit', 'Izin', 'Tanpa Keterangan', '% Kehadiran'];
+    const REKAP_KEYS = ['hariKerja', 'jumlahSesi', 'tepatWaktu', 'dinasDalam', 'dinasLuar', 'totalHadir',
+      'cuti', 'sakit', 'izin', 'tanpaKeterangan'];
 
     function downloadRekapCSV(rekap, filename) {
       const escCsv = (val) => '"' + String(val === undefined || val === null ? '' : val).replace(/"/g, '""') + '"';
@@ -2837,10 +2967,8 @@
 
         document.getElementById('cfg-mulai-pagi').value = c.jam_mulai_pagi;
         document.getElementById('cfg-durasi-pagi').value = c.durasi_pagi_menit;
-        document.getElementById('cfg-akhir-pagi').value = c.batas_akhir_pagi;
         document.getElementById('cfg-mulai-siang').value = c.jam_mulai_siang;
         document.getElementById('cfg-durasi-siang').value = c.durasi_siang_menit;
-        document.getElementById('cfg-akhir-siang').value = c.batas_akhir_siang;
         updateSchedulePreview();
       } catch (err) {
         console.error(err);
@@ -2853,53 +2981,36 @@
       return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
     }
 
+    // Aturannya sama dengan saveKonfigurasi di server, yang tetap menjadi penentu akhir.
+    function scheduleError(mulaiPagi, durasiPagi, mulaiSiang, durasiSiang) {
+      if (mulaiPagi === null || mulaiSiang === null) return 'Jam mulai harus berformat HH:mm (24 jam).';
+      if (durasiPagi === null || durasiSiang === null) return 'Durasi sesi harus berupa bilangan bulat, minimal 1 menit.';
+      if (mulaiPagi + durasiPagi >= mulaiSiang) return 'Sesi pagi harus selesai sebelum sesi siang mulai.';
+      if (mulaiSiang + durasiSiang >= 24 * 60) return 'Sesi siang harus selesai sebelum pukul 24:00.';
+      return '';
+    }
+
     function updateSchedulePreview() {
-      const mPagi = document.getElementById('cfg-mulai-pagi').value;
-      const dPagi = parseInt(document.getElementById('cfg-durasi-pagi').value || '0', 10);
-      const aPagi = document.getElementById('cfg-akhir-pagi').value;
-
-      const mSiang = document.getElementById('cfg-mulai-siang').value;
-      const dSiang = parseInt(document.getElementById('cfg-durasi-siang').value || '0', 10);
-      const aSiang = document.getElementById('cfg-akhir-siang').value;
-
-      const tepatPagiEnd = addMinutesToHHMM(mPagi, dPagi);
-      const tepatSiangEnd = addMinutesToHHMM(mSiang, dSiang);
-
-      document.getElementById('preview-pagi-tepat').innerHTML =
-        'Tepat Waktu: <strong class="mono">' + escapeHtml(mPagi) + ' – ' + escapeHtml(tepatPagiEnd) + '</strong>';
-      document.getElementById('preview-pagi-telat').innerHTML =
-        'Terlambat: <strong class="mono">&gt; ' + escapeHtml(tepatPagiEnd) + ' s.d. ' + escapeHtml(aPagi) + '</strong>';
-      document.getElementById('preview-pagi-tutup').innerHTML =
-        'Tutup: <strong class="mono">&gt; ' + escapeHtml(aPagi) + '</strong>';
-
-      document.getElementById('preview-siang-tepat').innerHTML =
-        'Tepat Waktu: <strong class="mono">' + escapeHtml(mSiang) + ' – ' + escapeHtml(tepatSiangEnd) + '</strong>';
-      document.getElementById('preview-siang-telat').innerHTML =
-        'Terlambat: <strong class="mono">&gt; ' + escapeHtml(tepatSiangEnd) + ' s.d. ' + escapeHtml(aSiang) + '</strong>';
-      document.getElementById('preview-siang-tutup').innerHTML =
-        'Tutup: <strong class="mono">&gt; ' + escapeHtml(aSiang) + '</strong>';
+      const read = (sesi) => {
+        const mulai = document.getElementById('cfg-mulai-' + sesi).value;
+        const teksDurasi = document.getElementById('cfg-durasi-' + sesi).value.trim();
+        const durasi = /^\d{1,4}$/.test(teksDurasi) && parseInt(teksDurasi, 10) >= 1 ? parseInt(teksDurasi, 10) : null;
+        const menit = timeStrToMinutes(mulai);
+        const tutup = menit === null || durasi === null || menit + durasi >= 24 * 60 ? '' : addMinutesToHHMM(mulai, durasi);
+        document.getElementById('preview-' + sesi + '-tepat').innerHTML =
+          'Dibuka: <strong class="mono">' + escapeHtml(menit === null ? '-' : mulai) + '</strong>';
+        document.getElementById('preview-' + sesi + '-tutup').innerHTML = tutup
+          ? 'Ditutup: <strong class="mono">' + escapeHtml(tutup) + '</strong> (pindai diterima sampai ' + escapeHtml(tutup) + ':00)'
+          : 'Ditutup: <strong class="mono">-</strong>';
+        return { menit: menit, durasi: durasi };
+      };
+      const pagi = read('pagi');
+      const siang = read('siang');
 
       const warn = document.getElementById('schedule-validation-warning');
-      const mp = timeStrToMinutes(mPagi);
-      const ap = timeStrToMinutes(aPagi);
-      const ms = timeStrToMinutes(mSiang);
-      const as = timeStrToMinutes(aSiang);
-
-      let errMsg = '';
-      if (mp !== null && ap !== null && mp + dPagi > ap) {
-        errMsg = 'Jam Mulai Pagi + Durasi Tepat Waktu melebihi Batas Akhir Pagi.';
-      } else if (ap !== null && ms !== null && ap >= ms) {
-        errMsg = 'Jam Mulai Siang harus lebih lambat dari Batas Akhir Pagi.';
-      } else if (ms !== null && as !== null && ms + dSiang > as) {
-        errMsg = 'Jam Mulai Siang + Durasi Tepat Waktu melebihi Batas Akhir Siang.';
-      }
-
-      if (errMsg) {
-        warn.textContent = errMsg;
-        warn.classList.remove('hidden');
-      } else {
-        warn.classList.add('hidden');
-      }
+      const errMsg = scheduleError(pagi.menit, pagi.durasi, siang.menit, siang.durasi);
+      warn.textContent = errMsg;
+      warn.classList.toggle('hidden', !errMsg);
     }
 
     async function handleSaveKonfigurasi(e) {
@@ -2908,10 +3019,8 @@
       const payload = {
         jam_mulai_pagi: document.getElementById('cfg-mulai-pagi').value,
         durasi_pagi_menit: document.getElementById('cfg-durasi-pagi').value,
-        batas_akhir_pagi: document.getElementById('cfg-akhir-pagi').value,
         jam_mulai_siang: document.getElementById('cfg-mulai-siang').value,
-        durasi_siang_menit: document.getElementById('cfg-durasi-siang').value,
-        batas_akhir_siang: document.getElementById('cfg-akhir-siang').value
+        durasi_siang_menit: document.getElementById('cfg-durasi-siang').value
       };
 
       btn.disabled = true;
@@ -3040,7 +3149,6 @@
        Tidak ada fungsi server baru; hanya membaca hasil cekStatusHariIni,
        getRiwayatUser, getDashboardAdmin, dan respons prosesScanQR.
        ========================================================================= */
-    const NONHADIR_KETERANGAN = ['Dinas Dalam', 'Dinas Luar', 'Cuti', 'Sakit', 'Izin'];
     const BULAN_PANJANG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
     state.userRiwayatReady = false;
     state.scanLog = [];
@@ -3053,22 +3161,19 @@
     }
 
     function isHadirStatus(status) {
-      const s = String(status || '').trim();
-      return s === 'Tepat Waktu' || s.indexOf('Terlambat') === 0;
+      return String(status || '').trim() === 'Tepat Waktu';
     }
 
-    /* Kalimat fase sesi, mis. "Sesi pagi dibuka sampai 09:30, tepat waktu s.d. 08:00." */
+    /* Kalimat fase sesi, mis. "Sesi pagi dibuka sampai 08:00." */
     function sessionSentenceHtml(status) {
       if (!status) return '';
       const c = status.konfigurasi || state.konfigurasi;
       if (status.activeSession === 'PAGI' || status.activeSession === 'SIANG') {
         const pagi = status.activeSession === 'PAGI';
-        const akhir = pagi ? c.batas_akhir_pagi : c.batas_akhir_siang;
-        const tepat = pagi
+        const tutup = pagi
           ? addMinutesToHHMM(c.jam_mulai_pagi, c.durasi_pagi_menit)
           : addMinutesToHHMM(c.jam_mulai_siang, c.durasi_siang_menit);
-        return 'Sesi ' + (pagi ? 'pagi' : 'siang') + ' dibuka sampai <strong class="mono">' + escapeHtml(akhir) +
-          '</strong>, tepat waktu s.d. <strong class="mono hl">' + escapeHtml(tepat) + '</strong>.';
+        return 'Sesi ' + (pagi ? 'pagi' : 'siang') + ' dibuka sampai <strong class="mono hl">' + escapeHtml(tutup) + '</strong>.';
       }
       return escapeHtml(status.statusLabel || '');
     }
@@ -3126,38 +3231,23 @@
       }
     }
 
-    /* Portal pegawai: kehadiran bulan ini, dihitung dari baris riwayat bulan berjalan
-       (logika sama dengan getDashboardAdmin; tanpa persentase dan tanpa "tanpa keterangan") */
+    /* Portal pegawai: kehadiran bulan ini dalam sesi, dihitung server (ringkasanBulan dari getRiwayatUser) */
     function renderUserMonth() {
-      const ids = { tepat: 'user-month-tepat', terlambat: 'user-month-terlambat', sebagian: 'user-month-sebagian', nonhadir: 'user-month-nonhadir' };
       const noteEl = document.getElementById('user-month-note');
-      if (!document.getElementById(ids.tepat)) return;
-      if (!state.userProfile || !state.userRiwayatReady) {
-        Object.keys(ids).forEach((k) => { document.getElementById(ids[k]).textContent = '-'; });
-        if (noteEl) noteEl.textContent = '';
+      const r = state.userProfile && state.userRiwayatReady ? state.userRingkasanBulan : null;
+      const values = {
+        'user-month-tepat': r && r.tepatWaktu,
+        'user-month-dinas': r && r.dinasDalam + r.dinasLuar,
+        'user-month-nonhadir': r && r.cuti + r.sakit + r.izin,
+        'user-month-alpa': r && r.tanpaKeterangan
+      };
+      Object.keys(values).forEach((id) => { document.getElementById(id).textContent = r ? values[id] : '-'; });
+      if (!r) {
+        noteEl.textContent = state.userProfile && state.userRiwayatReady ? 'Ringkasan bulan ini belum tersedia.' : '';
         return;
       }
-      const today = getTodayIso();
-      const ym = today.slice(0, 7);
-      const n = { tepat: 0, terlambat: 0, sebagian: 0, nonhadir: 0 };
-      (state.userRiwayat || []).forEach((r) => {
-        const tgl = String(r.tanggal || '');
-        if (tgl.indexOf(ym) !== 0) return;
-        const sp = String(r.status_pagi || '').trim();
-        const ss = String(r.status_siang || '').trim();
-        const hadir = (isHadirStatus(sp) ? 1 : 0) + (isHadirStatus(ss) ? 1 : 0);
-        if (hadir === 0) {
-          if (NONHADIR_KETERANGAN.indexOf(String(r.keterangan || '').trim()) !== -1) n.nonhadir++;
-          return;
-        }
-        if (hadir === 1 && tgl < today) { n.sebagian++; return; }
-        if (sp.indexOf('Terlambat') === 0 || ss.indexOf('Terlambat') === 0) n.terlambat++;
-        else n.tepat++;
-      });
-      Object.keys(ids).forEach((k) => { document.getElementById(ids[k]).textContent = n[k]; });
-      if (noteEl) {
-        noteEl.textContent = 'Dihitung dari riwayat presensi ' + BULAN_PANJANG[parseInt(ym.slice(5, 7), 10) - 1] + ' ' + ym.slice(0, 4) + '.';
-      }
+      noteEl.textContent = 'Total hadir ' + r.totalHadir + ' dari ' + r.jumlahSesi + ' sesi (' + r.persen + '%) pada ' +
+        BULAN_PANJANG[parseInt(r.bulan.slice(5, 7), 10) - 1] + ' ' + r.bulan.slice(0, 4) + ' sampai hari ini.';
     }
 
     /* Pemindai admin: log hari ini */
